@@ -5,14 +5,7 @@
 \label{app:risc-v-referans}
 \bolumfoto[Celsus Kütüphanesi, antik dünyanın en büyük bilgi kaynaklarından biriydi. Bu ek de RISC-V buyruk kümesinin başvuru kaynağıdır. Yazarken, okurken ve hata ayıklarken her an dönüp bakılacak bir referanstır.]{gorseller/ekC-efes.jpg}{Efes Antik Kenti, Celsus Kütüphanesi -- İzmir}
 
-\begin{tcolorbox}[
-    colback=blokyesil!15,
-    colframe=sinyalyesil!60!black,
-    title={\textbf{Öğrenme Hedefleri}},
-    fonttitle=\bfseries,
-    rounded corners,
-    boxrule=0.8pt
-]
+\begin{tcolorbox}[seritli={sinyalyesil!60!black}, title={Öğrenme Hedefleri}]
 Bu eki tamamladığınızda aşağıdakileri yapabileceksiniz:
 \begin{itemize}[nosep, leftmargin=*]
     \item RISC-V'in modüler yapısını ve standart uzantılarını (M, A, F, D, C, V) açıklamak.
@@ -79,7 +72,7 @@ Uzantılar birleştirilerek farklı uygulama alanlarına yönelik yapılandırma
 \end{itemize}
 
 \begin{bilginot}[Bu kitapta kullanılan yapılandırma]
-Kitap boyunca \textbf{RV32I} taban buyruk kümesi kullanılmaktadır. RV32I, RISC-V mimarisinin temel kavramlarını (yazmaç işlemleri, bellek erişimi, dallanma, alt yordam çağrıları) öğrenmek için yeterli bir altyapı sunar. Çarpma/bölme (M), kayan nokta (F/D) ve atomik işlemler (A) gibi uzantılar ilgili bölümlerde kavramsal düzeyde ele alınmakta, ancak ayrıntılı buyruk tabloları bu ekin kapsamı dışında tutulmaktadır.
+Kitap boyunca \textbf{RV32I} taban buyruk kümesi kullanılmaktadır. RV32I, RISC-V mimarisinin temel kavramlarını (yazmaç işlemleri, bellek erişimi, dallanma, altyordam çağrıları) öğrenmek için yeterli bir altyapı sunar. Çarpma/bölme (M), kayan nokta (F/D) ve atomik işlemler (A) gibi uzantılar ilgili bölümlerde kavramsal düzeyde ele alınmakta, ancak ayrıntılı buyruk tabloları bu ekin kapsamı dışında tutulmaktadır.
 \end{bilginot}
 
 \subsection{Ayrıcalık Düzeyleri}
@@ -94,14 +87,14 @@ RISC-V, yazılım katmanlarını birbirinden yalıtmak için üç ayrıcalık d�
 \toprule
 \textbf{Düzey} & \textbf{Kodlama} & \textbf{Ad} & \textbf{Açıklama} \\
 \midrule
-0 & \texttt{00} & Kullanıcı (U) & Uygulama programlarının çalıştığı en düşük ayrıcalık düzeyi. \\
-1 & \texttt{01} & Gözetmen (S) & İşletim sistemi çekirdeğinin çalıştığı düzey; sayfa tabloları ve kesme yönetimi burada denetlenir. \\
-3 & \texttt{11} & Makine (M) & En yüksek ayrıcalık düzeyi; donanıma doğrudan erişim sağlar. Tüm RISC-V gerçeklemeleri en az bu düzeyi desteklemelidir. \\
+0 & \texttt{00} & Kullanıcı kipi (U) & Uygulama programlarının çalıştığı en düşük ayrıcalık düzeyi. \\
+1 & \texttt{01} & İşletim sistemi kipi (S) & İşletim sistemi çekirdeğinin çalıştığı düzey; sayfa tabloları ve kesme yönetimi burada denetlenir. \\
+3 & \texttt{11} & Makine kipi (M) & En yüksek ayrıcalık düzeyi; donanıma doğrudan erişim sağlar. Tüm RISC-V gerçeklemeleri en az bu düzeyi desteklemelidir. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-En yalın gömülü sistemler yalnızca M modunda çalışabilir. İşletim sistemi gerektiren yapılandırmalarda M~+~U veya M~+~S~+~U birleşimi kullanılır. Ayrıcalık geçişleri \texttt{ecall} (üst düzeye çağrı) ve \texttt{mret}/\texttt{sret} (geri dönüş) buyrukları ile gerçekleştirilir.
+En yalın gömülü sistemler yalnızca M kipinde çalışabilir. İşletim sistemi gerektiren yapılandırmalarda M~+~U veya M~+~S~+~U birleşimi kullanılır. Ayrıcalık geçişleri \texttt{ecall} (üst düzeye çağrı) ve \texttt{mret}/\texttt{sret} (geri dönüş) buyrukları ile gerçekleştirilir.
 
 % =============================================================
 % C.2 Bir RISC-V Buyruğunun Anatomisi
@@ -116,41 +109,41 @@ RISC-V buyrukları, kitap boyunca çevirici (\emph{assembly}) biçiminde yazılm
 Bir RISC-V buyruğunun genel yapısı şöyledir:
 
 \begin{center}
-\texttt{buyruk\quad hedef,\quad kaynak1,\quad kaynak2}
+\texttt{buyruk\quad sonuç,\quad kaynak1,\quad kaynak2}
 \end{center}
 
-Burada \texttt{buyruk} yapılacak işlemi, \texttt{hedef} sonucun yazılacağı yazmacı, \texttt{kaynak1} ve \texttt{kaynak2} ise işlenecek değerleri belirtir. Örneğin:
+Burada \texttt{buyruk} yapılacak işlemi, \texttt{sonuç} işlem sonucunun yazılacağı yazmacı, \texttt{kaynak1} ve \texttt{kaynak2} ise işlenecek değerleri belirtir. Örneğin:
 
 \begin{lstlisting}[style=riscv, style=alistirma-kod]
 add x5, x6, x7    # x5 = x6 + x7
 \end{lstlisting}
 
-Bu buyrukta \texttt{add} toplama işlemini, \texttt{x5} hedef yazmacı, \texttt{x6} ve \texttt{x7} ise kaynak yazmaçları gösterir. RISC-V'te hedef her zaman en soldaki işlenendir.\index{hedef yazmaç}\index{kaynak yazmaç}
+Bu buyrukta \texttt{add} toplama işlemini, \texttt{x5} sonuç yazmacını, \texttt{x6} ve \texttt{x7} ise kaynak yazmaçları gösterir. RISC-V'te sonuç yazmacı her zaman en soldaki işlenendir.\index{sonuç yazmacı}\index{kaynak yazmaç}
 
 \subsection{İşlenen Türleri}
 
 Buyruk işlenenleri (\emph{operand}) üç biçimde olabilir:
 
 \begin{itemize}
-    \item \textbf{Yazmaç işleneni:} Doğrudan bir yazmaca başvurur. Yazmaçlar \texttt{x0}--\texttt{x31} veya takma adlarıyla (\texttt{t0}, \texttt{s0}, \texttt{a0} vb.) belirtilir. Yazmaç haritası Bölüm~\ref{sec:ekc-yazmaclar}'da verilmiştir.
+    \item \textbf{Yazmaç işleneni:} Doğrudan bir yazmaca başvurur. Yazmaçlar \texttt{x0}--\texttt{x31} veya takma adlarıyla (\texttt{t0}, \texttt{s0}, \texttt{a0} vb.) belirtilir. Yazmaç haritası Bölüm~\ref{sec:ekc-yazmaclar}'te verilmiştir.
     \item \textbf{Anlık değer} (\emph{immediate})\textbf{:} Buyruğun içine gömülü sabit bir sayıdır; \texttt{imm} olarak gösterilir. Örneğin \texttt{addi x5, x6, 10} buyruğu \texttt{x6} yazmacına 10 ekleyip sonucu \texttt{x5}'e yazar.
-    \item \textbf{Bellek adresi:} Yükleme ve saklama buyruklarında \texttt{ofset(taban)} biçiminde yazılır. Aşağıda ayrıntılı olarak açıklanmaktadır.
+    \item \textbf{Bellek adresi:} Yükleme ve saklama buyruklarında \texttt{eklenti(taban)} biçiminde yazılır. Aşağıda ayrıntılı olarak açıklanmaktadır.
 \end{itemize}
 
 \subsection{Bellek Adresleme: Parantez Gösterimi}
-\index{taban adresleme}\index{ofset}
+\index{taban adresleme}\index{eklenti}
 
-Yükleme (\texttt{lw}, \texttt{lb}, \texttt{lh} vb.) ve saklama (\texttt{sw}, \texttt{sb}, \texttt{sh} vb.) buyruklarında bellek adresi \textbf{taban yazmaç + ofset} yöntemiyle hesaplanır. Çevirici dilinde bu, \texttt{ofset(taban\_yazmacı)} biçiminde yazılır:
+Yükleme (\texttt{lw}, \texttt{lb}, \texttt{lh} vb.) ve saklama (\texttt{sw}, \texttt{sb}, \texttt{sh} vb.) buyruklarında bellek adresi \textbf{taban yazmaç + eklenti} yöntemiyle hesaplanır. Çevirici dilinde bu, \texttt{eklenti(taban\_yazmacı)} biçiminde yazılır:
 
 \begin{lstlisting}[style=riscv, style=alistirma-kod]
 lw x2, 100(x0)    # x2 = Bellek[x0 + 100]
 sw x7, 150(x3)    # Bellek[x3 + 150] = x7
 \end{lstlisting}
 
-Burada parantez içindeki yazmaç \textbf{taban adres}i, parantez dışındaki sayı ise \textbf{ofset} değerini verir. Erişilen bellek adresi ikisinin toplamıdır. Örneğin \texttt{100(x0)} ifadesinde \texttt{x0} daima sıfır olduğundan adres doğrudan 100 olur; \texttt{150(x3)} ifadesinde ise adres \texttt{x3 + 150} olarak hesaplanır.
+Burada parantez içindeki yazmaç \textbf{taban adres}i, parantez dışındaki sayı ise \textbf{eklenti} değerini verir. Erişilen bellek adresi ikisinin toplamıdır. Örneğin \texttt{100(x0)} ifadesinde \texttt{x0} daima sıfır olduğundan adres doğrudan 100 olur; \texttt{150(x3)} ifadesinde ise adres \texttt{x3 + 150} olarak hesaplanır.
 
 \begin{bilginot}[Yükleme ve saklama buyruklarındaki fark]
-Yükleme buyruklarında (\texttt{lw}) veri bellekten yazmaca \emph{okunur}. Hedef bir yazmaçtır. Saklama buyruklarında (\texttt{sw}) ise veri yazmaçtan belleğe \emph{yazılır}. İlk işlenen bellekten değil, belleğe \emph{gönderilecek} olan yazmacı gösterir.
+Yükleme buyruklarında (\texttt{lw}) veri bellekten yazmaca \emph{okunur}. İlk işlenen sonuç yazmacıdır. Saklama buyruklarında (\texttt{sw}) ise veri yazmaçtan belleğe \emph{yazılır}. İlk işlenen bellekten değil, belleğe \emph{gönderilecek} olan yazmacı gösterir.
 \end{bilginot}
 
 \subsection{Buyruk Kategorileri}
@@ -170,12 +163,12 @@ Anlık aritmetik  & \texttt{addi x5, x6, 10} & \texttt{x5 = x6 + 10} \\
 Yükleme          & \texttt{lw x2, 0(x3)} & \texttt{x2 = Bellek[x3 + 0]} \\
 Saklama          & \texttt{sw x7, 40(x3)} & \texttt{Bellek[x3 + 40] = x7} \\
 Dallanma         & \texttt{beq x5, x6, etiket} & \texttt{x5 == x6} ise \texttt{etiket}'e dallan \\
-Atlama           & \texttt{jal x1, etiket} & \texttt{etiket}'e atla, dönüş adresini \texttt{x1}'e yaz \\
+Atla ve bağla    & \texttt{jal x1, etiket} & \texttt{etiket}'e atla, dönüş adresini \texttt{x1}'e yaz \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Her buyruk kategorisi farklı bir ikili kodlama biçimi kullanır. Bu biçimler (R, I, S, B, U, J türleri) Bölüm~\ref{sec:ekc-formatlar}'da ayrıntılı olarak sunulmaktadır.
+Her buyruk kategorisi farklı bir ikili kodlama biçimi kullanır. Bu biçimler (R, I, S, B, U, J türleri) Bölüm~\ref{sec:ekc-formatlar}'te ayrıntılı olarak sunulmaktadır.
 
 % =============================================================
 % C.3 RV32I Temel Buyruk Kümesi
@@ -211,7 +204,7 @@ Tablo~\ref{tab:ekc-rv32i}, RV32I temel buyruk kümesindeki tüm buyrukları işl
 \midrule
 \texttt{add rd, rs1, rs2}   & R & \texttt{0110011} & \texttt{000} & \texttt{0000000} & Toplama: rd = rs1 + rs2 \\
 \texttt{sub rd, rs1, rs2}   & R & \texttt{0110011} & \texttt{000} & \texttt{0100000} & Çıkarma: rd = rs1 -- rs2 \\
-\texttt{addi rd, rs1, imm}  & I & \texttt{0010011} & \texttt{000} & ---          & Anlık toplama: rd = rs1 + imm \\
+\texttt{addi rd, rs1, imm}  & I & \texttt{0010011} & \texttt{000} & --          & Anlıkla topla: rd = rs1 + imm \\
 \midrule
 
 % --- Mantık Buyrukları ---
@@ -220,9 +213,9 @@ Tablo~\ref{tab:ekc-rv32i}, RV32I temel buyruk kümesindeki tüm buyrukları işl
 \texttt{and rd, rs1, rs2}   & R & \texttt{0110011} & \texttt{111} & \texttt{0000000} & Bit düzeyi VE: rd = rs1 \& rs2 \\
 \texttt{or rd, rs1, rs2}    & R & \texttt{0110011} & \texttt{110} & \texttt{0000000} & Bit düzeyi VEYA: rd = rs1 | rs2 \\
 \texttt{xor rd, rs1, rs2}   & R & \texttt{0110011} & \texttt{100} & \texttt{0000000} & Bit düzeyi Dışlayan VEYA \\
-\texttt{andi rd, rs1, imm}  & I & \texttt{0010011} & \texttt{111} & ---          & Anlık VE: rd = rs1 \& imm \\
-\texttt{ori rd, rs1, imm}   & I & \texttt{0010011} & \texttt{110} & ---          & Anlık VEYA: rd = rs1 | imm \\
-\texttt{xori rd, rs1, imm}  & I & \texttt{0010011} & \texttt{100} & ---          & Anlık Dışlayan VEYA \\
+\texttt{andi rd, rs1, imm}  & I & \texttt{0010011} & \texttt{111} & --          & Anlıkla VE: rd = rs1 \& imm \\
+\texttt{ori rd, rs1, imm}   & I & \texttt{0010011} & \texttt{110} & --          & Anlıkla VEYA: rd = rs1 | imm \\
+\texttt{xori rd, rs1, imm}  & I & \texttt{0010011} & \texttt{100} & --          & Anlıkla Dışlayan VEYA \\
 \midrule
 
 % --- Kaydırma Buyrukları ---
@@ -231,62 +224,62 @@ Tablo~\ref{tab:ekc-rv32i}, RV32I temel buyruk kümesindeki tüm buyrukları işl
 \texttt{sll rd, rs1, rs2}   & R & \texttt{0110011} & \texttt{001} & \texttt{0000000} & Sola mantıksal kaydırma \\
 \texttt{srl rd, rs1, rs2}   & R & \texttt{0110011} & \texttt{101} & \texttt{0000000} & Sağa mantıksal kaydırma \\
 \texttt{sra rd, rs1, rs2}   & R & \texttt{0110011} & \texttt{101} & \texttt{0100000} & Sağa aritmetik kaydırma \\
-\texttt{slli rd, rs1, shamt} & I & \texttt{0010011} & \texttt{001} & \texttt{0000000} & Anlık sola mantıksal kaydırma \\
-\texttt{srli rd, rs1, shamt} & I & \texttt{0010011} & \texttt{101} & \texttt{0000000} & Anlık sağa mantıksal kaydırma \\
-\texttt{srai rd, rs1, shamt} & I & \texttt{0010011} & \texttt{101} & \texttt{0100000} & Anlık sağa aritmetik kaydırma \\
+\texttt{slli rd, rs1, shamt} & I & \texttt{0010011} & \texttt{001} & \texttt{0000000} & Anlıkla sola mantıksal kaydırma \\
+\texttt{srli rd, rs1, shamt} & I & \texttt{0010011} & \texttt{101} & \texttt{0000000} & Anlıkla sağa mantıksal kaydırma \\
+\texttt{srai rd, rs1, shamt} & I & \texttt{0010011} & \texttt{101} & \texttt{0100000} & Anlıkla sağa aritmetik kaydırma \\
 \midrule
 
 % --- Karşılaştırma Buyrukları ---
 \multicolumn{6}{l}{\textbf{Karşılaştırma Buyrukları}}\index{karşılaştırma buyrukları} \\
 \midrule
-\texttt{slt rd, rs1, rs2}   & R & \texttt{0110011} & \texttt{010} & \texttt{0000000} & İşaretli küçükse ata \\
-\texttt{sltu rd, rs1, rs2}  & R & \texttt{0110011} & \texttt{011} & \texttt{0000000} & İşaretsiz küçükse ata \\
-\texttt{slti rd, rs1, imm}  & I & \texttt{0010011} & \texttt{010} & ---          & Anlık işaretli küçükse ata \\
-\texttt{sltiu rd, rs1, imm} & I & \texttt{0010011} & \texttt{011} & ---          & Anlık işaretsiz küçükse ata \\
+\texttt{slt rd, rs1, rs2}   & R & \texttt{0110011} & \texttt{010} & \texttt{0000000} & İşaretli küçükse birle \\
+\texttt{sltu rd, rs1, rs2}  & R & \texttt{0110011} & \texttt{011} & \texttt{0000000} & İşaretsiz küçükse birle \\
+\texttt{slti rd, rs1, imm}  & I & \texttt{0010011} & \texttt{010} & --          & Anlıkla işaretli küçükse birle \\
+\texttt{sltiu rd, rs1, imm} & I & \texttt{0010011} & \texttt{011} & --          & Anlıkla işaretsiz küçükse birle \\
 \midrule
 
 % --- Veri Aktarma Buyrukları ---
 \multicolumn{6}{l}{\textbf{Veri Aktarma Buyrukları}}\index{veri aktarma buyrukları}\index{yükleme buyrukları}\index{saklama buyrukları} \\
 \midrule
-\texttt{lw rd, imm(rs1)}    & I & \texttt{0000011} & \texttt{010} & ---          & Sözcük yükle (32 bit) \\
-\texttt{lh rd, imm(rs1)}    & I & \texttt{0000011} & \texttt{001} & ---          & Yarı sözcük yükle (16 bit, işaretli) \\
-\texttt{lhu rd, imm(rs1)}   & I & \texttt{0000011} & \texttt{101} & ---          & Yarı sözcük yükle (16 bit, işaretsiz) \\
-\texttt{lb rd, imm(rs1)}    & I & \texttt{0000011} & \texttt{000} & ---          & Bayt yükle (8 bit, işaretli) \\
-\texttt{lbu rd, imm(rs1)}   & I & \texttt{0000011} & \texttt{100} & ---          & Bayt yükle (8 bit, işaretsiz) \\
-\texttt{sw rs2, imm(rs1)}   & S & \texttt{0100011} & \texttt{010} & ---          & Sözcük sakla (32 bit) \\
-\texttt{sh rs2, imm(rs1)}   & S & \texttt{0100011} & \texttt{001} & ---          & Yarı sözcük sakla (16 bit) \\
-\texttt{sb rs2, imm(rs1)}   & S & \texttt{0100011} & \texttt{000} & ---          & Bayt sakla (8 bit) \\
+\texttt{lw rd, imm(rs1)}    & I & \texttt{0000011} & \texttt{010} & --          & Sözcük yükle (32 bit) \\
+\texttt{lh rd, imm(rs1)}    & I & \texttt{0000011} & \texttt{001} & --          & Yarı sözcük yükle (16 bit, işaretli) \\
+\texttt{lhu rd, imm(rs1)}   & I & \texttt{0000011} & \texttt{101} & --          & Yarı sözcük yükle (16 bit, işaretsiz) \\
+\texttt{lb rd, imm(rs1)}    & I & \texttt{0000011} & \texttt{000} & --          & Bayt yükle (8 bit, işaretli) \\
+\texttt{lbu rd, imm(rs1)}   & I & \texttt{0000011} & \texttt{100} & --          & Bayt yükle (8 bit, işaretsiz) \\
+\texttt{sw rs2, imm(rs1)}   & S & \texttt{0100011} & \texttt{010} & --          & Sözcük sakla (32 bit) \\
+\texttt{sh rs2, imm(rs1)}   & S & \texttt{0100011} & \texttt{001} & --          & Yarı sözcük sakla (16 bit) \\
+\texttt{sb rs2, imm(rs1)}   & S & \texttt{0100011} & \texttt{000} & --          & Bayt sakla (8 bit) \\
 \midrule
 
 % --- Dallanma Buyrukları ---
 \multicolumn{6}{l}{\textbf{Dallanma Buyrukları}}\index{dallanma buyrukları} \\
 \midrule
-\texttt{beq rs1, rs2, eklenti}  & B & \texttt{1100011} & \texttt{000} & ---        & Eşitse dallan \\
-\texttt{bne rs1, rs2, eklenti}  & B & \texttt{1100011} & \texttt{001} & ---        & Eşit değilse dallan \\
-\texttt{blt rs1, rs2, eklenti}  & B & \texttt{1100011} & \texttt{100} & ---        & Küçükse dallan (işaretli) \\
-\texttt{bge rs1, rs2, eklenti}  & B & \texttt{1100011} & \texttt{101} & ---        & Büyük eşitse dallan (işaretli) \\
-\texttt{bltu rs1, rs2, eklenti} & B & \texttt{1100011} & \texttt{110} & ---        & Küçükse dallan (işaretsiz) \\
-\texttt{bgeu rs1, rs2, eklenti} & B & \texttt{1100011} & \texttt{111} & ---        & Büyük eşitse dallan (işaretsiz) \\
+\texttt{beq rs1, rs2, eklenti}  & B & \texttt{1100011} & \texttt{000} & --        & Eşitse dallan \\
+\texttt{bne rs1, rs2, eklenti}  & B & \texttt{1100011} & \texttt{001} & --        & Eşit değilse dallan \\
+\texttt{blt rs1, rs2, eklenti}  & B & \texttt{1100011} & \texttt{100} & --        & Küçükse dallan (işaretli) \\
+\texttt{bge rs1, rs2, eklenti}  & B & \texttt{1100011} & \texttt{101} & --        & Büyük eşitse dallan (işaretli) \\
+\texttt{bltu rs1, rs2, eklenti} & B & \texttt{1100011} & \texttt{110} & --        & Küçükse dallan (işaretsiz) \\
+\texttt{bgeu rs1, rs2, eklenti} & B & \texttt{1100011} & \texttt{111} & --        & Büyük eşitse dallan (işaretsiz) \\
 \midrule
 
 % --- Atlama Buyrukları ---
 \multicolumn{6}{l}{\textbf{Atlama Buyrukları}}\index{atlama buyrukları} \\
 \midrule
-\texttt{jal rd, eklenti}       & J & \texttt{1101111} & ---          & ---          & Atla ve bağla \\
-\texttt{jalr rd, rs1, imm}   & I & \texttt{1100111} & \texttt{000} & ---          & Yazmaçla atla ve bağla \\
+\texttt{jal rd, eklenti}       & J & \texttt{1101111} & --          & --          & Atla ve bağla \\
+\texttt{jalr rd, rs1, imm}   & I & \texttt{1100111} & \texttt{000} & --          & Yazmaca atla ve bağla \\
 \midrule
 
 % --- Üst Anlık Buyruklar ---
 \multicolumn{6}{l}{\textbf{Üst Anlık Buyruklar}}\index{üst anlık buyruklar} \\
 \midrule
-\texttt{lui rd, imm}         & U & \texttt{0110111} & ---          & ---          & Üst anlık değer yükle \\
-\texttt{auipc rd, imm}       & U & \texttt{0010111} & ---          & ---          & Üst anlık değeri PC'ye ekle \\
+\texttt{lui rd, imm}         & U & \texttt{0110111} & --          & --          & Üst anlık yükle \\
+\texttt{auipc rd, imm}       & U & \texttt{0010111} & --          & --          & Üst anlık değeri PC'ye ekle \\
 \midrule
 
 % --- Bellek Sıralama Buyrukları ---
 \multicolumn{6}{l}{\textbf{Bellek Sıralama Buyrukları}}\index{fence}\index{bellek sıralama} \\
 \midrule
-\texttt{fence pred, succ}      & I & \texttt{0001111} & \texttt{000} & ---          & Bellek sıralama çiti \\
+\texttt{fence pred, succ}      & I & \texttt{0001111} & \texttt{000} & --          & Bellek sıralama çiti \\
 \midrule
 
 % --- Sistem Buyrukları ---
@@ -299,54 +292,54 @@ Tablo~\ref{tab:ekc-rv32i}, RV32I temel buyruk kümesindeki tüm buyrukları işl
 % --- Zicsr Buyrukları ---
 \multicolumn{6}{l}{\textbf{DSY Erişim Buyrukları (Zicsr Uzantısı)}}\index{Zicsr}\index{CSR buyrukları} \\
 \midrule
-\texttt{csrrw rd, csr, rs1}  & I & \texttt{1110011} & \texttt{001} & ---          & DSY oku ve yaz \\
-\texttt{csrrs rd, csr, rs1}  & I & \texttt{1110011} & \texttt{010} & ---          & DSY oku ve bitleri kur \\
-\texttt{csrrc rd, csr, rs1}  & I & \texttt{1110011} & \texttt{011} & ---          & DSY oku ve bitleri sıfırla \\
-\texttt{csrrwi rd, csr, uimm} & I & \texttt{1110011} & \texttt{101} & ---         & Anlık DSY yaz \\
-\texttt{csrrsi rd, csr, uimm} & I & \texttt{1110011} & \texttt{110} & ---         & Anlık DSY bitleri kur \\
-\texttt{csrrci rd, csr, uimm} & I & \texttt{1110011} & \texttt{111} & ---         & Anlık DSY bitleri sıfırla \\
+\texttt{csrrw rd, csr, rs1}  & I & \texttt{1110011} & \texttt{001} & --          & DSY oku ve yaz \\
+\texttt{csrrs rd, csr, rs1}  & I & \texttt{1110011} & \texttt{010} & --          & DSY oku ve bitleri kur \\
+\texttt{csrrc rd, csr, rs1}  & I & \texttt{1110011} & \texttt{011} & --          & DSY oku ve bitleri sıfırla \\
+\texttt{csrrwi rd, csr, uimm} & I & \texttt{1110011} & \texttt{101} & --         & Anlık DSY yaz \\
+\texttt{csrrsi rd, csr, uimm} & I & \texttt{1110011} & \texttt{110} & --         & Anlık DSY bitleri kur \\
+\texttt{csrrci rd, csr, uimm} & I & \texttt{1110011} & \texttt{111} & --         & Anlık DSY bitleri sıfırla \\
 \midrule
 
 % --- Zifencei Buyruğu ---
 \multicolumn{6}{l}{\textbf{Buyruk Çiti (Zifencei Uzantısı)}}\index{Zifencei}\index{fence.i} \\
 \midrule
-\texttt{fence.i}             & I & \texttt{0001111} & \texttt{001} & ---          & Buyruk belleği tutarlılık çiti \\
+\texttt{fence.i}             & I & \texttt{0001111} & \texttt{001} & --          & Buyruk belleği tutarlılık çiti \\
 
 \end{longtable}
 }% end \small
 
 \noindent
-\textbf{Not:} ``---'' işaretleri, ilgili alanın o buyruk türünde kullanılmadığını göstermektedir. I türündeki kaydırma buyruklarında (\texttt{slli}, \texttt{srli}, \texttt{srai}) funct7 alanı, anlık değerin üst 7 bitini oluşturur ve kaydırma yönünü belirler.
+\textbf{Not:} ``--'' işaretleri, ilgili alanın o buyruk türünde kullanılmadığını göstermektedir. I türündeki kaydırma buyruklarında (\texttt{slli}, \texttt{srli}, \texttt{srai}) funct7 alanı, anlık değerin üst 7 bitini oluşturur ve kaydırma yönünü belirler.
 
 \subsection{Buyruk Kodlama Örneği}
 \label{subsec:ekc-kodlama-ornegi}
 
-Bir buyruğun ikili kodlamasını somut bir örnek üzerinden inceleyelim. \texttt{add x5, x6, x7} buyruğu R türündedir (bkz.\ Şekil~\ref{fig:ekc-r-tipi}) ve aşağıdaki gibi kodlanır:
+Bir buyruğun ikili kodlamasını somut bir örnek üzerinden inceleyelim. \texttt{add x5, x6, x7} buyruğu R türündedir (bkz.\ Şekil~\ref{fig:ekc-bicimler}) ve aşağıdaki gibi kodlanır:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.85, every node/.style={font=\footnotesize}]
   % funct7
-  \draw[thick, fill=blokgri] (0,0) rectangle (2.45,0.9);
+  \draw[thick, fill=cfunct] (0,0) rectangle (2.45,0.9);
   \node at (1.225,0.45) {\texttt{0000000}};
   \node[font=\tiny, above] at (1.225,1.0) {funct7};
   % rs2 = x7 = 00111
-  \draw[thick, fill=blokmavi] (2.45,0) rectangle (4.2,0.9);
+  \draw[thick, fill=crs] (2.45,0) rectangle (4.2,0.9);
   \node at (3.325,0.45) {\texttt{00111}};
   \node[font=\tiny, above] at (3.325,1.0) {rs2 (x7)};
   % rs1 = x6 = 00110
-  \draw[thick, fill=blokmavi] (4.2,0) rectangle (5.95,0.9);
+  \draw[thick, fill=crs] (4.2,0) rectangle (5.95,0.9);
   \node at (5.075,0.45) {\texttt{00110}};
   \node[font=\tiny, above] at (5.075,1.0) {rs1 (x6)};
   % funct3 = 000
-  \draw[thick, fill=blokgri] (5.95,0) rectangle (7.0,0.9);
+  \draw[thick, fill=cfunct] (5.95,0) rectangle (7.0,0.9);
   \node at (6.475,0.45) {\texttt{000}};
   \node[font=\tiny, above] at (6.475,1.0) {f3};
   % rd = x5 = 00101
-  \draw[thick, fill=blokmavi] (7.0,0) rectangle (8.75,0.9);
+  \draw[thick, fill=crd] (7.0,0) rectangle (8.75,0.9);
   \node at (7.875,0.45) {\texttt{00101}};
   \node[font=\tiny, above] at (7.875,1.0) {rd (x5)};
   % opcode = 0110011
-  \draw[thick, fill=blokyesil] (8.75,0) rectangle (11.2,0.9);
+  \draw[thick, fill=copcode] (8.75,0) rectangle (11.2,0.9);
   \node at (9.975,0.45) {\texttt{0110011}};
   \node[font=\tiny, above] at (9.975,1.0) {opcode};
 \end{tikzpicture}
@@ -376,17 +369,17 @@ RISC-V mimarisinde 32 adet genel amaçlı yazmaç bulunur.\index{yazmaç} Her ya
 \toprule
 \textbf{Yazmaç No} & \textbf{ABI Adı} & \textbf{Açıklama} & \textbf{Çağrıda Korunur mu?} \\
 \midrule
-\texttt{x0}  & \texttt{zero}   & Sabit sıfır\index{zero yazmacı}              & --- \\
+\texttt{x0}  & \texttt{zero}   & Sabit sıfır\index{zero yazmacı}              & -- \\
 \texttt{x1}  & \texttt{ra}     & Dönüş adresi\index{dönüş adresi}             & Hayır \\
-\texttt{x2}  & \texttt{sp}     & Yığıt göstergesi\index{yığıt göstergesi}     & Evet \\
-\texttt{x3}  & \texttt{gp}     & Genel gösterge\index{genel gösterge}          & --- \\
-\texttt{x4}  & \texttt{tp}     & İş parçacığı göstergesi                      & --- \\
+\texttt{x2}  & \texttt{sp}     & Yığıt işaretçisi\index{yığıt işaretçisi}     & Evet \\
+\texttt{x3}  & \texttt{gp}     & Genel işaretçi\index{genel işaretçi}          & -- \\
+\texttt{x4}  & \texttt{tp}     & İş parçacığı işaretçisi                      & -- \\
 \midrule
 \texttt{x5}  & \texttt{t0}     & Geçici yazmaç\index{geçici yazmaç}           & Hayır \\
 \texttt{x6}  & \texttt{t1}     & Geçici yazmaç                                & Hayır \\
 \texttt{x7}  & \texttt{t2}     & Geçici yazmaç                                & Hayır \\
 \midrule
-\texttt{x8}  & \texttt{s0/fp}  & Kaydedilen yazmaç / Çerçeve göstergesi\index{çerçeve göstergesi} & Evet \\
+\texttt{x8}  & \texttt{s0/fp}  & Kaydedilen yazmaç / Çerçeve işaretçisi\index{çerçeve işaretçisi} & Evet \\
 \texttt{x9}  & \texttt{s1}     & Kaydedilen yazmaç\index{kaydedilen yazmaç}   & Evet \\
 \midrule
 \texttt{x10} & \texttt{a0}     & İşlev argümanı / dönüş değeri                & Hayır \\
@@ -419,12 +412,12 @@ RISC-V mimarisinde 32 adet genel amaçlı yazmaç bulunur.\index{yazmaç} Her ya
 \end{table}
 
 \noindent
-\textbf{Not:} ``Çağrıda Korunur mu?'' sütunu, bir alt yordam çağrısında yazmacın değerinin korunup korunmadığını belirtir.\index{çağrı kuralları} ``Evet'' olarak işaretlenen yazmaçlar, çağrılan işlev tarafından korunmalıdır (\emph{callee-saved}). ``Hayır'' olarak işaretlenenler, çağıranın sorumluluğundadır (\emph{caller-saved}). ``---'' işareti, yazmacın özel amaçlı olduğunu ve standart çağrı kurallarının dışında kaldığını gösterir. \texttt{x0} yazmacı her zaman sıfır değerini döndürür ve yazma işlemleri göz ardı edilir.
+\textbf{Not:} ``Çağrıda Korunur mu?'' sütunu, bir altyordam çağrısında yazmacın değerinin korunup korunmadığını belirtir.\index{çağrı sözleşmesi} ``Evet'' olarak işaretlenen yazmaçlar, çağrılan işlev tarafından korunmalıdır (\emph{callee-saved}). ``Hayır'' olarak işaretlenenler, çağıranın sorumluluğundadır (\emph{caller-saved}). ``--'' işareti, yazmacın özel amaçlı olduğunu ve standart çağrı sözleşmesinin dışında kaldığını gösterir. \texttt{x0} yazmacı her zaman sıfır değerini döndürür ve yazma işlemleri göz ardı edilir.
 
-\subsection{Çağrı Kuralları ve Yığıt Çerçevesi}
+\subsection{Çağrı Sözleşmesi ve Yığıt Çerçevesi}
 \label{subsec:ekc-cagri-kurallari}
 
-RISC-V çağrı kuralları\index{çağrı kuralları}, alt yordamlar arasında yazmaçların ve yığıtın nasıl kullanılacağını belirler. Bir alt yordam çağrısında aşağıdaki adımlar izlenir:
+RISC-V çağrı sözleşmesi\index{çağrı sözleşmesi}, altyordamlar arasında yazmaçların ve yığıtın nasıl kullanılacağını belirler. Bir altyordam çağrısında aşağıdaki adımlar izlenir:
 
 \begin{enumerate}
     \item Çağıran (\emph{caller}), \texttt{a0}--\texttt{a7} yazmaçlarına argümanları yerleştirir (sekizden fazla argüman yığıt üzerinden aktarılır).
@@ -434,7 +427,7 @@ RISC-V çağrı kuralları\index{çağrı kuralları}, alt yordamlar arasında y
     \item Saklanan yazmaçlar yığıttan geri yüklenir, \texttt{ret} ile çağırana dönülür.
 \end{enumerate}
 
-Şekil~\ref{fig:ekc-yigit-cerceve}, bir alt yordam çağrısı sırasında yığıt çerçevesinin yapısını göstermektedir:
+Şekil~\ref{fig:ekc-yigit-cerceve}, bir altyordam çağrısı sırasında yığıt çerçevesinin yapısını göstermektedir:
 
 \begin{figure}[H]
 \centering
@@ -449,7 +442,7 @@ RISC-V çağrı kuralları\index{çağrı kuralları}, alt yordamlar arasında y
 \node[blok, fill=blokmavi!20] (s1) at (0,-2.1) {Saklanan \texttt{s1}--\texttt{s11} (kullanılanlar)};
 \node[blok, fill=bloksari!30] (yerel) at (0,-2.8) {Yerel değişkenler};
 
-% Göstergeler
+% İşaretçiler
 \draw[thick, ->, >=stealth] (3.2, 0) -- (2.5, 0);
 \node[font=\footnotesize, anchor=west] at (3.4, 0) {Çağıranın \texttt{sp}'si};
 
@@ -460,7 +453,7 @@ RISC-V çağrı kuralları\index{çağrı kuralları}, alt yordamlar arasında y
 \draw[thick, ->, >=stealth] (-3.5, 0) -- (-3.5, -3.2);
 \node[font=\footnotesize, rotate=90, anchor=south] at (-3.8, -1.6) {Yığıt büyüme yönü};
 \end{tikzpicture}
-\caption{RISC-V alt yordam yığıt çerçevesinin yapısı\index{yığıt çerçevesi}}
+\caption{RISC-V altyordam yığıt çerçevesinin yapısı\index{yığıt çerçevesi}}
 \label{fig:ekc-yigit-cerceve}
 \end{figure}
 
@@ -470,203 +463,184 @@ RISC-V çağrı kuralları\index{çağrı kuralları}, alt yordamlar arasında y
 \section{Buyruk Biçimleri}
 \label{sec:ekc-formatlar}
 
-RISC-V, altı temel buyruk biçimi tanımlar.\index{buyruk biçimi} Her biçim 32 bit genişliğindedir ve farklı alan düzenleri içerir. Bu bölümde her biçim görsel olarak sunulmaktadır.
-
-% --- R Türü ---
-\textbf{R türü} (Şekil~\ref{fig:ekc-r-tipi}): İki kaynak ve bir hedef yazmaç içerir; işlev kodu alanları (funct7, funct3) yapılacak işlemi belirler. Aritmetik ve mantık buyrukları bu biçimi kullanır.
+RISC-V, altı temel buyruk biçimi tanımlar.\index{buyruk biçimi} Her biçim 32 bit genişliğindedir ve farklı alan düzenleri içerir. Altı biçim Şekil~\ref{fig:ekc-bicimler}'de alt alta gösterilmiştir.
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=0.85, every node/.style={font=\footnotesize}]
+\begin{tikzpicture}[scale=1.0, every node/.style={font=\footnotesize}]
+  \begin{scope}[yshift=-0.00cm]
+  \node[anchor=east, font=\small\bfseries] at (-0.3,0.3) {R};
   % funct7: bitler 31-25 (7 bit)
-  \draw[thick, fill=blokgri] (0,0) rectangle (2.45,0.9);
-  \node at (1.225,0.45) {funct7};
-  \node[font=\tiny, above] at (0,0.9) {31};
-  \node[font=\tiny, above] at (2.45,0.9) {25};
+  \draw[thick, fill=cfunct] (0,0) rectangle (2.45,0.6);
+  \node at (1.225,0.3) {funct7};
+  \node[font=\tiny, above] at (0,0.6) {31};
+  \node[font=\tiny, above] at (2.45,0.6) {25};
   % rs2: bitler 24-20 (5 bit)
-  \draw[thick, fill=blokmavi] (2.45,0) rectangle (4.2,0.9);
-  \node at (3.325,0.45) {rs2};
-  \node[font=\tiny, above] at (4.2,0.9) {20};
+  \draw[thick, fill=crs] (2.45,0) rectangle (4.2,0.6);
+  \node at (3.325,0.3) {rs2};
+  \node[font=\tiny, above] at (4.2,0.6) {20};
   % rs1: bitler 19-15 (5 bit)
-  \draw[thick, fill=blokmavi] (4.2,0) rectangle (5.95,0.9);
-  \node at (5.075,0.45) {rs1};
-  \node[font=\tiny, above] at (5.95,0.9) {15};
+  \draw[thick, fill=crs] (4.2,0) rectangle (5.95,0.6);
+  \node at (5.075,0.3) {rs1};
+  \node[font=\tiny, above] at (5.95,0.6) {15};
   % funct3: bitler 14-12 (3 bit)
-  \draw[thick, fill=blokgri] (5.95,0) rectangle (7.0,0.9);
-  \node at (6.475,0.45) {f3};
-  \node[font=\tiny, above] at (7.0,0.9) {12};
+  \draw[thick, fill=cfunct] (5.95,0) rectangle (7.0,0.6);
+  \node at (6.475,0.3) {f3};
+  \node[font=\tiny, above] at (7.0,0.6) {12};
   % rd: bitler 11-7 (5 bit)
-  \draw[thick, fill=blokmavi] (7.0,0) rectangle (8.75,0.9);
-  \node at (7.875,0.45) {rd};
-  \node[font=\tiny, above] at (8.75,0.9) {7};
+  \draw[thick, fill=crd] (7.0,0) rectangle (8.75,0.6);
+  \node at (7.875,0.3) {rd};
+  \node[font=\tiny, above] at (8.75,0.6) {7};
   % opcode: bitler 6-0 (7 bit)
-  \draw[thick, fill=blokyesil] (8.75,0) rectangle (11.2,0.9);
-  \node at (9.975,0.45) {opcode};
-  \node[font=\tiny, above] at (11.2,0.9) {0};
-\end{tikzpicture}
-\caption{R türü buyruk biçimi\index{R türü}}
-\label{fig:ekc-r-tipi}
-\end{figure}
-
-% --- I Türü ---
-\textbf{I türü} (Şekil~\ref{fig:ekc-i-tipi}): 12 bitlik işaretli anlık değer, bir kaynak yazmaç ve bir hedef yazmaç içerir. Anlık aritmetik, yükleme ve bazı sistem buyrukları bu biçimi kullanır.
-
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[scale=0.85, every node/.style={font=\footnotesize}]
+  \draw[thick, fill=copcode] (8.75,0) rectangle (11.2,0.6);
+  \node at (9.975,0.3) {opcode};
+  \node[font=\tiny, above] at (11.2,0.6) {0};
+  \end{scope}
+  \begin{scope}[yshift=-1.15cm]
+  \node[anchor=east, font=\small\bfseries] at (-0.3,0.3) {I};
   % imm[11:0]: bitler 31-20 (12 bit)
-  \draw[thick, fill=bloksari] (0,0) rectangle (4.2,0.9);
-  \node at (2.1,0.45) {imm[11:0]};
-  \node[font=\tiny, above] at (0,0.9) {31};
-  \node[font=\tiny, above] at (4.2,0.9) {20};
+  \draw[thick, fill=cimm] (0,0) rectangle (4.2,0.6);
+  \node at (2.1,0.3) {imm[11:0]};
+  \node[font=\tiny, above] at (0,0.6) {31};
+  \node[font=\tiny, above] at (4.2,0.6) {20};
   % rs1: bitler 19-15 (5 bit)
-  \draw[thick, fill=blokmavi] (4.2,0) rectangle (5.95,0.9);
-  \node at (5.075,0.45) {rs1};
-  \node[font=\tiny, above] at (5.95,0.9) {15};
+  \draw[thick, fill=crs] (4.2,0) rectangle (5.95,0.6);
+  \node at (5.075,0.3) {rs1};
+  \node[font=\tiny, above] at (5.95,0.6) {15};
   % funct3: bitler 14-12 (3 bit)
-  \draw[thick, fill=blokgri] (5.95,0) rectangle (7.0,0.9);
-  \node at (6.475,0.45) {f3};
-  \node[font=\tiny, above] at (7.0,0.9) {12};
+  \draw[thick, fill=cfunct] (5.95,0) rectangle (7.0,0.6);
+  \node at (6.475,0.3) {f3};
+  \node[font=\tiny, above] at (7.0,0.6) {12};
   % rd: bitler 11-7 (5 bit)
-  \draw[thick, fill=blokmavi] (7.0,0) rectangle (8.75,0.9);
-  \node at (7.875,0.45) {rd};
-  \node[font=\tiny, above] at (8.75,0.9) {7};
+  \draw[thick, fill=crd] (7.0,0) rectangle (8.75,0.6);
+  \node at (7.875,0.3) {rd};
+  \node[font=\tiny, above] at (8.75,0.6) {7};
   % opcode: bitler 6-0 (7 bit)
-  \draw[thick, fill=blokyesil] (8.75,0) rectangle (11.2,0.9);
-  \node at (9.975,0.45) {opcode};
-  \node[font=\tiny, above] at (11.2,0.9) {0};
-\end{tikzpicture}
-\caption{I türü buyruk biçimi\index{I türü}}
-\label{fig:ekc-i-tipi}
-\end{figure}
-
-% --- S Türü ---
-\textbf{S türü} (Şekil~\ref{fig:ekc-s-tipi}): Anlık değer iki ayrı alana (imm[11:5] ve imm[4:0]) bölünmüştür; iki kaynak yazmaç içerir, hedef yazmaç alanı yoktur. Saklama buyrukları (\texttt{sw}, \texttt{sh}, \texttt{sb}) bu biçimi kullanır.
-
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[scale=0.85, every node/.style={font=\footnotesize}]
+  \draw[thick, fill=copcode] (8.75,0) rectangle (11.2,0.6);
+  \node at (9.975,0.3) {opcode};
+  \node[font=\tiny, above] at (11.2,0.6) {0};
+  \end{scope}
+  \begin{scope}[yshift=-2.30cm]
+  \node[anchor=east, font=\small\bfseries] at (-0.3,0.3) {S};
   % imm[11:5]: bitler 31-25 (7 bit)
-  \draw[thick, fill=bloksari] (0,0) rectangle (2.45,0.9);
-  \node at (1.225,0.45) {imm[11:5]};
-  \node[font=\tiny, above] at (0,0.9) {31};
-  \node[font=\tiny, above] at (2.45,0.9) {25};
+  \draw[thick, fill=cimm] (0,0) rectangle (2.45,0.6);
+  \node at (1.225,0.3) {imm[11:5]};
+  \node[font=\tiny, above] at (0,0.6) {31};
+  \node[font=\tiny, above] at (2.45,0.6) {25};
   % rs2: bitler 24-20 (5 bit)
-  \draw[thick, fill=blokmavi] (2.45,0) rectangle (4.2,0.9);
-  \node at (3.325,0.45) {rs2};
-  \node[font=\tiny, above] at (4.2,0.9) {20};
+  \draw[thick, fill=crs] (2.45,0) rectangle (4.2,0.6);
+  \node at (3.325,0.3) {rs2};
+  \node[font=\tiny, above] at (4.2,0.6) {20};
   % rs1: bitler 19-15 (5 bit)
-  \draw[thick, fill=blokmavi] (4.2,0) rectangle (5.95,0.9);
-  \node at (5.075,0.45) {rs1};
-  \node[font=\tiny, above] at (5.95,0.9) {15};
+  \draw[thick, fill=crs] (4.2,0) rectangle (5.95,0.6);
+  \node at (5.075,0.3) {rs1};
+  \node[font=\tiny, above] at (5.95,0.6) {15};
   % funct3: bitler 14-12 (3 bit)
-  \draw[thick, fill=blokgri] (5.95,0) rectangle (7.0,0.9);
-  \node at (6.475,0.45) {f3};
-  \node[font=\tiny, above] at (7.0,0.9) {12};
+  \draw[thick, fill=cfunct] (5.95,0) rectangle (7.0,0.6);
+  \node at (6.475,0.3) {f3};
+  \node[font=\tiny, above] at (7.0,0.6) {12};
   % imm[4:0]: bitler 11-7 (5 bit)
-  \draw[thick, fill=bloksari] (7.0,0) rectangle (8.75,0.9);
-  \node at (7.875,0.45) {imm[4:0]};
-  \node[font=\tiny, above] at (8.75,0.9) {7};
+  \draw[thick, fill=cimm] (7.0,0) rectangle (8.75,0.6);
+  \node at (7.875,0.3) {imm[4:0]};
+  \node[font=\tiny, above] at (8.75,0.6) {7};
   % opcode: bitler 6-0 (7 bit)
-  \draw[thick, fill=blokyesil] (8.75,0) rectangle (11.2,0.9);
-  \node at (9.975,0.45) {opcode};
-  \node[font=\tiny, above] at (11.2,0.9) {0};
-\end{tikzpicture}
-\caption{S türü buyruk biçimi\index{S türü}}
-\label{fig:ekc-s-tipi}
-\end{figure}
-
-% --- B Türü ---
-\textbf{B türü} (Şekil~\ref{fig:ekc-b-tipi}): S türüne benzer, ancak anlık değer bit sıralaması farklıdır; iki kaynak yazmaç içerir, hedef yazmaç yoktur. Dal ofseti çift sayıdır (en düşük bit her zaman 0). Dallanma buyrukları (\texttt{beq}, \texttt{bne} vb.) bu biçimi kullanır.
-
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[scale=0.85, every node/.style={font=\footnotesize}]
+  \draw[thick, fill=copcode] (8.75,0) rectangle (11.2,0.6);
+  \node at (9.975,0.3) {opcode};
+  \node[font=\tiny, above] at (11.2,0.6) {0};
+  \end{scope}
+  \begin{scope}[yshift=-3.45cm]
+  \node[anchor=east, font=\small\bfseries] at (-0.3,0.3) {B};
   % imm[12|10:5]: bitler 31-25 (7 bit)
-  \draw[thick, fill=bloksari] (0,0) rectangle (2.45,0.9);
-  \node at (1.225,0.45) {\tiny imm[12|10:5]};
-  \node[font=\tiny, above] at (0,0.9) {31};
-  \node[font=\tiny, above] at (2.45,0.9) {25};
+  \draw[thick, fill=cimm] (0,0) rectangle (2.45,0.6);
+  \node at (1.225,0.3) {\tiny imm[12|10:5]};
+  \node[font=\tiny, above] at (0,0.6) {31};
+  \node[font=\tiny, above] at (2.45,0.6) {25};
   % rs2: bitler 24-20 (5 bit)
-  \draw[thick, fill=blokmavi] (2.45,0) rectangle (4.2,0.9);
-  \node at (3.325,0.45) {rs2};
-  \node[font=\tiny, above] at (4.2,0.9) {20};
+  \draw[thick, fill=crs] (2.45,0) rectangle (4.2,0.6);
+  \node at (3.325,0.3) {rs2};
+  \node[font=\tiny, above] at (4.2,0.6) {20};
   % rs1: bitler 19-15 (5 bit)
-  \draw[thick, fill=blokmavi] (4.2,0) rectangle (5.95,0.9);
-  \node at (5.075,0.45) {rs1};
-  \node[font=\tiny, above] at (5.95,0.9) {15};
+  \draw[thick, fill=crs] (4.2,0) rectangle (5.95,0.6);
+  \node at (5.075,0.3) {rs1};
+  \node[font=\tiny, above] at (5.95,0.6) {15};
   % funct3: bitler 14-12 (3 bit)
-  \draw[thick, fill=blokgri] (5.95,0) rectangle (7.0,0.9);
-  \node at (6.475,0.45) {f3};
-  \node[font=\tiny, above] at (7.0,0.9) {12};
+  \draw[thick, fill=cfunct] (5.95,0) rectangle (7.0,0.6);
+  \node at (6.475,0.3) {f3};
+  \node[font=\tiny, above] at (7.0,0.6) {12};
   % imm[4:1|11]: bitler 11-7 (5 bit)
-  \draw[thick, fill=bloksari] (7.0,0) rectangle (8.75,0.9);
-  \node at (7.875,0.45) {\tiny imm[4:1|11]};
-  \node[font=\tiny, above] at (8.75,0.9) {7};
+  \draw[thick, fill=cimm] (7.0,0) rectangle (8.75,0.6);
+  \node at (7.875,0.3) {\tiny imm[4:1|11]};
+  \node[font=\tiny, above] at (8.75,0.6) {7};
   % opcode: bitler 6-0 (7 bit)
-  \draw[thick, fill=blokyesil] (8.75,0) rectangle (11.2,0.9);
-  \node at (9.975,0.45) {opcode};
-  \node[font=\tiny, above] at (11.2,0.9) {0};
-\end{tikzpicture}
-\caption{B türü buyruk biçimi\index{B türü}}
-\label{fig:ekc-b-tipi}
-\end{figure}
-
-% --- U Türü ---
-\textbf{U türü} (Şekil~\ref{fig:ekc-u-tipi}): 20 bitlik anlık değer ve bir hedef yazmaç içerir; bu değer yazmacın üst 20 bitine yerleştirilir. \texttt{lui} ve \texttt{auipc} buyrukları bu biçimi kullanır.
-
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[scale=0.85, every node/.style={font=\footnotesize}]
+  \draw[thick, fill=copcode] (8.75,0) rectangle (11.2,0.6);
+  \node at (9.975,0.3) {opcode};
+  \node[font=\tiny, above] at (11.2,0.6) {0};
+  \end{scope}
+  \begin{scope}[yshift=-4.60cm]
+  \node[anchor=east, font=\small\bfseries] at (-0.3,0.3) {U};
   % imm[31:12]: bitler 31-12 (20 bit)
-  \draw[thick, fill=bloksari] (0,0) rectangle (7.0,0.9);
-  \node at (3.5,0.45) {imm[31:12]};
-  \node[font=\tiny, above] at (0,0.9) {31};
-  \node[font=\tiny, above] at (7.0,0.9) {12};
+  \draw[thick, fill=cimm] (0,0) rectangle (7.0,0.6);
+  \node at (3.5,0.3) {imm[31:12]};
+  \node[font=\tiny, above] at (0,0.6) {31};
+  \node[font=\tiny, above] at (7.0,0.6) {12};
   % rd: bitler 11-7 (5 bit)
-  \draw[thick, fill=blokmavi] (7.0,0) rectangle (8.75,0.9);
-  \node at (7.875,0.45) {rd};
-  \node[font=\tiny, above] at (8.75,0.9) {7};
+  \draw[thick, fill=crd] (7.0,0) rectangle (8.75,0.6);
+  \node at (7.875,0.3) {rd};
+  \node[font=\tiny, above] at (8.75,0.6) {7};
   % opcode: bitler 6-0 (7 bit)
-  \draw[thick, fill=blokyesil] (8.75,0) rectangle (11.2,0.9);
-  \node at (9.975,0.45) {opcode};
-  \node[font=\tiny, above] at (11.2,0.9) {0};
-\end{tikzpicture}
-\caption{U türü buyruk biçimi\index{U türü}}
-\label{fig:ekc-u-tipi}
-\end{figure}
-
-% --- J Türü ---
-\textbf{J türü} (Şekil~\ref{fig:ekc-j-tipi}): U türüne benzer alan genişliğinde; 20 bitlik anlık değer farklı bit sıralamasıyla kodlanır. \texttt{jal} buyruğu bu biçimi kullanarak 20 bitlik ofsetle koşulsuz atlama gerçekleştirir.
-
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[scale=0.85, every node/.style={font=\footnotesize}]
+  \draw[thick, fill=copcode] (8.75,0) rectangle (11.2,0.6);
+  \node at (9.975,0.3) {opcode};
+  \node[font=\tiny, above] at (11.2,0.6) {0};
+  \end{scope}
+  \begin{scope}[yshift=-5.75cm]
+  \node[anchor=east, font=\small\bfseries] at (-0.3,0.3) {J};
   % imm[20|10:1|11|19:12]: bitler 31-12 (20 bit)
-  \draw[thick, fill=bloksari] (0,0) rectangle (7.0,0.9);
-  \node at (3.5,0.45) {imm[20|10:1|11|19:12]};
-  \node[font=\tiny, above] at (0,0.9) {31};
-  \node[font=\tiny, above] at (7.0,0.9) {12};
+  \draw[thick, fill=cimm] (0,0) rectangle (7.0,0.6);
+  \node at (3.5,0.3) {imm[20|10:1|11|19:12]};
+  \node[font=\tiny, above] at (0,0.6) {31};
+  \node[font=\tiny, above] at (7.0,0.6) {12};
   % rd: bitler 11-7 (5 bit)
-  \draw[thick, fill=blokmavi] (7.0,0) rectangle (8.75,0.9);
-  \node at (7.875,0.45) {rd};
-  \node[font=\tiny, above] at (8.75,0.9) {7};
+  \draw[thick, fill=crd] (7.0,0) rectangle (8.75,0.6);
+  \node at (7.875,0.3) {rd};
+  \node[font=\tiny, above] at (8.75,0.6) {7};
   % opcode: bitler 6-0 (7 bit)
-  \draw[thick, fill=blokyesil] (8.75,0) rectangle (11.2,0.9);
-  \node at (9.975,0.45) {opcode};
-  \node[font=\tiny, above] at (11.2,0.9) {0};
+  \draw[thick, fill=copcode] (8.75,0) rectangle (11.2,0.6);
+  \node at (9.975,0.3) {opcode};
+  \node[font=\tiny, above] at (11.2,0.6) {0};
+  \end{scope}
 \end{tikzpicture}
-\caption{J türü buyruk biçimi\index{J türü}}
-\label{fig:ekc-j-tipi}
+\caption{RISC-V buyruk biçimleri\index{R türü}\index{I türü}\index{S türü}\index{B türü}\index{U türü}\index{J türü}}
+\label{fig:ekc-bicimler}
 \end{figure}
 
 \vspace{0.5em}
 \noindent
-Şekillerde kullanılan renk kodları:\\[3pt]
-\colorbox{blokgri}{\small\strut işlev kodu alanları}\quad
-\colorbox{blokmavi}{\small\strut yazmaç alanları}\quad
-\colorbox{blokyesil}{\small\strut işlem kodu}\quad
-\colorbox{bloksari}{\small\strut anlık değer alanları}
+Şekilde kullanılan renk kodları:\\[3pt]
+\colorbox{cfunct}{\small\strut işlev kodu alanları}\quad
+\colorbox{crs}{\small\strut kaynak yazmaçları}\quad
+\colorbox{crd}{\small\strut sonuç yazmacı}\quad
+\colorbox{copcode}{\small\strut işlem kodu}\quad
+\colorbox{cimm}{\small\strut anlık değer alanları}
+
+\vspace{0.5em}
+
+% --- R Türü ---
+\textbf{R türü}: İki kaynak yazmacı ve bir sonuç yazmacı içerir; işlev kodu alanları (funct7, funct3) yapılacak işlemi belirler. Aritmetik ve mantık buyrukları bu biçimi kullanır.
+
+% --- I Türü ---
+\textbf{I türü}: 12 bitlik işaretli anlık değer, bir kaynak yazmacı ve bir sonuç yazmacı içerir. Anlık aritmetik, yükleme ve bazı sistem buyrukları bu biçimi kullanır.
+
+% --- S Türü ---
+\textbf{S türü}: Anlık değer iki ayrı alana (imm[11:5] ve imm[4:0]) bölünmüştür; iki kaynak yazmacı içerir, sonuç yazmacı alanı yoktur. Saklama buyrukları (\texttt{sw}, \texttt{sh}, \texttt{sb}) bu biçimi kullanır.
+
+% --- B Türü ---
+\textbf{B türü}: S türüne benzer, ancak anlık değer bit sıralaması farklıdır; iki kaynak yazmacı içerir, sonuç yazmacı yoktur. Dallanma eklentisi çift sayıdır (en düşük bit her zaman 0). Dallanma buyrukları (\texttt{beq}, \texttt{bne} vb.) bu biçimi kullanır.
+
+% --- U Türü ---
+\textbf{U türü}: 20 bitlik anlık değer ve bir sonuç yazmacı içerir; bu değer yazmacın üst 20 bitine yerleştirilir. \texttt{lui} ve \texttt{auipc} buyrukları bu biçimi kullanır.
+
+% --- J Türü ---
+\textbf{J türü}: U türüne benzer alan genişliğinde; 20 bitlik anlık değer farklı bit sıralamasıyla kodlanır. \texttt{jal} buyruğu bu biçimi kullanarak 20 bitlik eklentiyle koşulsuz atlama gerçekleştirir.
 
 \vspace{1em}
 Tablo~\ref{tab:ekc-format-ozet}, her buyruk biçiminin hangi buyruk kategorilerinde kullanıldığını özetlemektedir.
@@ -681,12 +655,12 @@ Tablo~\ref{tab:ekc-format-ozet}, her buyruk biçiminin hangi buyruk kategorileri
 R türü & \texttt{0110011} & Aritmetik ve mantık buyrukları (add, sub, and, or, xor, sll, srl, sra, slt, sltu) \\
 I türü & \texttt{0010011} & Anlık aritmetik ve mantık (addi, andi, ori, xori, slti, sltiu, slli, srli, srai) \\
 I türü & \texttt{0000011} & Yükleme buyrukları (lw, lh, lhu, lb, lbu) \\
-I türü & \texttt{1100111} & Yazmaçla atlama (jalr) \\
+I türü & \texttt{1100111} & Yazmaca atla ve bağla (jalr) \\
 I türü & \texttt{1110011} & Sistem buyrukları (ecall, ebreak) \\
 S türü & \texttt{0100011} & Saklama buyrukları (sw, sh, sb) \\
 B türü & \texttt{1100011} & Dallanma buyrukları (beq, bne, blt, bge, bltu, bgeu) \\
-U türü & \texttt{0110111} & Üst anlık yükleme (lui) \\
-U türü & \texttt{0010111} & Üst anlık PC ekleme (auipc) \\
+U türü & \texttt{0110111} & Üst anlık yükle (lui) \\
+U türü & \texttt{0010111} & PS'ye üst anlık ekleme (auipc) \\
 J türü & \texttt{1101111} & Koşulsuz atlama (jal) \\
 \bottomrule
 \end{tabular}
@@ -766,11 +740,11 @@ Yazmaçla atlama\index{jr} \\[3pt]
 
 \texttt{ret} &
 \texttt{jalr zero, ra, 0} &
-Alt yordamdan dönüş\index{ret} \\[3pt]
+Altyordamdan dönüş\index{ret} \\[3pt]
 
 \texttt{call eklenti} &
 \texttt{auipc ra, eklenti[31:12]} &
-Alt yordam çağrısı\index{call} \\
+Altyordam çağrısı\index{call} \\
  &
 \texttt{~~+ jalr ra, ra, eklenti[11:0]} &
  \\[3pt]
@@ -825,11 +799,11 @@ Küçük eşitse dallan\index{ble} \\[3pt]
 
 Bu bölümde, Bölüm~\ref{chap:buyruk-kumesi}'te ele alınan kavramları pekiştirmeye yönelik dört uçtan uca örnek sunulmaktadır. Her örnekte C kaynak kodu, karşılık gelen RISC-V çevirici kodu ve açıklama bir arada verilmektedir.
 
-\begin{ornek}[C.1]
+\begin{ornek}
 \label{orn:ekc-aritmetik}
 \texttt{int c = (a + b) * 2;} ifadesini RISC-V buyruklarıyla gerçekleştirin. \texttt{a} değeri \texttt{s1}, \texttt{b} değeri \texttt{s2} yazmacındadır; sonucu \texttt{s3}'e yazın.
 
-\textbf{Çözüm:}
+\cozum
 \begin{lstlisting}[style=riscv]
 add  s3, s1, s2        # s3 = a + b
 slli s3, s3, 1         # s3 = (a + b) * 2  (1 bit sola kaydir = x2)
@@ -838,7 +812,7 @@ slli s3, s3, 1         # s3 = (a + b) * 2  (1 bit sola kaydir = x2)
 Derleyici, 2'nin kuvvetleriyle yapılan çarpmaları çoğunlukla \texttt{slli} (sola kaydırma) buyruğuyla gerçekleştirir; bu, \texttt{mul} buyruğundan daha az donanım kaynağı kullanır ve M uzantısı gerektirmez.
 \end{ornek}
 
-\begin{ornek}[C.2]
+\begin{ornek}
 \label{orn:ekc-dongu}
 Aşağıdaki C döngüsünü RISC-V buyruklarıyla gerçekleştirin:
 \begin{lstlisting}[language=C]
@@ -848,14 +822,14 @@ for (int i = 0; i < 10; i++)
 \end{lstlisting}
 \texttt{arr} dizisinin başlangıç adresi \texttt{s1}, \texttt{sum} değişkeni \texttt{s2}, sayaç \texttt{s3} yazmacındadır.
 
-\textbf{Çözüm:}
+\cozum
 \begin{lstlisting}[style=riscv]
     addi s2, zero, 0       # sum = 0
     addi s3, zero, 0       # i = 0
     addi t0, zero, 10      # sinir = 10
 don:
     bge  s3, t0, cik       # i >= 10 ise dongudan cik
-    slli t1, s3, 2         # t1 = i * 4  (bayt ofseti)
+    slli t1, s3, 2         # t1 = i * 4  (bayt eklentisi)
     add  t1, s1, t1        # t1 = arr[i] adresi
     lw   t2, 0(t1)         # t2 = arr[i]
     add  s2, s2, t2        # sum += arr[i]
@@ -864,10 +838,10 @@ don:
 cik:
 \end{lstlisting}
 
-Her \texttt{int} değer 4 bayt kapladığından, dizi indisi \texttt{slli} ile 2 bit sola kaydırılarak bayt ofsetine dönüştürülür. \texttt{bge} (büyük veya eşitse dallan) döngü koşulunu sınar; koşul sağlandığında döngü sonrasına atlar. \texttt{jal zero, don} koşulsuz geri atlama için kullanılır; hedef yazmaç olarak \texttt{zero} verildiğinde dönüş adresi saklanmaz.
+Her \texttt{int} değer 4 bayt kapladığından, dizi indisi \texttt{slli} ile 2 bit sola kaydırılarak bayt eklentisine dönüştürülür. \texttt{bge} (büyük veya eşitse dallan) döngü koşulunu sınar; koşul sağlandığında döngü sonrasına atlar. \texttt{jal zero, don} koşulsuz geri atlama için kullanılır; sonuç yazmacı olarak \texttt{zero} verildiğinde dönüş adresi saklanmaz.
 \end{ornek}
 
-\begin{ornek}[C.3]
+\begin{ornek}
 \label{orn:ekc-kosul}
 Aşağıdaki C koşulunu RISC-V buyruklarıyla gerçekleştirin:
 \begin{lstlisting}[language=C]
@@ -878,7 +852,7 @@ else
 \end{lstlisting}
 \texttt{a} değeri \texttt{s1}, \texttt{b} değeri \texttt{s2}, \texttt{c} değeri \texttt{s3} yazmacındadır.
 
-\textbf{Çözüm:}
+\cozum
 \begin{lstlisting}[style=riscv]
     bge  s2, s1, else_dal  # b >= a ise else dalina atla
     sub  s3, s1, s2        # c = a - b  (if dali)
@@ -891,7 +865,7 @@ son:
 Koşul ters çevrilerek yazılır. \texttt{a > b} yerine \texttt{b >= a} sınanır; koşul doğruysa \texttt{else} dalına atlanır. Bu yöntem, çevirici dilde koşullu yapıların standart gerçekleştirme kalıbıdır. Çevirici dilinde \texttt{ble} (küçük veya eşitse dallan) sözde buyruğu da kullanılabilir; çevirici bunu \texttt{bge} ile yer değiştirmiş kaynaklara çevirir.
 \end{ornek}
 
-\begin{ornek}[C.4]
+\begin{ornek}
 \label{orn:ekc-altyordam}
 Aşağıdaki C işlevini RISC-V çevirici dilinde yazın ve çağırın:
 \begin{lstlisting}[language=C]
@@ -902,7 +876,8 @@ int toplam(int a, int b) {
 int sonuc = toplam(3, 5);
 \end{lstlisting}
 
-\textbf{Çözüm: Çağıran taraf (main)}
+\cozum
+\textbf{Çağıran taraf (main)}
 \begin{lstlisting}[style=riscv]
     addi a0, zero, 3       # birinci arguman: a = 3
     addi a1, zero, 5       # ikinci arguman: b = 5
@@ -910,14 +885,14 @@ int sonuc = toplam(3, 5);
     mv   s0, a0            # sonuc = donus degeri
 \end{lstlisting}
 
-\textbf{Çözüm: İşlev gövdesi (toplam)}
+\textbf{İşlev gövdesi (toplam)}
 \begin{lstlisting}[style=riscv]
 toplam:
     add  a0, a0, a1        # donus degeri = a + b
     ret                    # cagirana don (jalr zero, 0(ra))
 \end{lstlisting}
 
-RISC-V çağrı kurallarına göre argümanlar \texttt{a0}--\texttt{a7} yazmaçlarıyla aktarılır; dönüş değeri \texttt{a0}'a yazılır. \texttt{toplam} bir \emph{yaprak işlevdir}. Başka bir işlev çağırmadığı ve yalnızca argüman yazmaçlarını kullandığı için yığıt çerçevesine gerek duymaz; \texttt{ra} olduğu gibi korunur. Buna karşılık başka bir işlev çağıran ya da kaydedilen yazmaçları (\texttt{s0}--\texttt{s11}) kullanan işlevler, kullandıkları kaydedilen yazmaçları ve \texttt{ra}'yı yığıta saklayıp geri yüklemek zorundadır. \texttt{ret} sözde buyruğu, çevirici tarafından \texttt{jalr zero, 0(ra)} olarak açılır.
+RISC-V çağrı sözleşmesine göre argümanlar \texttt{a0}--\texttt{a7} yazmaçlarıyla aktarılır; dönüş değeri \texttt{a0}'a yazılır. \texttt{toplam} \emph{çağrı yapmayan bir işlevdir}. Başka bir işlev çağırmadığı ve yalnızca argüman yazmaçlarını kullandığı için yığıt çerçevesine gerek duymaz; \texttt{ra} olduğu gibi korunur. Buna karşılık başka bir işlev çağıran ya da kaydedilen yazmaçları (\texttt{s0}--\texttt{s11}) kullanan işlevler, kullandıkları kaydedilen yazmaçları ve \texttt{ra}'yı yığıta saklayıp geri yüklemek zorundadır. \texttt{ret} sözde buyruğu, çevirici tarafından \texttt{jalr zero, 0(ra)} olarak açılır.
 \end{ornek}
 
 % =============================================================
@@ -931,13 +906,13 @@ Bu ekte RISC-V buyruk kümesi mimarisinin referans bilgileri sunuldu. Temel kavr
 \begin{itemize}
 \item RISC-V modüler bir mimaridir. RV32I/RV64I taban kümeleri üzerine M, A, F, D, C, V gibi uzantılar eklenerek farklı uygulama alanlarına uygun yapılandırmalar oluşturulur. Bu kitap RV32I taban kümesini kullanmaktadır.
 
-\item RISC-V üç ayrıcalık düzeyi tanımlar: Makine (M), Gözetmen (S) ve Kullanıcı (U). Tüm gerçeklemeler en az M modunu destekler.
+\item RISC-V üç ayrıcalık düzeyi tanımlar: makine kipi (M), işletim sistemi kipi (S) ve kullanıcı kipi (U). Tüm gerçeklemeler en az M kipini destekler.
 
-\item Buyruklar \texttt{buyruk hedef, kaynak1, kaynak2} biçiminde yazılır; hedef her zaman en soldaki işlenendir. Bellek erişiminde \texttt{ofset(taban)} gösterimi kullanılır.
+\item Buyruklar \texttt{buyruk sonuç, kaynak1, kaynak2} biçiminde yazılır; sonuç yazmacı her zaman en soldaki işlenendir. Bellek erişiminde \texttt{eklenti(taban)} gösterimi kullanılır.
 
-\item RV32I, 47 buyruktan oluşur: aritmetik/mantık, veri aktarma, dallanma, atlama, üst anlık, bellek sıralama ve sistem buyrukları. Zicsr ve Zifencei uzantıları DSY erişimi ve buyruk çiti desteği ekler.
+\item RV32I 40 buyruktan oluşur. Bunlar aritmetik/mantık, veri aktarma, dallanma, atlama, üst anlık, bellek sıralama ve sistem buyruklarıdır. Zicsr ve Zifencei uzantıları DSY erişimi ve buyruk çiti desteği ekler. Bu iki uzantı 2019'a dek temel kümenin içindeydi; eski kaynaklarda geçen 47 sayısı buradan gelir.
 
-\item 32 genel amaçlı yazmaç bulunur (\texttt{x0}--\texttt{x31}); \texttt{x0} daima sıfırdır. Çağrı kurallarına göre yazmaçlar caller-saved ve callee-saved olarak ikiye ayrılır.
+\item 32 genel amaçlı yazmaç bulunur (\texttt{x0}--\texttt{x31}); \texttt{x0} daima sıfırdır. Çağrı sözleşmesine göre yazmaçlar caller-saved ve callee-saved olarak ikiye ayrılır.
 
 \item Altı buyruk biçimi (R, I, S, B, U, J) tüm buyrukları 32~bitlik sabit genişlikte kodlar. Sözde buyruklar ise çevirici tarafından gerçek buyruklara dönüştürülerek programcının işini kolaylaştırır.
 \end{itemize}
@@ -979,7 +954,7 @@ Aşağıdaki sözde buyrukların gerçek RISC-V buyruklarına açılımını yaz
 \end{alistirma}
 
 \begin{alistirma}[\orta]
-\texttt{lw x10, 8(x2)} buyruğu I türündedir. Bu buyruğun 32~bitlik kodlamasını oluşturun. Ofset değeri olan 8'in 12~bitlik işaretli anlık değer olarak nasıl kodlandığını gösterin.
+\texttt{lw x10, 8(x2)} buyruğu I türündedir. Bu buyruğun 32~bitlik kodlamasını oluşturun. Eklenti değeri olan 8'in 12~bitlik işaretli anlık değer olarak nasıl kodlandığını gösterin.
 \end{alistirma}
 
 \begin{alistirma}[\orta]
@@ -995,7 +970,7 @@ don:
 \end{alistirma}
 
 \begin{alistirma}[\orta]
-RISC-V çağrı kurallarına göre bir alt yordam çağrısında hangi yazmaçlar çağıran tarafından, hangileri çağrılan tarafından korunur? \texttt{a0}--\texttt{a7} ve \texttt{s0}--\texttt{s11} yazmaçlarını bu açıdan sınıflandırın.
+RISC-V çağrı sözleşmesine göre bir altyordam çağrısında hangi yazmaçlar çağıran tarafından, hangileri çağrılan tarafından korunur? \texttt{a0}--\texttt{a7} ve \texttt{s0}--\texttt{s11} yazmaçlarını bu açıdan sınıflandırın.
 \end{alistirma}
 
 \begin{alistirma}[\zor]

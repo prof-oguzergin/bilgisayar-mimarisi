@@ -5,14 +5,7 @@
 \label{app:pratik-rehber}
 \bolumfoto[Sümela Manastırı, sarp kayalıklara tutunarak yüzyıllar boyunca ayakta kalmıştır. Bu ekteki uygulamalar da öğrenilen kuramsal bilgiyi somut projelere dönüştürerek kalıcı kılar.]{gorseller/ekD-sumela.jpg}{Sümela Manastırı -- Trabzon}
 
-\begin{tcolorbox}[
-    colback=blokyesil!15,
-    colframe=sinyalyesil!60!black,
-    title={\textbf{Öğrenme Hedefleri}},
-    fonttitle=\bfseries,
-    rounded corners,
-    boxrule=0.8pt
-]
+\begin{tcolorbox}[seritli={sinyalyesil!60!black}, title={Öğrenme Hedefleri}]
 Bu eki tamamladığınızda aşağıdakileri yapabileceksiniz:
 \begin{itemize}[nosep, leftmargin=*]
     \item RISC-V araç zincirini (RARS, Venus, Spike) kurmak ve kullanmak.
@@ -107,7 +100,7 @@ bitti:
 \subsection{GNU Araç Zinciri}
 \label{sec:ekd-gnu-arac}
 
-RISC-V GNU araç zinciri\index{GNU araç zinciri}, C/C++ kodunu RISC-V makine koduna derlemek için kullanılan açık kaynaklı derleyici paketidir. Temel bileşenleri Tablo~\ref{tab:ekd-gnu-araclar}'da listelenmiştir.
+RISC-V GNU araç zinciri\index{GNU araç zinciri}, C/C++ kodunu RISC-V makine koduna derlemek için kullanılan açık kaynaklı derleyici paketidir. Temel bileşenleri Tablo~\ref{tab:ekd-gnu-araclar}'de listelenmiştir.
 
 \begin{table}[H]
 \centering
@@ -134,13 +127,13 @@ Bir C programının RISC-V üzerinde çalışması için izlenen adımlar Şekil
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
-    blok/.style={draw, fill=bolumrenk!10, rounded corners=3pt,
+    blok/.style={draw, fill=blokmavi, rounded corners=3pt,
                  minimum width=2.8cm, minimum height=1cm,
-                 font=\small\bfseries, text=bolumrenk, align=center},
-    dosya/.style={draw, fill=acikgri, rounded corners=1pt,
+                 font=\small, align=center},
+    dosya/.style={draw, fill=blokgri, rounded corners=1pt,
                   minimum width=2cm, minimum height=0.7cm,
                   font=\small\ttfamily},
-    ok/.style={->, >=Stealth, thick, bolumrenk},
+    ok/.style={okstil},
     node distance=1.2cm and 1.5cm
 ]
 % Dosyalar
@@ -187,7 +180,7 @@ Derlenen bir programın çevirici dil karşılığını görmek için tersine ç
 
 Verilog\index{Verilog}, sayısal devreleri tanımlamak ve benzetmek için kullanılan bir donanım tanımlama dilidir (HDL\index{HDL}). Bu bölümde, RISC-V işlemci projelerinde kullanılacak kadar temel Verilog bilgisi sunulmaktadır. Ayrıntılı Verilog öğrenimi için IEEE~1364 standardına ve Ek~\ref{ch:sayisal-tasarim}'deki mantıksal tasarım temellerine başvurulabilir.
 
-Verilog'un güncel sürümü olan \textbf{SystemVerilog}\index{SystemVerilog} (IEEE~1800), dil yapısını genişleterek \texttt{logic} veri tipi, \texttt{always\_comb}/\texttt{always\_ff} blokları, \texttt{interface} ve doğrulama amaçlı sınıf tabanlı yapılar gibi özellikler sunar. Endüstride SystemVerilog giderek daha yaygın kullanılmakla birlikte, bu ekteki örnekler taşınabilirlik ve basitlik amacıyla klasik Verilog söz dizimiyle verilmiştir.
+Verilog'un güncel sürümü olan \textbf{SystemVerilog}\index{SystemVerilog} (IEEE~1800), dil yapısını genişleterek \texttt{logic} veri türü, \texttt{always\_comb}/\texttt{always\_ff} blokları, \texttt{interface} ve doğrulama amaçlı sınıf tabanlı yapılar gibi özellikler sunar. Endüstride SystemVerilog giderek daha yaygın kullanılmakla birlikte, bu ekteki örnekler taşınabilirlik ve basitlik amacıyla klasik Verilog söz dizimiyle verilmiştir.
 
 % -------------------------------------------------------------
 \subsection{Modül Yapısı}
@@ -210,21 +203,21 @@ endmodule
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
-    modul/.style={draw, thick, fill=bolumrenk!10, rounded corners=3pt,
+    modul/.style={draw, fill=blokmavi, rounded corners=3pt,
                   minimum width=2.2cm, minimum height=0.8cm,
-                  font=\small, text=bolumrenk, align=center},
-    ok/.style={->, >=Stealth, thick, bolumrenk!60},
+                  font=\small, align=center},
+    ok/.style={okstil},
     node distance=0.8cm and 1.2cm
 ]
   % Üst seviye
-  \node[modul, minimum width=4cm, fill=bolumrenk!20] (cpu) {İşlemci (CPU)};
+  \node[modul, minimum width=4cm, font=\small\bfseries] (cpu) {İşlemci (CPU)};
 
   % İkinci seviye
   \node[modul, below left=1.2cm and 1cm of cpu] (veri) {Veri Yolu};
   \node[modul, below right=1.2cm and 1cm of cpu] (denetim) {Denetim\\Birimi};
 
   % Üçüncü seviye
-  \node[modul, below left=1cm and 0.2cm of veri] (alu) {ALU};
+  \node[modul, below left=1cm and 0.2cm of veri] (alu) {AMB};
   \node[modul, below right=1cm and 0.2cm of veri] (yob) {Yazmaç\\Öbeği};
   \node[modul, below=1cm of denetim] (cozucu) {Buyruk\\Çözücü};
 
@@ -240,14 +233,14 @@ endmodule
 \end{figure}
 
 % -------------------------------------------------------------
-\subsection{Veri Tipleri: \texttt{wire} ve \texttt{reg}}
+\subsection{Veri Türleri: \texttt{wire} ve \texttt{reg}}
 \label{sec:ekd-wire-reg}
 
-Verilog'da iki temel veri tipi vardır:
+Verilog'da iki temel veri türü vardır:
 
 \begin{itemize}[leftmargin=2em]
     \item \texttt{wire}\index{Verilog!wire}: Birleşik mantıkta kullanılır. Fiziksel bir teli temsil eder; \texttt{assign} ile sürekli atama yapılır.
-    \item \texttt{reg}\index{Verilog!reg}: Sıralı (ardışıl) mantıkta ve \texttt{always} bloklarında kullanılır. Adına rağmen her zaman bir yazmaç anlamına gelmez; sentez aracının kullanım bağlamına göre karar verdiği bir depolama elemanıdır.
+    \item \texttt{reg}\index{Verilog!reg}: Sıralı (ardışık) mantıkta ve \texttt{always} bloklarında kullanılır. Adına rağmen her zaman bir yazmaç anlamına gelmez; sentez aracının kullanım bağlamına göre karar verdiği bir depolama elemanıdır.
 \end{itemize}
 
 Çok bitli sinyaller köşeli parantezle tanımlanır. \texttt{wire [31:0] veri} ifadesi 32 bitlik bir sinyal tanımlar.
@@ -256,10 +249,10 @@ Verilog'da iki temel veri tipi vardır:
 \subsection{Sürekli Atama ve \texttt{always} Blokları}
 \label{sec:ekd-always}
 
-Bileşimsel mantık, \texttt{assign} ile veya duyarlılık listeli \texttt{always} bloğuyla tanımlanır. Sıralı mantık ise saat kenarına duyarlı \texttt{always} bloğu gerektirir.
+Birleşik mantık, \texttt{assign} ile veya duyarlılık listeli \texttt{always} bloğuyla tanımlanır. Sıralı mantık ise saat kenarına duyarlı \texttt{always} bloğu gerektirir.
 
-\begin{lstlisting}[style=verilog, caption={Bileşimsel ve sıralı mantık örnekleri}, label={lst:ekd-always}]
-// Bilesimsel: 2'ye 1 coklayici
+\begin{lstlisting}[style=verilog, caption={Birleşik ve sıralı mantık örnekleri}, label={lst:ekd-always}]
+// Birlesik: 2'ye 1 coklayici
 module mux2 (
     input  wire [31:0] a, b,
     input  wire        sec,
@@ -288,8 +281,8 @@ module yazmaç (
 endmodule
 \end{lstlisting}
 
-\begin{bilginot}[Bloklu ve Bloksuz Atama]
-Bileşimsel \texttt{always} bloklarında \texttt{=} (bloklu atama), sıralı bloklarda \texttt{<=} (bloksuz atama) kullanılır. Bu kural, sentez ve benzetim tutarlılığı için can alıcıdır.
+\begin{bilginot}[Engelleyen ve Engellemeyen Atama]
+Birleşik \texttt{always} bloklarında \texttt{=} ile yazılan engelleyen atama (\emph{blocking assignment}), sıralı bloklarda \texttt{<=} ile yazılan engellemeyen atama (\emph{non-blocking assignment}) kullanılır. Bu kural, sentez ve benzetim tutarlılığı için can alıcıdır.
 \end{bilginot}
 
 % -------------------------------------------------------------
@@ -371,40 +364,36 @@ module yazmac_dosyasi (
 endmodule
 \end{lstlisting}
 
-Bu modül, Bölüm~\ref{chap:islemci-tasarimi}'daki tek çevrimli veri yolu şemasının doğrudan Verilog karşılığıdır. Okuma kapıları bileşimsel (\texttt{assign}), yazma kapısı ise saat kenarına bağlıdır. Şekil~\ref{fig:ekd-yazmac-blok}'da bu modülün blok diyagramı gösterilmektedir.
+Bu modül, Bölüm~\ref{chap:islemci-tasarimi}'daki tek çevrimli veri yolu şemasının doğrudan Verilog karşılığıdır. Okuma kapıları birleşik (\texttt{assign}), yazma kapısı ise saat kenarına bağlıdır. Şekil~\ref{fig:ekd-yazmac-blok}'te bu modülün blok şeması gösterilmektedir.
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[every node/.style={font=\footnotesize}]
-  % Ana kutu (genişletildi)
-  \node[draw, thick, fill=bloksari, minimum width=4cm, minimum height=4.5cm] (yob) at (0, 0) {};
-  \node[font=\normalsize\bfseries] at (0, 1.6) {Yazmaç Öbeği};
-  \node[font=\scriptsize, text=gray] at (0, 1.0) {32 $\times$ 32 bit};
-  \node[font=\scriptsize, text=gray] at (0, 0.4) {\texttt{x0} $\equiv$ 0};
+\begin{tikzpicture}[>=Stealth]
+  \node[blok, fill=bloksari, minimum width=3.2cm, minimum height=3.4cm] (yob) at (0,0) {};
+  \node[font=\bfseries] at (0,0.7) {Yazmaç Öbeği};
+  \node[font=\footnotesize] at (0,0.05) {32 $\times$ 32 bit};
+  \node[font=\footnotesize] at (0,-0.45) {\texttt{x0} $\equiv$ 0};
 
-  % Sol: giriş kapıları (kutunun dışında, yazılar okların üstünde)
-  \draw[okstil, thick, sinyalmavi] (-4.2, 1.2) -- (-2.0, 1.2)
-        node[midway, above] {oku\_adr1 [4:0]};
-  \draw[okstil, thick, sinyalmavi] (-4.2, 0.2) -- (-2.0, 0.2)
-        node[midway, above] {oku\_adr2 [4:0]};
-  \draw[okstil, thick, sinyalkirmizi] (-4.2, -0.8) -- (-2.0, -0.8)
-        node[midway, above] {yaz\_adr [4:0]};
-  \draw[okstil, thick, sinyalkirmizi] (-4.2, -1.6) -- (-2.0, -1.6)
-        node[midway, above] {yaz\_veri [31:0]};
+  % Girişler (sol): okuma adresleri mavi, yazma kapısı kırmızı
+  \foreach \y/\renk/\lbl in {1.2/sinyalmavi/{oku\_adr1 (5 bit)}, 0.4/sinyalmavi/{oku\_adr2 (5 bit)},
+                             -0.4/sinyalkirmizi/{yaz\_adr (5 bit)}, -1.2/sinyalkirmizi/{yaz\_veri (32 bit)}} {
+    \draw[okstil, \renk] ([xshift=-1.2cm]yob.west |- 0,\y) -- (yob.west |- 0,\y);
+    \node[anchor=east, font=\small, text=\renk] at ([xshift=-1.25cm]yob.west |- 0,\y) {\lbl};
+  }
 
-  % Alt: saat ve yazma izni (aralık artırıldı)
-  \draw[okstil, thick] (-0.6, -3.8) -- (-0.6, -2.25);
-  \node[font=\footnotesize, below] at (-0.6, -3.8) {clk};
-  \draw[okstil, thick] (0.6, -3.8) -- (0.6, -2.25);
-  \node[font=\footnotesize, below] at (0.6, -3.8) {yaz\_etkin};
+  % Çıkışlar (sağ)
+  \foreach \y/\lbl in {1.2/{oku\_veri1 (32 bit)}, 0.4/{oku\_veri2 (32 bit)}} {
+    \draw[okstil, sinyalyesil] (yob.east |- 0,\y) -- ([xshift=1.2cm]yob.east |- 0,\y);
+    \node[anchor=west, font=\small, text=sinyalyesil] at ([xshift=1.25cm]yob.east |- 0,\y) {\lbl};
+  }
 
-  % Sağ: çıkış kapıları (kutunun dışından başlıyor)
-  \draw[okstil, thick, sinyalyesil] (2.0, 1.2) -- (5.0, 1.2);
-  \node[font=\footnotesize, above] at (3.5, 1.2) {oku\_veri1 [31:0]};
-  \draw[okstil, thick, sinyalyesil] (2.0, 0.2) -- (5.0, 0.2);
-  \node[font=\footnotesize, above] at (3.5, 0.2) {oku\_veri2 [31:0]};
+  % Saat ve yazma izni (alt)
+  \foreach \x/\lbl in {-0.7/{clk}, 0.7/{yaz\_etkin}} {
+    \draw[okstil] ([yshift=-1.2cm]yob.south -| \x,0) -- (yob.south -| \x,0);
+    \node[anchor=north, font=\small] at ([yshift=-1.25cm]yob.south -| \x,0) {\lbl};
+  }
 \end{tikzpicture}
-\caption[Yazmaç öbeği blok diyagramı]{Yazmaç öbeği blok diyagramı. İki okuma kapısı bileşimsel (saat bağımsız), yazma kapısı saat kenarına bağlıdır. \texttt{x0} yazmacı donanım tarafından sıfıra sabitlenmiştir.}
+\caption[Yazmaç öbeği blok şeması]{Yazmaç öbeği blok şeması. İki okuma kapısı birleşik (saat bağımsız), yazma kapısı saat kenarına bağlıdır. \texttt{x0} yazmacı donanım tarafından sıfıra sabitlenmiştir.}
 \label{fig:ekd-yazmac-blok}
 \end{figure}
 
@@ -415,7 +404,7 @@ Bu modül, Bölüm~\ref{chap:islemci-tasarimi}'daki tek çevrimli veri yolu şem
 \section{Mini Projeler}
 \label{sec:ekd-projeler}
 
-Bu bölümde, kitabın farklı konularını pekiştiren üç proje sunulmaktadır; projelerin genel özeti Tablo~\ref{tab:ekd-projeler}'de verilmiştir. Projeler artan karmaşıklık düzeyinde tasarlanmıştır; her biri bir dönem ödevi veya laboratuvar çalışması olarak kullanılabilir.
+Bu bölümde, kitabın farklı konularını pekiştiren üç proje sunulmaktadır; projelerin genel özeti Tablo~\ref{tab:ekd-projeler}'te verilmiştir. Projeler artan karmaşıklık düzeyinde tasarlanmıştır; her biri bir dönem ödevi veya laboratuvar çalışması olarak kullanılabilir.
 
 \begin{table}[H]
 \centering
@@ -449,16 +438,16 @@ C & Önbellek ve Dallanma Öngörücüsü & İleri & 6, 7      & 4--5 hafta \\
     \begin{enumerate}[label=\alph*)]
         \item \textbf{Getir:} Buyruk sayacının gösterdiği adresten 4 bayt okuyun.
         \item \textbf{Çöz:} İşlem kodu, \texttt{funct3}, \texttt{funct7} alanlarını çıkarın; buyruk türünü (R/I/S/B/U/J) belirleyin.
-        \item \textbf{Yürüt:} ALU işlemini, bellek erişimini veya dallanmayı gerçekleştirin.
+        \item \textbf{Yürüt:} AMB işlemini, bellek erişimini veya dallanmayı gerçekleştirin.
     \end{enumerate}
     \item \texttt{ecall} buyrukunda \texttt{a7} yazmacına göre basit sistem çağrıları destekleyin (örn.\ tam sayı yazdırma, program sonlandırma).
     \item Program sonunda yazmaç ve bellek dökümünü (dump) yazdırın.
 \end{enumerate}
 
-\textbf{Test stratejisi:} RARS'ta çalıştırılan küçük programlarla (toplama, döngü, özyinelemeli fonksiyon) yazmaç değerlerini karşılaştırın.
+\textbf{Test stratejisi:} RARS'ta çalıştırılan küçük programlarla (toplama, döngü, özyinelemeli işlev) yazmaç değerlerini karşılaştırın.
 
 \begin{bilginot}[Buyruk Çözme İpucu]
-RV32I buyruk biçimleri sabit genişliktedir (32~bit). Bölüm~\ref{chap:buyruk-kumesi}'teki biçim tablosunu referans alarak bit maskeleme ile alanları çıkarabilirsiniz. Örneğin \texttt{opcode} alanı \texttt{buyruk \& 0x7F} ile elde edilir.
+RV32I buyruk biçimleri sabit genişliktedir (32~bit). Bölüm~\ref{chap:buyruk-kumesi}'teki biçim tablosunu referans alarak bit maskeleme ile alanları çıkarabilirsiniz. Örneğin işlem kodu alanı \texttt{buyruk \& 0x7F} ile elde edilir.
 \end{bilginot}
 
 
@@ -522,7 +511,7 @@ Sonuc: 38 buyruk, 47 cevrim, BBÇ = 1,24
         \item Çıkarma politikası: LRU, FIFO, rastgele
     \end{itemize}
     \item Bellek erişim izi (trace) dosyasını okuyarak bulma/bulamama oranlarını hesaplayın.
-    \item Parametre taraması yaparak sonuçları tablolaştırın; örnek bir tarama çıktısı Tablo~\ref{tab:ekd-onbellek-tarama}'de gösterilmiştir.
+    \item Parametre taraması yaparak sonuçları tablolaştırın; örnek bir tarama çıktısı Tablo~\ref{tab:ekd-onbellek-tarama}'te gösterilmiştir.
 \end{enumerate}
 
 \begin{table}[H]
@@ -614,15 +603,15 @@ int kare(int x) { return x * x; }
 \end{alistirma}
 
 \begin{alistirma}[\orta]
-Listeleme~\ref{lst:ekd-ve-kapisi}'deki VE kapısı modülünü genişleterek 4 girişli bir VE kapısı tasarlayın. Doğrulama ortamı yazarak tüm 16 giriş bileşimini denetleyin.
+Listeleme~\ref{lst:ekd-ve-kapisi}'teki VE kapısı modülünü genişleterek 4 girişli bir VE kapısı tasarlayın. Doğrulama ortamı yazarak tüm 16 giriş bileşimini denetleyin.
 \end{alistirma}
 
 \begin{alistirma}[\orta]
-Listeleme~\ref{lst:ekd-always}'daki 2'ye~1 çoklayıcıyı genişleterek 4'e~1 çoklayıcı tasarlayın. 2 bitlik \texttt{sec} girişi kullanın. Doğrulama ortamı ile denetleyin.
+Listeleme~\ref{lst:ekd-always}'teki 2'ye~1 çoklayıcıyı genişleterek 4'e~1 çoklayıcı tasarlayın. 2 bitlik \texttt{sec} girişi kullanın. Doğrulama ortamı ile denetleyin.
 \end{alistirma}
 
 \begin{alistirma}[\orta]
-Listeleme~\ref{lst:ekd-yazmac}'daki yazmaç öbeği modülüne aşağıdaki değişiklikleri yapın:
+Listeleme~\ref{lst:ekd-yazmac}'deki yazmaç öbeği modülüne aşağıdaki değişiklikleri yapın:
 \begin{enumerate}[(a)]
 \item Üçüncü bir okuma kapısı (\texttt{oku\_adr3}, \texttt{oku\_veri3}) ekleyin.
 \item Yazma işleminin saat düşüş kenarında (\texttt{negedge clk}) gerçekleşmesini sağlayın. Bu değişikliğin boru hattı tasarımında ne avantajı olabilir?
@@ -638,11 +627,11 @@ Proje~A için bir RV32I yorumlayıcısı tasarladığınızı düşünün. \text
 \end{alistirma}
 
 \begin{alistirma}[\zor]
-Listeleme~\ref{lst:ekd-yazmac}'daki yazmaç öbeği modülüne \emph{yazma yönlendirmesi} (write forwarding) ekleyin. Aynı çevrimde yazılan ve okunan yazmaç aynıysa, okuma kapısında yeni yazılan değer görünsün. Bu özelliğin boru hattındaki veri sorunlarını azaltmaya nasıl katkı sağladığını açıklayın.
+Listeleme~\ref{lst:ekd-yazmac}'deki yazmaç öbeği modülüne \emph{yazma yönlendirmesi} (write forwarding) ekleyin. Aynı çevrimde yazılan ve okunan yazmaç aynıysa, okuma kapısında yeni yazılan değer görünsün. Bu özelliğin boru hattındaki veri sorunlarını azaltmaya nasıl katkı sağladığını açıklayın.
 \end{alistirma}
 
 \begin{alistirma}[\zor]
-Proje~C'deki önbellek benzetimliğini tasarladığınızı düşünün. Doğrudan eşlemeli, 4~KiB boyutunda, 16 baytlık bloklu bir önbellek için aşağıdaki bellek erişim dizisinin bulma/bulamama sonuçlarını elle hesaplayın (adresler onaltılık):
+Proje~C'deki önbellek benzetimliğini tasarladığınızı düşünün. Doğrudan eşlemeli, 4~KiB boyutunda, 16 baytlık veri öbekli bir önbellek için aşağıdaki bellek erişim dizisinin bulma/bulamama sonuçlarını elle hesaplayın (adresler onaltılık):
 \texttt{0x0000}, \texttt{0x0040}, \texttt{0x0100}, \texttt{0x0000}, \texttt{0x0040}, \texttt{0x1000}, \texttt{0x0000}.
-Hangi erişimler çatışma bulamama (conflict miss) üretir?
+Hangi erişimler çakışma nedeniyle bulamama (conflict miss) üretir?
 \end{alistirma}

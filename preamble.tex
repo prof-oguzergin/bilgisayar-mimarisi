@@ -20,6 +20,10 @@
 % --- Sayfa Düzeni ---
 \usepackage[a4paper, margin=2.5cm, top=3cm, bottom=3cm, headheight=25pt]{geometry}
 \raggedbottom  % Sayfaları aynı yüksekliğe zorlamayı kapat (aşırı dikey boşluk önlenir)
+% Satır sağ kenardan taşacaksa sözcük aralıkları biraz daha açılabilir (yalnız taşan paragraflarda devreye girer)
+\emergencystretch=2em
+% Denetim sinyali adları satır sonunda bölünmez (7 Ara 2026)
+\babelhyphenation[turkish]{AMBİşlem AMBKaynak AMBKaynakA AMBKaynakB AMBDenetim YazmacaYaz YazmacaOku BelleğeYaz BelleğiOku GeriYazmaKaynağı GeriYazma AnlıkBiçim PSKaynak PSYaz PSKoşul PSBoş EskiPS BuyruğaYaz AdresKaynağı YönlendirmeA YönlendirmeB ÇBoş ByrkBoş İşaretleGenişlet İçecekVer ParaÜstü BirTL İkiTL}
 
 % --- Renkler (font/listing/titlesec tanımlarından önce) ---
 \usepackage{xcolor}
@@ -31,9 +35,7 @@
 \definecolor{yanilgirenk}{RGB}{180, 40, 40}   % koyu kırmızı
 \definecolor{tuzakrenk}{RGB}{180, 120, 0}      % koyu turuncu
 
-% Yanılgı ve Tuzak başlık komutları
-\newcommand{\yanilgi}[1]{\subsubsection*{{\color{yanilgirenk}\textbf{Yanılgı:}} #1}}
-\newcommand{\tuzak}[1]{\subsubsection*{{\color{tuzakrenk}\textbf{Tuzak:}} #1}}
+% Yanılgı ve Tuzak ortamları aşağıda, kutu tanımlarının yanındadır.
 
 % TikZ blok şeması renkleri tikz-sekiller-makrolar.tex'te tanımlıdır.
 
@@ -49,13 +51,16 @@
     [\vspace{-5pt}{\color{bolumrenk}\titlerule[2pt]}]
 
 % Section: renkli
+% \color dikey listeye bir işaret bırakır ve ardından gelen paragraf boşluğunu sayfa kırılma
+% noktası yapar. Art arda iki başlıkta üstteki başlık sayfa dibinde tek kalabiliyordu.
+% \color'dan sonraki \nobreak bu kırılmayı yasaklar.
 \titleformat{\section}
-    {\normalfont\Large\bfseries\color{bolumrenk}}
+    {\normalfont\Large\bfseries\color{bolumrenk}\nobreak}
     {\thesection}{1em}{}
 
 % Subsection
 \titleformat{\subsection}
-    {\normalfont\large\bfseries\color{bolumrenk!80}}
+    {\normalfont\large\bfseries\color{bolumrenk!80}\nobreak}
     {\thesubsection}{1em}{}
 \titlespacing*{\subsection}{0pt}{1.2ex plus 0.4ex minus 0.2ex}{0.4ex plus 0.1ex}
 
@@ -128,8 +133,31 @@
 % --- Şekiller ve Grafikler ---
 \usepackage{graphicx}
 \usepackage{float}
+\usepackage{wrapfig}                            % dar şekli yazının yanına almak için
+\usepackage{needspace}
+% Yanına yazı dizilen şeklin (başlıktan hemen sonra geliyorsa başlığın) önüne konur. Sayfada şeklin boyu kadar
+% yer kalmamışsa şekil ve yanındaki paragraf sonraki sayfaya geçer, şekil sayfa dibine sarkmaz.
+\newcommand{\yansekilyer}[1]{\par\Needspace{#1}}
+% Örnek kutusunda dar şekli yazının yanına koyar. Kutu içinde wrapfigure kullanılmaz (kutu sayfada bölünebilir).
+%   \begin{yanyana}{şekil sütununun genişliği}  yazı  \yanda  şekil  \end{yanyana}
+\makeatletter
+\newenvironment{yanyana}[1]{\par\smallskip\noindent\def\yan@gen{#1}%
+    \begin{minipage}[c]{\dimexpr\linewidth-#1-0.6cm\relax}}
+    {\end{minipage}\par}
+\newcommand{\yanda}{\end{minipage}\hfill\begin{minipage}[c]{\yan@gen}\centering}
+\makeatother
+% Yanına yazı dizilen şeklin ardından kutu, tablo ya da şekil geliyorsa onun önüne konur.
+% Yazı şekilden kısa kalmışsa aradaki boşluğu açar, sonra sarmayı kapatır.
+\makeatletter
+\newcommand{\yansekilbitir}{\par
+  \ifnum\c@WF@wrappedlines>\@ne
+    \@tempdima\c@WF@wrappedlines\baselineskip \advance\@tempdima-\baselineskip
+    \vskip\@tempdima
+  \fi
+  \WFclear}
+\makeatother
 \usepackage{subcaption}
-\captionsetup{labelfont=bf}                    % "Tablo 1.1:" ve "Şekil 1.1:" kalın
+\captionsetup{font=small, labelfont=bf}        % başlık gövdeden bir kademe küçük; "Tablo 1.1:" ve "Şekil 1.1:" kalın
 \captionsetup[table]{textfont=it}              % Tablo açıklama metni yatık
 % Şekil/tablo etrafı boşluk (varsayılan ~20pt, sıkıştırılıyor)
 \setlength{\textfloatsep}{10pt plus 3pt minus 2pt}
@@ -234,6 +262,26 @@
     belowskip=0.5\baselineskip,
 }
 
+% --- listings: 255 üstü Türkçe harfler (ş, ı, ğ, İ, Ş, Ğ) ---
+% LuaLaTeX altında listings bu harfleri sözcüğün dışına atıyordu (kaydır -> kaydr ı).
+% Genişletilmiş karakter listesine eklenince harfler yerinde basılır.
+\makeatletter
+\lst@InputCatcodes
+\def\lst@DefEC{%
+ \lst@CCECUse \lst@ProcessLetter
+  ^^80^^81^^82^^83^^84^^85^^86^^87^^88^^89^^8a^^8b^^8c^^8d^^8e^^8f%
+  ^^90^^91^^92^^93^^94^^95^^96^^97^^98^^99^^9a^^9b^^9c^^9d^^9e^^9f%
+  ^^a0^^a1^^a2^^a3^^a4^^a5^^a6^^a7^^a8^^a9^^aa^^ab^^ac^^ad^^ae^^af%
+  ^^b0^^b1^^b2^^b3^^b4^^b5^^b6^^b7^^b8^^b9^^ba^^bb^^bc^^bd^^be^^bf%
+  ^^c0^^c1^^c2^^c3^^c4^^c5^^c6^^c7^^c8^^c9^^ca^^cb^^cc^^cd^^ce^^cf%
+  ^^d0^^d1^^d2^^d3^^d4^^d5^^d6^^d7^^d8^^d9^^da^^db^^dc^^dd^^de^^df%
+  ^^e0^^e1^^e2^^e3^^e4^^e5^^e6^^e7^^e8^^e9^^ea^^eb^^ec^^ed^^ee^^ef%
+  ^^f0^^f1^^f2^^f3^^f4^^f5^^f6^^f7^^f8^^f9^^fa^^fb^^fc^^fd^^fe^^ff%
+  ^^^^011e^^^^011f^^^^0130^^^^0131^^^^015e^^^^015f%
+  ^^00}
+\lst@RestoreCatcodes
+\makeatother
+
 % --- Bağlantılar ---
 \usepackage{hyperref}
 \hypersetup{
@@ -258,29 +306,285 @@
 % --- Özel Ortamlar (Environments) ---
 \usepackage{tcolorbox}
 \tcbuselibrary{breakable, skins}
+% Yazının yanına alınan şekil, açıklamasıyla birlikte ince gri çerçeveye girer (wrapfigure içinde kullanılır).
+% Çerçeve istenmezse boxrule=0pt yapılır.
+\newtcolorbox{yansekilkutu}{colback=white, colframe=black!40, boxrule=0.4pt, arc=1.5pt,
+    left=3pt, right=3pt, top=4pt, bottom=2pt, boxsep=0pt}
 
-% Örnek kutusu
-\newtcolorbox{ornek}[1][]{
-    colback=bolumrenk!5,
-    colframe=bolumrenk,
-    fonttitle=\bfseries,
-    title={Örnek #1},
-    breakable,
+% --- Kutu bölme kuralı (6 Aralık 2026) ---
+% 1) Toplam boyu "bolunmez boy" değerinden kısa olan kutu sayfada kalan yere sığmıyorsa
+%    bölünmez, bütün olarak sonraki sayfaya geçer.
+% 2) Bölünen kutunun son parçasında en az \kutu@kuyruk (yaklaşık dört satır),
+%    ilk parçasında en az \kutu@ustbas (başlık satırı ve yaklaşık üç satır) yüksekliğinde metin kalır.
+%    Çözüm bölmesi (alt bölme) olan kutuda aynı kural çözüm bölmesine uygulanır.
+%    Sorusu kısa olan örnekte soru sayfa dibinde tek kalmaz, kutu bütün olarak sonraki sayfaya geçer.
+% 3) Kutu içinde paragrafın tek satırı sayfa başında ya da sonunda kalmaz (\kutuicayar).
+% 4) Kutudan hemen önce yazılan \bolunmesin komutu yalnız o kutuyu boyuna bakmadan bölünmez yapar
+%    (kutunun iki yarısı arasına şekil ya da tablo giriyorsa kullanılır).
+% tcolorbox'ın iç komutları yamalanıyor. Yama tutmazsa günlüğe "KUTU YAMASI TUTMADI"
+% yazılır ve kutular tcolorbox'ın kendi davranışıyla dizilir.
+\makeatletter
+\newdimen\kutu@bolunmezboy \kutu@bolunmezboy=0pt
+\newdimen\kutu@kuyruk \kutu@kuyruk=50pt
+\newdimen\kutu@bas \kutu@bas=38pt
+% Üst bölmenin ilk satırı kutu başlığıdır. Üst bölme eşiği başlık satırı kadar büyüktür.
+\newdimen\kutu@ustbas \kutu@ustbas=54pt
+\newif\ifkutu@tasi
+\tcbset{bolunmez boy/.code={\kutu@bolunmezboy=\dimexpr#1\relax}}
+\let\kutu@tekseferlik\relax
+\newcommand{\bolunmesin}{\gdef\kutu@tekseferlik{\kutu@bolunmezboy=\textheight}}
+\def\kutu@tasikarari{%
+    \kutu@tasifalse
+    \ifdim\dimexpr\tcb@h@page-\tcb@h@padding-\tcb@h@padtitle<\kvtcb@breakminlines\baselineskip\relax\kutu@tasitrue\fi
+    \ifdim\tcb@h@total<\kutu@bolunmezboy\kutu@tasitrue\fi}
+\newbox\kutu@denemekutu
+\newcount\kutu@tur
+% Bölmeyi önce kutunun bir kopyasında dener. Kalan parça \kutu@kuyruk değerinden kısaysa
+% bölme yüksekliğini azaltıp yeniden dener (en çok sekiz kez).
+\def\kutu@kuyrukayari{%
+    \iftcb@lowerspace\else
+        \ifdim\tcb@split@dim<\tcb@h@upper\relax
+            \kutu@tur=\z@
+            \kutu@kuyrukdongu
+        \fi
+    \fi}
+\def\kutu@kuyrukdongu{%
+    \setbox\kutu@denemekutu=\copy\tcb@totalupperbox
+    \setbox\z@=\vsplit\kutu@denemekutu to\tcb@split@dim
+    \@tempdima=\dimexpr\ht\kutu@denemekutu+\dp\kutu@denemekutu\relax
+    \setbox\z@=\box\voidb@x
+    \setbox\kutu@denemekutu=\box\voidb@x
+    \advance\kutu@tur\@ne
+    \let\kutu@sonraki\relax
+    \ifdim\@tempdima>\z@
+        \ifdim\@tempdima<\kutu@kuyruk
+            \ifnum\kutu@tur<8
+                \ifdim\dimexpr\tcb@split@dim-\kutu@kuyruk+\@tempdima>\kutu@ustbas
+                    \tcbdimto\tcb@split@dim{\tcb@split@dim-\kutu@kuyruk+\@tempdima-1pt}%
+                    \let\kutu@sonraki\kutu@kuyrukdongu
+                \fi
+            \fi
+        \fi
+    \fi
+    \kutu@sonraki}
+\patchcmd{\tcb@split@start}
+    {\ifdim\dimexpr\tcb@h@page-\tcb@h@padding-\tcb@h@padtitle<\kvtcb@breakminlines\baselineskip\relax}
+    {\kutu@tasikarari\ifkutu@tasi}
+    {}{\PackageWarningNoLine{kitap}{KUTU YAMASI TUTMADI (split@start)}}
+\pretocmd{\tcb@split@start}{\kutu@tekseferlik\global\let\kutu@tekseferlik\relax}
+    {}{\PackageWarningNoLine{kitap}{KUTU YAMASI TUTMADI (tekseferlik)}}
+\pretocmd{\tcb@vsplit@upper}{\kutu@kuyrukayari}
+    {}{\PackageWarningNoLine{kitap}{KUTU YAMASI TUTMADI (vsplit@upper)}}
+\patchcmd{\tcb@split@upper@box@and@assemble}
+    {\ifdim\dimexpr\tcb@h@upper=0pt\relax}
+    {\ifdim\tcb@h@upper<\kutu@ustbas}
+    {}{\PackageWarningNoLine{kitap}{KUTU YAMASI TUTMADI (assemble)}}
+% Aynı kural alt bölme için (\cozum ile açılan çözüm bölmesi). Kalan parça \kutu@kuyruk değerinden
+% kısaysa bölme yüksekliği azaltılır. Azaltınca sayfada \kutu@bas kadar yer kalmıyorsa ve bölme
+% geri alınabiliyorsa (\ifkutu@altgeri) alt bölme bütün olarak sonraki sayfaya geçer.
+\newif\ifkutu@altgeri
+\def\kutu@altkuyrukayari{%
+    \kutu@tur=\z@
+    \kutu@altkuyrukdongu}
+\def\kutu@altkuyrukdongu{%
+    \setbox\kutu@denemekutu=\copy\tcb@totallowerbox
+    \setbox\z@=\vsplit\kutu@denemekutu to\tcb@split@dim
+    \@tempdima=\dimexpr\ht\kutu@denemekutu+\dp\kutu@denemekutu\relax
+    \setbox\z@=\box\voidb@x
+    \setbox\kutu@denemekutu=\box\voidb@x
+    \advance\kutu@tur\@ne
+    \let\kutu@sonraki\relax
+    \ifdim\@tempdima>\z@
+        \ifdim\@tempdima<\kutu@kuyruk
+            \ifnum\kutu@tur<8
+                \ifdim\dimexpr\tcb@split@dim-\kutu@kuyruk+\@tempdima>\kutu@bas
+                    \tcbdimto\tcb@split@dim{\tcb@split@dim-\kutu@kuyruk+\@tempdima-1pt}%
+                    \let\kutu@sonraki\kutu@altkuyrukdongu
+                \else
+                    \ifkutu@altgeri \tcbdimto\tcb@split@dim{0pt}\fi
+                \fi
+            \fi
+        \fi
+    \fi
+    \kutu@sonraki}
+\pretocmd{\tcb@vsplit@lower}{\kutu@altkuyrukayari}
+    {}{\PackageWarningNoLine{kitap}{KUTU YAMASI TUTMADI (vsplit@lower)}}
+\pretocmd{\tcb@split@lower@box@and@assemble}{\kutu@altgeritrue}
+    {}{\PackageWarningNoLine{kitap}{KUTU YAMASI TUTMADI (altgeri-on)}}
+\apptocmd{\tcb@split@lower@box@and@assemble}{\kutu@altgerifalse}
+    {}{\PackageWarningNoLine{kitap}{KUTU YAMASI TUTMADI (altgeri-son)}}
+\patchcmd{\tcb@split@lower@box@and@assemble}
+    {\ifdim\dimexpr\tcb@h@lower=0pt\relax}
+    {\ifdim\tcb@h@lower<\kutu@bas}
+    {}{\PackageWarningNoLine{kitap}{KUTU YAMASI TUTMADI (assemble-alt)}}
+% Kısa soru çözümünden ayrılmaz. Sayfada sorudan sonra çözüm bölmesine yer kalmıyorsa ve soru
+% \kutu@sorutek değerinden (başlık satırı ve iki satır soru) kısaysa kutu bütün olarak sonraki sayfaya geçer (kutu başına bir kez).
+% Uzun soru sayfa dibinde tek kalabilir, çözüm sonraki sayfada başlar.
+\newdimen\kutu@sorutek \kutu@sorutek=54pt
+\newif\ifkutu@alttasindi
+\def\kutu@ustyalniz{%
+    \let\kutu@sonraki\kutu@ustyalnizciz
+    \ifkutu@alttasindi\else
+        \ifdim\tcb@h@upper<\kutu@sorutek
+            % Kutu bir başlığın hemen ardındaysa taşınmaz, yoksa başlık sayfa dibinde tek kalır.
+            % tcolorbox kutu başında @nobreak bayrağını siler, eski değeri \iftcb@nobreak içinde saklar.
+            \iftcb@nobreak\else
+                \let\kutu@sonraki\kutu@ustyalniztasi
+            \fi
+        \fi
+    \fi
+    \kutu@sonraki}
+\def\kutu@ustyalnizciz{\tcb@sdraw@U\let\tcb@split@next=\tcb@split@SL}
+\def\kutu@ustyalniztasi{%
+    \kutu@alttasinditrue
+    \tcb@swap{\tcb@totallowerbox}{\tcb@lowerbox}%
+    \tcbdimto\tcb@h@lower{\ht\tcb@lowerbox+\dp\tcb@lowerbox}%
+    \tcb@split@pagebreak
+    \let\tcb@split@next=\tcb@split@start}
+\patchcmd{\tcb@split@first}
+    {\ifdim\tcb@split@dim<\kvtcb@breakminlines\baselineskip\relax\tcb@sdraw@U\let\tcb@split@next=\tcb@split@SL}
+    {\ifdim\tcb@split@dim<\kvtcb@breakminlines\baselineskip\relax\kutu@ustyalniz}
+    {}{\PackageWarningNoLine{kitap}{KUTU YAMASI TUTMADI (sorutek-1)}}
+\patchcmd{\tcb@split@first}
+    {\ifnum\tcb@lower@box@badness=1000000\relax\tcb@sdraw@U\let\tcb@split@next=\tcb@split@SL}
+    {\ifnum\tcb@lower@box@badness=1000000\relax\kutu@ustyalniz}
+    {}{\PackageWarningNoLine{kitap}{KUTU YAMASI TUTMADI (sorutek-2)}}
+% Kısa sorulu kutu bir başlığın hemen ardındaysa ve çözüm bölmesine yer kalmıyorsa başlık da kutuyla
+% birlikte sonraki sayfaya geçer. tcolorbox başlık ardındaki kutuyu yalnız kutuya hiç yer yokken taşır.
+% Eşik burada soru boyu kadar büyütülür, böylece başlık sayfa dibinde tek kalmaz.
+\newdimen\kutu@esik
+\def\kutu@nobreakesik{%
+    \kutu@esik=\dimexpr\kvtcb@breakminlines\baselineskip\relax
+    \iftcb@lowerspace
+        \ifdim\tcb@h@upper<\kutu@sorutek
+            \advance\kutu@esik by \dimexpr\tcb@h@upper+\tcb@h@segment\relax
+        \fi
+    \fi}
+\patchcmd{\tcb@handle@nobreak}
+    {\ifdim\dimexpr\tcb@h@page-\tcb@h@padding-\tcb@h@padtitle<\kvtcb@breakminlines\baselineskip\relax}
+    {\kutu@nobreakesik\ifdim\dimexpr\tcb@h@page-\tcb@h@padding-\tcb@h@padtitle<\kutu@esik}
+    {}{\PackageWarningNoLine{kitap}{KUTU YAMASI TUTMADI (nobreak)}}
+% Sayfada yalnız üst şekil ya da tablo varken sayfanın ana listesi boştur ve TeX sayfa
+% kesme cezasını atar. Kutu taşınamaz, başlığı sayfa dibinde tek kalır. Cezadan önce
+% konan sıfır yükseklikli çizgi kesmeyi geçerli kılar.
+\def\kutu@bossayfa{%
+    \iftcb@multicol\else
+        \ifdim\pagetotal=\z@
+            \ifdim\vsize<\dimexpr\textheight-\p@\relax \hrule\@height\z@ \fi
+        \fi
+    \fi}
+\pretocmd{\tcb@split@pagebreak}{\kutu@bossayfa}
+    {}{\PackageWarningNoLine{kitap}{KUTU YAMASI TUTMADI (pagebreak)}}
+% Kutu sonraki sayfaya taşındığında o sayfayı bekleyen üst şekil ve tablolar doldurmuş
+% olabilir. Taşımadan sonra karar bir kez daha verilir, yer yine yetmiyorsa kutu bir
+% sayfa daha ileri gider.
+\def\kutu@ikincitasi{%
+    \tcb@check@for@final@box
+    \iftcb@final@box\else
+        \kutu@tasikarari
+        \ifkutu@tasi \tcb@split@pagebreak \tcb@comp@h@page \fi
+    \fi}
+\patchcmd{\tcb@split@start}
+    {\tcb@split@pagebreak\tcb@comp@h@page}
+    {\tcb@split@pagebreak\tcb@comp@h@page\kutu@ikincitasi}
+    {}{\PackageWarningNoLine{kitap}{KUTU YAMASI TUTMADI (ikincitasi)}}
+\makeatother
+\newcommand{\kutuicayar}{\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 }
+
+% Kitabın bütün kutuları aynı görünümdedir: çerçevesiz, sol kenarı renkli şeritli, çok açık zeminli.
+% Başlık dolu bir şerit değildir, kutunun ilk satırına şerit renginde kalın yazılır.
+% Kullanım: seritli={renk}. Başlık title={...} ile verilir, boşsa başlık satırı yazılmaz.
+\makeatletter
+\newcommand{\kutubasligi}[1]{\ifx\tcbtitletext\@empty\else\textcolor{#1}{\textbf{\tcbtitletext}}\par\nobreak\smallskip\fi}
+\makeatother
+\tcbset{seritli/.style={
     enhanced,
+    frame hidden,
+    boxrule=0pt,
+    sharp corners,
+    colback=#1!4,
+    colframe=#1,
+    borderline west={3pt}{0pt}{#1},
     left=4mm,
-    right=4mm,
-    arc=1mm,
+    right=3mm,
+    top=2mm,
+    bottom=2mm,
+    detach title,
+    before upper={\kutubasligi{#1}\kutuicayar},
+}}
+
+% Yanılgı ve Tuzak maddeleri. Her madde sol kenarı renkli şeritli, bölüm içinde numaralı bir kutudur:
+%   \begin{yanilgi}{Yanılgının kendisi}
+%   Açıklama paragrafı.
+%   \end{yanilgi}
+% Kutu bölünmez (maddeler kısadır). Böylece üstündeki bölüm başlığından da ayrılmaz.
+% Sayaç kutunun içinde artırılır. Dışında artırılırsa bağlantı işareti dikey listeye düşer ve
+% başlık ile ilk madde arasında sayfa kırılma noktası açar.
+\newcounter{yanilgino}[chapter]
+\renewcommand{\theyanilgino}{\thechapter.\arabic{yanilgino}}
+\newcounter{tuzakno}[chapter]
+\renewcommand{\thetuzakno}{\thechapter.\arabic{tuzakno}}
+\tcbset{yanilgituzak/.style n args={3}{
+    enhanced,
+    frame hidden,
+    boxrule=0pt,
+    sharp corners,
+    colback=#1!4,
+    borderline west={3pt}{0pt}{#1},
+    left=4mm,
+    right=3mm,
+    top=2mm,
+    bottom=2mm,
+    before skip=10pt,
+    after skip=10pt,
+    before upper={\refstepcounter{#2no}\textcolor{#1}{\textbf{#3~\csname the#2no\endcsname}}\quad\textbf{\tcbtitletext}\par\nobreak\smallskip\kutuicayar},
+}}
+\newtcolorbox{yanilgi}[1]{yanilgituzak={yanilgirenk}{yanilgi}{Yanılgı}, title={#1}, detach title}
+\newtcolorbox{tuzak}[1]{yanilgituzak={tuzakrenk}{tuzak}{Tuzak}, title={#1}, detach title}
+
+% Örnek sayacı (numarayı LaTeX üretir, elle yazılmaz)
+\newcounter{ornekno}[chapter]
+\renewcommand{\theornekno}{\thechapter.\arabic{ornekno}}
+
+% Örnek iç kutusu (doğrudan kullanılmaz)
+\newtcolorbox{ornekic}[1]{
+    seritli={bolumrenk},
+    title={#1},
+    breakable,
+    lines before break=4,
+    bolunmez boy=0.2\textheight,
+    before lower={\kutuicayar},
+    segmentation style={solid, bolumrenk!60, line width=0.5pt},
+}
+
+% Örnek kutusunda soru ile çözümü ayırır: ince bir çizgi çeker, altına renkli "Çözüm" etiketi koyar.
+% Her örnekte en çok bir kez, kutunun en dış düzeyinde kullanılır (liste ya da grup içinde değil).
+% Yıldızlı biçim (\cozum*) etiketten sonra paragrafı kapatmaz; çözüm doğrudan görüntü denklemiyle başlıyorsa kullanılır.
+\NewDocumentCommand{\cozum}{s}{\tcblower\noindent\textbf{\color{bolumrenk}Çözüm}\IfBooleanF{#1}{\par\nobreak\smallskip}}
+
+% Örnek ortamı. İsteğe bağlı argüman numara değil, başlıktır:
+%   \begin{ornek}                -> "Örnek 4.5"
+%   \begin{ornek}[Kritik yol]    -> "Örnek 4.5: Kritik yol"
+% Gövdeye konan \label{orn:...} örnek numarasına bağlanır.
+\newenvironment{ornek}[1][]{%
+    \refstepcounter{ornekno}%
+    \def\ornekarg{#1}%
+    \ifx\ornekarg\empty
+        \begin{ornekic}{Örnek~\theornekno}%
+    \else
+        \begin{ornekic}{Örnek~\theornekno: #1}%
+    \fi
+}{%
+    \end{ornekic}%
 }
 
 % Tanım kutusu
 \newtcolorbox{tanim}[1][]{
-    colback=orange!5!white,
-    colframe=orange!80!black,
-    fonttitle=\bfseries,
+    seritli={orange!80!black},
     title={#1},
     breakable,
-    enhanced,
-    arc=1mm,
+    lines before break=4,
+    bolunmez boy=0.5\textheight,
 }
 
 % Alıştırma zorluk dereceleri
@@ -315,14 +619,11 @@
 
 % Bilgi notu iç kutusu (doğrudan kullanılmaz)
 \newtcolorbox{bilginotuic}[1]{
-    colback=green!5!white,
-    colframe=green!60!black,
-    fonttitle=\bfseries,
+    seritli={green!60!black},
     title={#1},
-    enhanced,
     breakable,
-    arc=1mm,
-    borderline west={3pt}{0pt}{green!60!black},
+    lines before break=4,
+    bolunmez boy=0.5\textheight,
 }
 
 % Bilgi notu ortamı (numaralı, listeye eklenir)
@@ -343,31 +644,23 @@
 % Terim kökeni kutusu
 \definecolor{terimrenk}{RGB}{139, 90, 43}
 \newtcolorbox{terimnotu}[1][Terim Kökenleri]{
-    colback=terimrenk!5!white,
-    colframe=terimrenk!80!black,
-    fonttitle=\bfseries,
-    title={\small\textsf{#1}},
+    seritli={terimrenk!80!black},
+    title={#1},
     breakable,
-    enhanced,
-    arc=1mm,
-    borderline west={3pt}{0pt}{terimrenk!80!black},
+    lines before break=4,
+    bolunmez boy=0.5\textheight,
     fontupper=\small,
-    top=2mm, bottom=2mm,
 }
 
 % Karşılaştırma kutusu (diğer mimarilerle karşılaştırma)
 \definecolor{karsirenk}{RGB}{100, 60, 150}
 \newtcolorbox{karsilastirma}[1][Diğer Mimarilerde]{
-    colback=karsirenk!5!white,
-    colframe=karsirenk!70!black,
-    fonttitle=\bfseries,
-    title={\small\textsf{#1}},
+    seritli={karsirenk!70!black},
+    title={#1},
     breakable,
-    enhanced,
-    arc=1mm,
-    borderline west={3pt}{0pt}{karsirenk!70!black},
+    lines before break=4,
+    bolunmez boy=0.5\textheight,
     fontupper=\small,
-    top=2mm, bottom=2mm,
 }
 
 % --- Üstbilgi/Altbilgi ---
@@ -393,16 +686,16 @@
   \kitap@origchapter[#1]{#2}%
   \addtocontents{lof}{%
     {\protect\noindent\protect\bfseries\protect\color{bolumrenk}%
-     \@chapapp~\thechapter{} --- #1\protect\par\protect\nopagebreak\protect\smallskip}%
+     \@chapapp~\thechapter{}. #1\protect\par\protect\nopagebreak\protect\smallskip}%
   }%
   \addtocontents{lot}{%
     {\protect\noindent\protect\bfseries\protect\color{bolumrenk}%
-     \@chapapp~\thechapter{} --- #1\protect\par\protect\nopagebreak\protect\smallskip}%
+     \@chapapp~\thechapter{}. #1\protect\par\protect\nopagebreak\protect\smallskip}%
   }%
   \addtocontents{lon}{\protect\addvspace{10\p@}}%
   \addtocontents{lon}{%
     {\protect\noindent\protect\bfseries\protect\color{bolumrenk}%
-     \@chapapp~\thechapter{} --- #1\protect\par\protect\nopagebreak\protect\smallskip}%
+     \@chapapp~\thechapter{}. #1\protect\par\protect\nopagebreak\protect\smallskip}%
   }%
 }
 \makeatother

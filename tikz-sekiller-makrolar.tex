@@ -24,6 +24,13 @@
 \definecolor{vurguyesil}{RGB}{0, 140, 60}
 \definecolor{vurguturuncu}{RGB}{200, 120, 0}
 
+% Buyruk alani renkleri (Bolum 3 ve Ek C'deki buyruk bicimi sekilleri ayni duzeni kullanir)
+\definecolor{cfunct}{RGB}{200, 220, 240}   % funct7/funct3 - açık mavi
+\definecolor{crs}{RGB}{220, 245, 220}      % rs1/rs2 - açık yeşil
+\definecolor{crd}{RGB}{255, 250, 205}      % rd - açık sarı
+\definecolor{copcode}{RGB}{230, 230, 230}  % opcode - açık gri
+\definecolor{cimm}{RGB}{255, 220, 220}     % imm - açık kırmızı
+
 % -----------------------------------------------
 % RENK VARYANTLARI (açık tonlar)
 % -----------------------------------------------
@@ -307,13 +314,13 @@
 \tikzset{
     durum/.style={
         draw, circle, minimum size=1.2cm, font=\small,
-        thick, fill=blokmavi
+        thick, fill=white, align=center
     },
     durumok/.style={
         ->, >=Stealth, thick, bend left=20
     },
     durumdongu/.style={
-        ->, >=Stealth, thick, loop above, looseness=8
+        ->, >=Stealth, thick, loop above, looseness=6
     },
 }
 

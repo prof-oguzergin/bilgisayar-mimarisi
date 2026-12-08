@@ -3,16 +3,9 @@
 % =============================================================
 \chapter{Bilgisayar Başarımı}
 \label{chap:basarim}
-\bolumfoto[Dolmabahçe'nin saat kulesi 1890'dan bu yana zamanı ölçer. Bilgisayar başarımını ölçmek de sonuçta bir zamanlama sorusudur: aynı işi daha kısa sürede bitiren bilgisayar daha hızlıdır.]{gorseller/bolum02-dolmabahce.jpg}{Dolmabahçe Sarayı Saat Kulesi -- İstanbul}
+\bolumfoto[Dolmabahçe'nin saat kulesi 1895'ten bu yana zamanı ölçer. Bilgisayar başarımını ölçmek de sonuçta bir zamanlama sorusudur. Aynı işi daha kısa sürede bitiren bilgisayar daha hızlıdır.]{gorseller/bolum02-dolmabahce.jpg}{Dolmabahçe Sarayı Saat Kulesi -- İstanbul}
 
-\begin{tcolorbox}[
-    colback=blokyesil!15,
-    colframe=sinyalyesil!60!black,
-    title={\textbf{Öğrenme Hedefleri}},
-    fonttitle=\bfseries,
-    rounded corners,
-    boxrule=0.8pt
-]
+\begin{tcolorbox}[seritli={sinyalyesil!60!black}, title={Öğrenme Hedefleri}]
 Bu bölümü tamamladığınızda aşağıdakileri yapabileceksiniz:
 \begin{itemize}[nosep, leftmargin=*]
     \item Başarım kavramını tanımlamak ve farklı iş yükleri için başarım ölçütlerini ayırt etmek.
@@ -22,7 +15,7 @@ Bu bölümü tamamladığınızda aşağıdakileri yapabileceksiniz:
     \item SPEC sınama programlarının nasıl çalıştığını ve SPEC puanının nasıl hesaplandığını açıklamak.
     \item Amdahl Yasası'nı uygulamak ve hızlanma üst sınırını hesaplamak.
     \item Gustafson Yasası'nın Amdahl'dan farkını gerekçelendirmek.
-    \item Heterojen SoC mimarilerinde genişletilmiş Amdahl Yasası'nı uygulamak.
+    \item Heterojen tek yongada sistem (SoC) mimarilerinde genişletilmiş Amdahl Yasası'nı uygulamak.
     \item Bellek duvarı ve güç-başarım dengesinin mimari tasarıma etkisini tartışmak.
 \end{itemize}
 \end{tcolorbox}
@@ -33,7 +26,7 @@ Aslında ``Hangi bilgisayar daha hızlı?'' sorusundan önce sorulması gereken 
 \begin{itemize}[nosep]
     \item Bir \textbf{öğrenci} ``Ödev yapacağım, kod yazacağım, ara sıra oyun oynayacağım'' der. Ona yeterli tepki süresi ve makul bir fiyat gerekir.
     \item Bir \textbf{oyun geliştiricisi} ``Saniyede 120 kare ile gerçek zamanlı 3B sahne çizeceğim'' der. Düşük gecikme ve güçlü bir grafik işlemcisi ister.
-    \item Bir \textbf{veri merkezi yöneticisi} ``Saniyede yüz bin örün isteğine yanıt vereceğim'' der. Yüksek işlem hacmi ve enerji verimliliği arar.
+    \item Bir \textbf{veri merkezi yöneticisi} ``Saniyede yüz bin örün (\emph{web}) isteğine yanıt vereceğim'' der. Yüksek işlem hacmi ve enerji verimliliği arar.
     \item Bir \textbf{gömülü sistem mühendisi} ``Sensör verisini on yıl boyunca pille işleyeceğim'' der. En düşük güç tüketimi birincil hedeftir.
     \item Bir \textbf{yapay zekâ araştırmacısı} ``Milyarlarca parametreli bir modeli eğiteceğim'' der. Maksimum hesaplama gücü ve bellek bant genişliği arar.
 \end{itemize}
@@ -139,10 +132,11 @@ HPC / bilimsel        & Çift duyarlık başarımı   & Ölçeklenebilirlik    &
 \end{tabular}
 \end{table}
 
-Bu tablodan önemli bir sonuç çıkar: ``en iyi bilgisayar'' diye evrensel bir kavram yoktur. Bir süper bilgisayar, bilimsel hesaplama için en iyisi olabilir ama bir akıllı saatin içine sığmaz. Bir IoT sensör düğümü on yıl pille çalışabilir ama bir derin öğrenme modeli eğitemez. Dolayısıyla başarım her zaman \emph{bağlama göre} tanımlanmalıdır.
+Bu tablodan önemli bir sonuç çıkar. ``En iyi bilgisayar'' diye evrensel bir kavram yoktur. Bir süper bilgisayar, bilimsel hesaplama için en iyisi olabilir ama bir akıllı saatin içine sığmaz. Bir IoT sensör düğümü on yıl pille çalışabilir ama bir derin öğrenme modeli eğitemez. Dolayısıyla başarım her zaman \emph{bağlama göre} tanımlanmalıdır.
 
 
-\begin{ornek}[2.1]
+\begin{ornek}
+\label{orn:b2-bir-video-sikistirma-yazilimi-farkli}
 Bir video sıkıştırma yazılımı üç farklı platformda çalıştırılacaktır. Her platformun gereksinimlerini ve uygun başarım ölçütünü belirleyin.
 
 \begin{center}
@@ -158,12 +152,13 @@ Yayın sunucusu & Binlerce kullanıcıya eş zamanlı yayın & Eş zamanlı akı
 \end{tabular}
 \end{center}
 
-\textbf{Çözüm:} Aynı yazılım, üç farklı platformda üç farklı ölçütle değerlendirilmelidir. Akıllı telefonda enerji başına kare sayısı (kare/joule), masaüstünde saniye başına kare sayısı (kare/saniye, bir gecikme ölçütü), yayın sunucusunda ise eş zamanlı akış sayısı (işlem hacmi ölçütü) birincil başarım göstergesidir. Yalnızca ``saniye başına kare'' ölçerek üç platformu karşılaştırmak yanıltıcı sonuçlar verir.
+\cozum
+Aynı yazılım, üç farklı platformda üç farklı ölçütle değerlendirilmelidir. Akıllı telefonda enerji başına kare sayısı (kare/joule), masaüstünde saniye başına kare sayısı (kare/saniye, bir gecikme ölçütü), yayın sunucusunda ise eş zamanlı akış sayısı (işlem hacmi ölçütü) birincil başarım göstergesidir. Yalnızca ``saniye başına kare'' ölçerek üç platformu karşılaştırmak yanıltıcı sonuçlar verir.
 \end{ornek}
 
 
 \begin{bilginot}[Yanlış Ölçütle Ölçmek: Goodhart Yasası]
-İngiliz iktisatçı Charles Goodhart\index{Goodhart yasası} 1975'te şu gözlemi formüle etmiştir: ``Bir ölçüt hedefe dönüştüğünde, iyi bir ölçüt olmaktan çıkar.'' Bu ilke bilgisayar mimarisinde de geçerlidir. 2000'li yılların başında işlemci üreticileri saat sıklığını (GHz) pazarlama aracı olarak kullandığında, tasarımlar yalnızca saat sıklığını artırmaya yöneldi: daha derin boru hatları, daha yüksek güç tüketimi ve bazı iş yüklerinde düşen gerçek başarım. Intel'in Pentium~4 serisi bu tuzağın somut bir örneğidir: 3,8\,GHz'lik Pentium~4, birçok iş yükünde 2\,GHz'lik rakiplerinden yavaş çalışıyordu. Ölçüt seçimi, gereksinimlerden bağımsız yapıldığında benzer tuzaklara düşme riski her zaman vardır.
+İngiliz iktisatçı Charles Goodhart'ın\index{Goodhart yasası} 1975'te ortaya koyduğu gözlem bugün şöyle özetlenir: ``Bir ölçüt hedefe dönüştüğünde, iyi bir ölçüt olmaktan çıkar.'' Bu ilke bilgisayar mimarisinde de geçerlidir. 2000'li yılların başında işlemci üreticileri saat sıklığını (GHz) pazarlama aracı olarak kullandığında, tasarımlar yalnızca saat sıklığını artırmaya yöneldi: daha derin boru hatları, daha yüksek güç tüketimi ve bazı iş yüklerinde düşen gerçek başarım. Intel'in Pentium~4 serisi bu tuzağın somut bir örneğidir. 3,8\,GHz'lik Pentium~4, birçok iş yükünde 2\,GHz'lik rakiplerinden yavaş çalışıyordu. Ölçüt seçimi, gereksinimlerden bağımsız yapıldığında benzer tuzaklara düşme riski her zaman vardır.
 \end{bilginot}
 
 
@@ -210,11 +205,11 @@ Başarımın bu karşılaştırmalı doğası önemli bir sonuç doğurur: \emph
 Yürütme zamanı iki farklı biçimde ölçülebilir:
 
 \begin{itemize}
-    \item \textbf{Geçen zaman}\index{geçen zaman} (elapsed time / wall-clock time): Programın başlatılmasından tamamlanmasına kadar duvardaki saatte geçen toplam süre. Disk erişimi, bellek erişimi, giriş/çıkış (G/Ç) bekleme süreleri ve işletim sisteminin diğer programlara ayırdığı zaman dilimlerini de kapsar.
+    \item \textbf{Geçen zaman}\index{geçen zaman} (elapsed time / wall-clock time): Programın başlatılmasından tamamlanmasına kadar duvardaki saatte geçen toplam süre. Disk erişimi, bellek erişimi, giriş/çıkış (G/Ç) bekleme süreleri ve işletim sisteminin öteki programlara ayırdığı zaman dilimlerini de kapsar.
     \item \textbf{MİB zamanı}\index{MİB zamanı} (CPU time): Yalnızca işlemcinin ilgili program için harcadığı süre. G/Ç bekleme süreleri ve başka programların yürütülmesine ayrılan zaman dahil değildir.
 \end{itemize}
 
-MİB zamanı kendi içinde de ikiye ayrılır: \emph{kullanıcı MİB zamanı}\index{kullanıcı MİB zamanı} (programın kendi buyruklarının yürütülmesi) ve \emph{sistem MİB zamanı}\index{sistem MİB zamanı} (program adına çalışan işletim sistemi çağrıları). Başarım karşılaştırmalarında genellikle \emph{kullanıcı MİB zamanı} tercih edilir çünkü işletim sistemi ek yükü, G/Ç süreleri ve sistemdeki diğer programlar donanımdan bağımsız olarak değişkenlik gösterir. Bir programın geçen zamanı 10 saniye olabilir ama bunun yalnızca 3~saniyesi gerçekten işlemcide harcanmış, geri kalanı diskten veri okunması beklenilerek geçirilmiş olabilir.
+MİB zamanı kendi içinde de ikiye ayrılır: \emph{kullanıcı MİB zamanı}\index{kullanıcı MİB zamanı} (programın kendi buyruklarının yürütülmesi) ve \emph{sistem MİB zamanı}\index{sistem MİB zamanı} (program adına çalışan işletim sistemi çağrıları). Başarım karşılaştırmalarında genellikle \emph{kullanıcı MİB zamanı} tercih edilir çünkü işletim sistemi ek yükü, G/Ç süreleri ve sistemdeki öteki programlar donanımdan bağımsız olarak değişkenlik gösterir. Bir programın geçen zamanı 10 saniye olabilir ama bunun yalnızca 3~saniyesi gerçekten işlemcide harcanmış, geri kalanı diskten veri okunması beklenilerek geçirilmiş olabilir.
 
 \noindent Bu kitapta aksi belirtilmedikçe ``yürütme zamanı'' ile \emph{MİB zamanını} kastediyoruz. Denklem~\ref{eq:basarim}'deki ters orantı ve Denklem~\ref{eq:basarim-karsilastirma}'deki karşılaştırma da bu MİB zamanı üzerine kuruludur.
 
@@ -266,7 +261,7 @@ Bir kadırgadaki davulcuyu düşünün: davulcu düzenli aralıklarla davula vur
 
     % Çevrim zamanı ölçü oku (ikinci çevrim altında)
     \draw[<->, thick, gray] ({\P+0.06}, -0.7) -- ({2*\P-0.06}, -0.7);
-    \node[font=\small\bfseries, below, text=gray] at ({1.5*\P}, -0.7)
+    \node[font=\small\bfseries, below=1.5pt, text=gray, fill=white, inner sep=1.5pt] at ({1.5*\P}, -0.7)
         {Çevrim zamanı ($T$)};
 
     % Saat sıklığı formülü
@@ -283,7 +278,7 @@ Bir kadırgadaki davulcuyu düşünün: davulcu düzenli aralıklarla davula vur
     \node[font=\scriptsize, text=sinyalyesil, fill=white, inner sep=1pt, below]
         at ({3*\P+\P/2}, -0.15) {Düşen kenar};
 \end{tikzpicture}
-\caption{İşlemci saat darbeleri: çevrim zamanı ($T$) ve saat sıklığı ($f = 1/T$)}
+\caption[İşlemcinin saat darbeleri]{İşlemcinin saat darbeleri. Ardışık iki darbe arasındaki süre çevrim zamanı ($T$), bunun tersi ise saat sıklığıdır ($f = 1/T$).}
 \label{fig:saat-darbeleri}
 \end{figure}
 
@@ -298,7 +293,7 @@ Sıklık birimi olan Hertz\index{Hertz}, bir saniyede bir olayın kaç kere ger�
 
 İşlemcinin içinde zaman kavramını anlamasının tek yolu saat vuruşlarını, başka bir deyişle çevrimleri, saymasıdır. İşlemci ``10 nanosaniye geçti'' diye düşünmez. Onun bildiği tek şey ``5 çevrim geçti''dir. Bu nedenle işlemci içindeki tüm zamanlar \emph{çevrim sayısı}\index{çevrim sayısı} cinsinden ifade edilir: bir bellek erişimi kaç çevrim sürer, bir çarpma kaç çevrimde tamamlanır, bir program baştan sona kaç çevrimde biter. Hepsi çevrim sayısıyla ölçülür. Saat sıklığı bilindiği için çevrim sayısını gerçek zamana dönüştürmek kolaydır: 5\,GHz'lik bir işlemcide 10 çevrim, $10 \times 0{,}2\;\text{ns} = 2\;\text{ns}$ demektir.
 
-Bir programın yürütülmesi sırasında işlemcinin harcadığı toplam saat çevrimi sayısına \emph{çevrim sayısı} (cycle count) denir. Çevrim sayısı programdan programa büyük farklılık gösterir. Basit bir toplama işlemi birkaç düzine çevrimde tamamlanabilirken, karmaşık bir sıralama algoritması milyarlarca çevrim gerektirebilir. Çevrim sayısını belirleyen iki temel etken vardır: programda kaç buyruk yürütüldüğü ve her bir buyruğun kaç çevrimde tamamlandığı. Bu ayrıntılı çözümlemeyi bir sonraki alt bölümde BBÇ kavramıyla ele alacağız. Şimdilik çevrim sayısını bilinen bir değer olarak kabul edelim. Saat sıklığını belirleyen kritik yol analizini ve saat dağıtım ağlarını Bölüm~\ref{chap:islemci-tasarimi}'da inceleyeceğiz.
+Bir programın yürütülmesi sırasında işlemcinin harcadığı toplam saat çevrimi sayısına \emph{çevrim sayısı} (cycle count) denir. Çevrim sayısı programdan programa büyük farklılık gösterir. Birkaç satırlık bir hesap birkaç yüz çevrimde tamamlanabilirken, karmaşık bir sıralama algoritması milyarlarca çevrim gerektirebilir. Çevrim sayısını belirleyen iki temel etken vardır: programda kaç buyruk yürütüldüğü ve her bir buyruğun kaç çevrimde tamamlandığı. Bu ayrıntılı çözümlemeyi bir sonraki alt bölümde BBÇ kavramıyla ele alacağız. Şimdilik çevrim sayısını bilinen bir değer olarak kabul edelim. Saat sıklığını belirleyen kritik yol analizini ve saat dağıtım ağlarını Bölüm~\ref{chap:islemci-tasarimi}'da inceleyeceğiz.
 
 Çevrim sayısı ile çevrim zamanını çarparak programın toplam yürütme zamanını elde ederiz:
 \begin{equation}
@@ -315,13 +310,13 @@ T_B = \frac{12 \times 10^9}{4 \times 10^9} = 3\;\text{s}
 %
 Her iki işlemci aynı BKM'yi kullanıp aynı programı çalıştırdığı hâlde, yalnızca üretim teknolojisindeki fark saat sıklığını değiştirmiş ve İşlemci~B programı \%25 daha kısa sürede tamamlamıştır. Başarımı etkileyen etkenlerin yalnızca yazılım ya da mimari tasarımla sınırlı olmadığı, yarı-iletken üretim teknolojisinin de doğrudan başarımı belirlediği burada açıkça görülmektedir.
 
-Saat sıklığını fiziksel olarak belirleyen etken, işlemcideki \emph{kritik yol gecikmesidir}\index{kritik yol}. Kritik yol, bir saat çevrimi içinde sinyalin geçmesi gereken en uzun mantık kapısı zinciridir. Çevrim zamanı bu gecikmenin altına düşürülemez. Aksi halde sinyaller hedef noktasına ulaşmadan yeni çevrim başlar ve devre yanlış sonuçlar üretir. Saat sıklığını artırmanın bir yolu kritik yoldaki kapı sayısını azaltmaktır (örneğin boru hattı aşamalarını daha ince dilimlere bölmek gibi); ancak bu genellikle her çevrimde yapılan iş miktarını düşürür ve BBÇ'yi artırır. İşte saat sıklığı ile BBÇ arasındaki bu ödünleşme, başarım mühendisliğinin temel zorluklarından biridir.
+Saat sıklığını fiziksel olarak belirleyen etken, işlemcideki \emph{kritik yol gecikmesidir}\index{kritik yol}. Kritik yol, bir saat çevrimi içinde sinyalin geçmesi gereken en uzun mantık kapısı zinciridir. Çevrim zamanı bu gecikmenin altına düşürülemez. Aksi hâlde sinyaller hedef noktasına ulaşmadan yeni çevrim başlar ve devre yanlış sonuçlar üretir. Saat sıklığını artırmanın bir yolu kritik yoldaki kapı sayısını azaltmaktır (örneğin boru hattı aşamalarını daha ince dilimlere bölmek gibi); ancak bu genellikle her çevrimde yapılan iş miktarını düşürür ve BBÇ'yi artırır. İşte saat sıklığı ile BBÇ arasındaki bu ödünleşme, başarım mühendisliğinin temel zorluklarından biridir.
 
 \begin{terimnotu}
 \textbf{ödünleşme} (\emph{trade-off})\,: \emph{Ödün} ``taviz, bir şeyden vazgeçme'' demektir. \emph{-leşme} eki karşılıklılık bildirir. Bir özelliği kazanmak için başka birinden vazgeçmeyi (İngilizce \emph{trade-off}, takas kavramını) ifade eder. Bilgisayar mimarisinde neredeyse her tasarım kararı bir ödünleşme barındırır.\index{ödünleşme}
 \end{terimnotu}
 
-Kritik yol gecikmesini belirleyen yalnızca mantık kapıları değildir. Kapılar arasındaki \emph{tel gecikmeleri}\index{tel gecikmesi} de toplam gecikmenin önemli bir bölümünü oluşturur. Bunu anlamak için evrendeki en hızlı şeyden, ışık hızından, başlayalım. Işık boşlukta saniyede yaklaşık 300\,000\,km yol alır. Bu, Dünya'nın çevresini bir saniyede yedi buçuk kez dolanabilecek, akıl almaz bir hızdır. Şimdi 4\,GHz'lik bir işlemciyi düşünelim: bir saat çevrimi yalnızca 250\,ps (pikosaniye, $250 \times 10^{-12}$\,s) sürer. Bu sürede ışık bile yalnızca
+Kritik yol gecikmesini belirleyen yalnızca mantık kapıları değildir. Kapılar arasındaki \emph{tel gecikmeleri}\index{tel gecikmesi} de toplam gecikmenin önemli bir bölümünü oluşturur. Bunu anlamak için evrendeki en hızlı şeyden, ışık hızından, başlayalım. Işık boşlukta saniyede yaklaşık 300\,000\,km yol alır. Bu, Dünya'nın çevresini bir saniyede yedi buçuk kez dolanabilecek, akıl almaz bir hızdır. Şimdi 4\,GHz'lik bir işlemciyi düşünelim. Bir saat çevrimi yalnızca 250\,ps (pikosaniye, $250 \times 10^{-12}$\,s) sürer. Bu sürede ışık bile yalnızca
 %
 \[
 3 \times 10^{8}\;\text{m/s} \times 250 \times 10^{-12}\;\text{s} = 0{,}075\;\text{m} = 7{,}5\;\text{cm}
@@ -428,7 +423,7 @@ don:
 
 Bu programda 8 durağan buyruk vardır. Ancak döngü 100 kez yinelendiğinde yürütülen toplam buyruk sayısı $1 + 7 \times 100 = 701$ olur (ilk \texttt{addi} bir kez, döngü gövdesindeki 7 buyruk 100'er kez). Başarım denkleminde kullanılacak değer 701'dir, 8 değil.
 
-Derleyicilerin sıkça başvurduğu en iyileme yöntemlerinden biri \emph{döngünün açılması}dır\index{döngünün açılması} (\textit{loop unrolling}). Bu yöntemde döngünün gövdesi birden fazla kopyalanarak yineleme sayısı azaltılır. Yukarıdaki döngü tamamen açıldığında döngü yapısı ortadan kalkar:
+Derleyicilerin sıkça başvurduğu eniyileme yöntemlerinden biri \emph{döngünün açılması}dır\index{döngünün açılması} (\textit{loop unrolling}). Bu yöntemde döngünün gövdesi birden fazla kopyalanarak yineleme sayısı azaltılır. Yukarıdaki döngü tamamen açıldığında döngü yapısı ortadan kalkar:
 
 \begin{lstlisting}[language=C]
 A[0]  = A[0]  + 1;
@@ -443,7 +438,7 @@ Açılmış döngüde her satır yaklaşık 4 buyruğa derlenir (yükle, artır,
 \subsection{Buyruk Başına Çevrim (BBÇ)}
 \label{subsec:bbc}
 
-Saat sıklığı, davulcunun ne kadar sık vurduğunu söyler. Buyruk sayısı, yürütülecek adım sayısını verir. Ancak bir işlemcinin birim zamanda ne kadar iş bitirdiğini anlamak için üçüncü bir bileşen daha gerekir: her buyruğun ortalama kaç çevrimde tamamlandığı. Aynı saat sıklığında çalışan iki işlemciden biri her buyruğu 2 çevrimde, diğeri 4 çevrimde bitiriyorsa, birincisi iki kat daha fazla iş yapar. İşte bu ``buyruk başına çevrim'' kavramı, saat sıklığının ve buyruk sayısının tek başına anlatamadığı gerçeği ortaya koyar.
+Saat sıklığı, davulcunun ne kadar sık vurduğunu söyler. Buyruk sayısı, yürütülecek adım sayısını verir. Ancak bir işlemcinin birim zamanda ne kadar iş bitirdiğini anlamak için üçüncü bir bileşen daha gerekir. Bu bileşen, her buyruğun ortalama kaç çevrimde tamamlandığıdır. Aynı saat sıklığında çalışan iki işlemciden biri her buyruğu 2 çevrimde, öteki 4 çevrimde bitiriyorsa, birincisi iki kat daha fazla iş yapar. İşte bu ``buyruk başına çevrim'' kavramı, saat sıklığının ve buyruk sayısının tek başına anlatamadığı gerçeği ortaya koyar.
 
 \begin{terimnotu}
 \textbf{buyruk başına çevrim} (\emph{cycles per instruction, CPI})\,: Bir buyruğun yürütülmesi için harcanan ortalama saat çevrimi sayısını veren ölçüttür. Kitapta kısaca \emph{BBÇ} olarak kullanılmaktadır.
@@ -456,7 +451,7 @@ Buyruk başına çevrim\index{buyruk başına çevrim}\index{BBÇ}\index{CPI|see
 \label{eq:bbc}
 \end{equation}
 
-Farklı buyruk türleri farklı sayıda çevrime ihtiyaç duyar. Örneğin bir toplama buyruğu 1 çevrimde, bir bellek erişim buyruğu 3--5 çevrimde tamamlanabilir. Bir programın toplam çevrim sayısı, her buyruk türünün gerektirdiği çevrim sayısı ile o buyruktan kaç kere yürütüldüğünün çarpımlarının toplamıdır:
+Farklı buyruk türleri farklı sayıda çevrime gereksinim duyar. Örneğin bir toplama buyruğu 1 çevrimde, bir bellek erişim buyruğu 3--5 çevrimde tamamlanabilir. Bir programın toplam çevrim sayısı, her buyruk türünün gerektirdiği çevrim sayısı ile o buyruktan kaç kere yürütüldüğünün çarpımlarının toplamıdır:
 \begin{equation}
 \text{Toplam çevrim sayısı} = \sum_{i=1}^{n} \text{Çevrim}_i \times S_i
 \label{eq:toplam-cevrim}
@@ -517,7 +512,61 @@ BBÇ'nin tersi olan \textbf{Çevrim Başına Buyruk}\index{çevrim başına buyr
 \label{eq:cbb}
 \end{equation}
 
-\noindent BBÇ'nin düşük olması istenirken ÇBB'nin yüksek olması istenir. İkisi aynı bilgiyi ters yönden ifade eder. Yukarıdaki örnekte RISC-V'in ÇBB'si $1/1{,}86 \approx 0{,}54$, x86'nın ÇBB'si $1/2{,}75 \approx 0{,}36$'dır. RISC-V her çevrimde ortalama yarım buyruk bitirirken x86 üçte birden biraz fazlasını bitirir. Çağdaş çok yollu işlemciler ise her çevrimde birden fazla buyruk başlatıp tamamlayabildiği için ÇBB\,$>$\,1 değerlerine ulaşabilir. İşlemci üreticileri başarım sunumlarında genellikle ÇBB'yi tercih eder çünkü ``daha yüksek = daha iyi'' sezgisi daha kolay kavranır.
+\noindent BBÇ'nin düşük olması istenirken ÇBB'nin yüksek olması istenir. İkisi aynı bilgiyi ters yönden ifade eder. Yukarıdaki örnekte RISC-V'in ÇBB'si $1/1{,}86 \approx 0{,}54$, x86'nın ÇBB'si $1/2{,}75 \approx 0{,}36$'dır. RISC-V her çevrimde ortalama yarım buyruk bitirirken x86 üçte birden biraz fazlasını bitirir. Çağdaş çoklu buyruk başlatımlı işlemciler ise her çevrimde birden fazla buyruk başlatıp tamamlayabildiği için ÇBB\,$>$\,1 değerlerine ulaşabilir. İşlemci üreticileri başarım sunumlarında genellikle ÇBB'yi tercih eder çünkü ``daha yüksek = daha iyi'' sezgisi daha kolay kavranır.
+İki ölçütün ne saydığını Şekil~\ref{fig:bbc-cbb-kavram} yan yana gösterir. Aynı sekiz çevrimlik pencerede buyruk pahalılaştıkça kutular genişler ve pencereye daha azı sığar.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize]
+\def\u{1.15}          % bir saat çevriminin genişliği
+\def\h{0.70}          % kutu yüksekliği
+\def\yA{0} \def\yB{-1.80} \def\yC{-3.60}
+
+% ---- üstte saat çevrimi ölçeği ----
+\node[font=\scriptsize\bfseries, text=sinyalmavi] at ({4*\u},{\h+1.02}) {saat çevrimi};
+\foreach \i in {1,...,8} {
+    \node[font=\scriptsize, text=blokgri!40!black] at ({(\i-0.5)*\u},{\h+0.40}) {\i};
+}
+\draw[thin, blokgri!60!black] (0,{\h+0.16}) -- ({8*\u},{\h+0.16});
+
+\foreach \yy/\bbc/\rnk/\w/\n/\alt/\sag/\cbb/\oku in {%
+    \yA/1/blokmavi/1/8/{bir buyruk bir çevrimde}/{8 çevrimde 8 buyruk}/{Ç\kern-0.5pt BB = 1}/{çevrimde bir buyruk},
+    \yB/2/blokyesil/2/4/{bir buyruk iki çevrimde}/{8 çevrimde 4 buyruk}/{Ç\kern-0.5pt BB = 0{,}5}/{çevrimde yarım buyruk},
+    \yC/4/bloksari/4/2/{bir buyruk dört çevrimde}/{8 çevrimde 2 buyruk}/{Ç\kern-0.5pt BB = 0{,}25}/{çevrimde çeyrek buyruk}}
+{
+    % sol: BBÇ okuması
+    \node[anchor=east, font=\small\bfseries, text=sinyalmavi] at (-0.32,{\yy+\h+0.06}) {BB\c{C} = \bbc};
+    \node[anchor=east, font=\scriptsize, text=blokgri!30!black] at (-0.32,{\yy+0.04}) {\alt};
+    % kutular
+    \foreach \k in {1,...,\n} {
+        \pgfmathsetmacro{\x}{(\k-1)*\w*\u}
+        \draw[fill=\rnk, draw=sinyalmavi, rounded corners=2pt]
+            ({\x+0.06},\yy) rectangle ({\x+\w*\u-0.06},{\yy+\h});
+        \node[font=\scriptsize, text=sinyalmavi] at ({\x+\w*\u/2},{\yy+\h/2}) {\k};
+    }
+    % sağ: ÇBB okuması. Soldaki BBÇ ile aynı hizada; iki oran karşılıklı,
+    % aradaki sayım ikisinin ortak zeminini gösteriyor.
+    \node[anchor=west, font=\small\bfseries, text=sinyalmavi] at ({8*\u+0.42},{\yy+\h+0.06}) {\cbb};
+    \node[anchor=west, font=\scriptsize, text=blokgri!30!black] at ({8*\u+0.42},{\yy+0.04}) {\oku};
+    % ortada: kutuların altında, ayırıcı çizginin üstünde sayım
+    \node[font=\scriptsize\bfseries, text=blokgri!20!black] at ({4*\u},{\yy-0.34}) {\sag};
+}
+
+% ---- satır ayırıcıları ----
+\foreach \yy in {-0.72, -2.52} {
+    \draw[thin, blokgri!55!black] (-4.3,\yy) -- ({8*\u+4.6},\yy);
+}
+\end{tikzpicture}%
+}
+\caption[Buyruk başına çevrim ile çevrim başına buyruk]{Buyruk başına çevrim ile
+çevrim başına buyruğun ne saydığı. Bir kutunun genişliği o buyruğun harcadığı
+çevrim sayısıdır; kutu içindeki sayı kaçıncı buyruk olduğunu gösterir. Soldaki
+okuma bir buyruğun kaç çevrim harcadığını, sağdaki okuma bir çevrimde kaç buyruk
+bittiğini söyler. Buyruk pahalılaştıkça aynı sürede daha azı biter; BBÇ
+yükselirken ÇBB düşer.}
+\label{fig:bbc-cbb-kavram}
+\end{figure}
 
 \subsection{Hepsini Bir Araya Getirelim: Yürütme Zamanı Denklemi}
 \label{subsec:yurutme-zamani-denklemi}
@@ -536,20 +585,21 @@ Denklemin birim çözümlemesini yaparak doğruluğunu sınayabiliriz. Her çarp
 \label{eq:yurutme-birim}
 \end{equation}
 
-Bu denklemin en can alıcı iletisi şudur: \textbf{üç bileşen birbirinden bağımsız değildir.} Birini iyileştirmeye çalışmak, diğerlerini kötüleştirebilir:
+Bu denklemin en can alıcı iletisi şudur: \textbf{üç bileşen birbirinden bağımsız değildir.} Birini iyileştirmeye çalışmak, ötekileri kötüleştirebilir:
 \begin{itemize}
-    \item Saat sıklığını artırmak için boru hattı derinleştirilir $\rightarrow$ BBÇ artar (her buyruk daha çok aşamadan geçer).
+    \item Saat sıklığını artırmak için boru hattı derinleştirilir $\rightarrow$ BBÇ artar (yanlış dallanma öngörüsünün ve durmaların bedeli büyür).
     \item Buyruk sayısını azaltmak için karmaşık buyruklar tanımlanır (CISC yaklaşımı) $\rightarrow$ BBÇ artar (karmaşık buyruklar daha çok çevrim ister).
     \item BBÇ'yi düşürmek için sırasız yürütüm kullanılır $\rightarrow$ devre karmaşıklığı artar ve saat sıklığı düşebilir.
 \end{itemize}
 
-Dolayısıyla herhangi bir bileşeni tek başına eniyilemeye çalışmak yanıltıcıdır. Bir bileşendeki kazanım, diğerindeki kayıpla silinebilir. İyi bir tasarımcı her zaman \emph{toplam yürütme zamanına} bakar, tek bir bileşene değil. Bu etkileşimlerin ayrıntılı dökümünü Bölüm~\ref{subsec:basarim-faktorleri}'de inceleyeceğiz.
+Dolayısıyla herhangi bir bileşeni tek başına eniyilemeye çalışmak yanıltıcıdır. Bir bileşendeki kazanım, ötekindeki kayıpla silinebilir. İyi bir tasarımcı her zaman \emph{toplam yürütme zamanına} bakar, tek bir bileşene değil. Bu etkileşimlerin ayrıntılı dökümünü Bölüm~\ref{subsec:basarim-faktorleri}'de inceleyeceğiz.
 
 \begin{tanim}[Tasarım İlkesi 2: İyi tasarım, iyi ödünleşme gerektirir]
 Mühendislikte bedava kazanım yoktur\index{ödünleşme}\index{trade-off|see{ödünleşme}}. Bir özelliği iyileştirmek, neredeyse her zaman bir başka özellikten ödün vermeyi gerektirir. Saat sıklığını artırmak güç tüketimini yükseltir; işlem hacmini artırmak gecikmeyi büyütebilir; güç tüketimini düşürmek başarımı sınırlar; yonga alanını büyütmek maliyeti artırır. İyi bir mimar, bu ödünleşmelerin farkında olarak hedef iş yüküne en uygun dengeyi kurar. Örneğin masaüstü bilgisayar tasarımcısı düşük gecikmeye, sunucu tasarımcısı yüksek işlem hacmine, gömülü sistem tasarımcısı ise düşük güç tüketimine öncelik verir. Her biri farklı bir ödünleşme tercihidir.
 \end{tanim}
 
-\begin{ornek}[2.2]
+\begin{ornek}
+\label{orn:b2-100-buyruktan-olusan-personel-java}
 100 buyruktan oluşan \texttt{Personel.java} programının kullandığı buyruk türleri ve bu buyruk türlerinin program içindeki oranı tabloda verilmiştir. Bu program işlemcisi 200\,MHz olan bir bilgisayarda kaç saniyede yürütülür? Tüm program için BBÇ nedir?
 
 \begin{center}
@@ -565,7 +615,8 @@ N & \%5  & 5 \\
 \end{tabular}
 \end{center}
 
-\textbf{Çözüm:} Programda K türü buyruklardan 38, L'den 15, M'den 42, N'den 5 adet bulunmaktadır.
+\cozum
+Programda K türü buyruklardan 38, L'den 15, M'den 42, N'den 5 adet bulunmaktadır.
 
 \[
 \text{BBÇ} = \frac{38 \times 1 + 15 \times 3 + 42 \times 4 + 5 \times 5}{100} = \frac{276}{100} = 2{,}76
@@ -577,7 +628,8 @@ N & \%5  & 5 \\
 \end{ornek}
 
 
-\begin{ornek}[2.3]
+\begin{ornek}
+\label{orn:b2-ayni-program-kez-farkli-bir}
 Aynı program bu kez farklı bir mimariye sahip, 300\,MHz'lik saat sıklığı olan işlemcili bir bilgisayarda çalıştırılmak istenmiştir.
 
 \begin{center}
@@ -593,12 +645,12 @@ N & \%5  & 4 \\
 \end{tabular}
 \end{center}
 
-\textbf{Çözüm:}
+\cozum*
 \[
 \text{Yürütme zamanı} = \frac{38 \times 2 + 15 \times 3 + 42 \times 8 + 5 \times 4}{300 \times 10^6} = \frac{477}{300 \times 10^6} = 1{,}59 \; \mu\text{s}
 \]
 
-Personel.java programı Örnek~2.2'deki bilgisayarda 1,38\,$\mu$s'de, bu bilgisayarda ise 1,59\,$\mu$s'de çalışmıştır. Saat sıklığının artması tek başına değerlendirilerek bilgisayar başarımının artacağı öngörülemez.
+Personel.java programı Örnek~\ref{orn:b2-100-buyruktan-olusan-personel-java}'deki bilgisayarda 1,38\,$\mu$s'de, bu bilgisayarda ise 1,59\,$\mu$s'de çalışmıştır. Saat sıklığının artması tek başına değerlendirilerek bilgisayar başarımının artacağı öngörülemez.
 \end{ornek}
 
 
@@ -624,14 +676,15 @@ Gecikme ve işlem hacmini somutlaştırmak için bir taşımacılık benzetmesi 
 \textbf{örün} (\emph{web})\,: İngilizce \emph{web} sözcüğü ``ağ, örülmüş yapı'' anlamına gelir. Türkçe karşılığı olan \emph{örün}, \emph{örmek} fiilinden türetilmiştir ve ODTÜ Bilişim Terimleri Sözlüğü'nde yer almaktadır. Tıpkı İngilizcedeki \emph{web} gibi ``birbirine bağlı düğümlerden oluşan örüntü'' kavramını yansıtır. Bu kitapta \emph{web sunucusu} yerine \emph{örün sunucusu}, \emph{web tarayıcısı} yerine \emph{örün tarayıcısı} kullanılmıştır.\index{örün (web)}
 \end{terimnotu}
 
-\begin{ornek}[2.4]
+\begin{ornek}
+\label{orn:b2-bir-orun-sunucusu-her-istegi}
 Bir örün sunucusu her isteği 10\,ms'de yanıtlar (gecikme = 10\,ms). Aynı anda en fazla 8 istek işleyebilir.
 \begin{enumerate}[(a)]
     \item Sunucunun işlem hacmi nedir?
     \item Her isteğin gecikmesini 20\,ms'ye çıkaran ama 32 eş zamanlı isteği destekleyen yeni bir sunucu tasarlanırsa işlem hacmi ne olur?
 \end{enumerate}
 
-\textbf{Çözüm:}
+\cozum
 \begin{enumerate}[(a)]
     \item $\text{İşlem hacmi} = \frac{8}{10\,\text{ms}} = 800$ istek/s
     \item $\text{İşlem hacmi} = \frac{32}{20\,\text{ms}} = 1600$ istek/s. Gecikme 2 kat kötüleşse de işlem hacmi 2 kat artmıştır.
@@ -645,49 +698,47 @@ Bir örün sunucusu her isteği 10\,ms'de yanıtlar (gecikme = 10\,ms). Aynı an
 % ---- Sol panel: Gecikme ----
 \begin{scope}[xshift=-4.2cm]
     % Başlık
-    \node[font=\small\bfseries, text=sinyalmavi] at (1.8, 4.6) {Gecikme};
-    \node[font=\footnotesize, text=gray!70] at (1.8, 4.2) {(Latency)};
+    \node[font=\small\bfseries, text=sinyalmavi] at (1.8, 4.0) {Gecikme};
+    \node[font=\footnotesize, text=gray!70] at (1.8, 3.6) {(Latency)};
 
     % Zaman ekseni
-    \draw[thick, ->] (0, 0) -- (0, 4.0) node[above, font=\footnotesize\bfseries] {Zaman};
+    \draw[thick, ->] (0, 0) -- (0, 3.3) node[above, font=\footnotesize\bfseries] {Zaman};
 
     % Tek isteğin zaman çubuğu
-    \fill[sinyalmavi!25] (0.4, 0.3) rectangle (3.2, 3.5);
-    \draw[sinyalmavi, line width=1.2pt] (0.4, 0.3) rectangle (3.2, 3.5);
+    \fill[sinyalmavi!25] (0.4, 0.3) rectangle (3.2, 2.9);
+    \draw[sinyalmavi, line width=1.2pt] (0.4, 0.3) rectangle (3.2, 2.9);
 
     % Çift yönlü ok: gecikme
-    \draw[<->, sinyalmavi, thick] (3.4, 0.3) -- (3.4, 3.5);
-    \node[font=\footnotesize\bfseries, text=sinyalmavi, rotate=90, anchor=south]
-        at (3.7, 1.9) {$t = 10\,\text{ms}$};
+    \draw[<->, sinyalmavi, thick] (3.45, 0.3) -- (3.45, 2.9);
+    \node[font=\footnotesize\bfseries, text=sinyalmavi, rotate=90, anchor=north]
+        at (3.55, 1.6) {$t = 10\,\text{ms}$};
 
     % İstek etiketi
     \node[font=\footnotesize\bfseries, align=center, text=sinyalmavi!70!black]
-        at (1.8, 1.9) {İstek 1};
+        at (1.8, 1.6) {İstek 1};
 
     % Başlangıç/bitiş noktaları
     \filldraw[sinyalmavi] (0.4, 0.3) circle (2.5pt);
-    \filldraw[sinyalmavi] (0.4, 3.5) circle (2.5pt);
-    \node[font=\scriptsize, left] at (0.35, 0.3) {Başla};
-    \node[font=\scriptsize, left] at (0.35, 3.5) {Bitir};
+    \filldraw[sinyalmavi] (0.4, 2.9) circle (2.5pt);
+    \node[font=\scriptsize, left] at (-0.05, 0.3) {Başla};
+    \node[font=\scriptsize, left] at (-0.05, 2.9) {Bitir};
 \end{scope}
 
 % ---- Orta ayırıcı ----
-\draw[gray!30, very thick, dashed] (0, -0.3) -- (0, 4.8);
-\node[font=\footnotesize\bfseries, text=gray!50, rotate=90] at (0.25, 2.2) {vs};
+\draw[gray!30, very thick, dashed] (0.15, -0.1) -- (0.15, 4.2);
+\node[font=\footnotesize\bfseries, text=gray!50, rotate=90] at (0.4, 1.6) {vs};
 
 % ---- Sağ panel: İşlem Hacmi ----
-\begin{scope}[xshift=0.8cm]
+\begin{scope}[xshift=1.3cm]
     % Başlık
-    \node[font=\small\bfseries, text=sinyalyesil!70!black] at (2.8, 4.6) {İşlem Hacmi};
-    \node[font=\footnotesize, text=gray!70] at (2.8, 4.2) {(Throughput)};
+    \node[font=\small\bfseries, text=sinyalyesil!70!black] at (1.98, 4.0) {İşlem Hacmi};
+    \node[font=\footnotesize, text=gray!70] at (1.98, 3.6) {(Throughput)};
 
     % Zaman ekseni
-    \draw[thick, ->] (0, 0) -- (0, 4.0) node[above, font=\footnotesize\bfseries] {Zaman};
+    \draw[thick, ->] (0, 0) -- (0, 3.3) node[above, font=\footnotesize\bfseries] {Zaman};
 
-    % Çubuk yüksekliği: 8 istek 10ms'de → her biri 0.46 birim
-    \def\bw{0.42}  % bar width
-    \def\bh{3.2}   % toplam yükseklik (10ms ~ tüm panel)
-    \def\ph{0.36}  % her bar yüksekliği
+    \def\bw{0.42}  % çubuk genişliği
+    \def\bh{2.6}   % toplam yükseklik (10 ms)
 
     % 8 istek aynı anda (boru hattı / koşut işleme)
     \foreach \i in {0,...,7} {
@@ -698,24 +749,22 @@ Bir örün sunucusu her isteği 10\,ms'de yanıtlar (gecikme = 10\,ms). Aynı an
             at ({0.3 + \i*\bw + \bw/2 - 0.02}, {0.3 + \bh/2}) {\i};
     }
 
-    % Toplam süre oku
-    \draw[<->, sinyalyesil!70!black, thick] (0.3, 3.7) -- ({0.3 + 8*\bw - 0.04}, 3.7);
-    \node[font=\scriptsize\bfseries, text=sinyalyesil!70!black, above]
-        at ({0.3 + 4*\bw}, 3.75) {$t = 10\,\text{ms}$};
+    % Toplam süre oku (zaman ekseni dikey olduğundan ok da dikey)
+    \draw[<->, sinyalyesil!70!black, thick] (3.87, 0.3) -- (3.87, {0.3 + \bh});
+    \node[font=\footnotesize\bfseries, text=sinyalyesil!70!black, rotate=90, anchor=north]
+        at (3.97, 1.6) {$t = 10\,\text{ms}$};
 
-    % Altında: 8 istek/10ms etiketi
+    % Sağdaki boşlukta: tamamlanan istek sayısı ve işlem hacmi formülü
     \node[font=\footnotesize\bfseries, text=sinyalyesil!70!black]
-        at ({0.3 + 4*\bw - 0.02}, -0.15) {8 istek tamamlandı};
-
-    % İşlem hacmi formülü
+        at (6.45, 2.3) {8 istek tamamlandı};
     \node[font=\small\bfseries, text=sinyalyesil!80!black]
-        at ({0.3 + 4*\bw - 0.02}, -0.65)
+        at (6.45, 1.3)
         {$\displaystyle\frac{8\;\text{istek}}{10\;\text{ms}} = 800\;\text{istek/s}$};
 \end{scope}
 
 % ---- Alt not ----
 \node[font=\footnotesize, text=gray!60, align=center]
-    at (0, -1.4) {Gecikme: tek bir isteğin uçtan uca süresi. \quad
+    at (2.1, -0.5) {Gecikme: tek bir isteğin uçtan uca süresi. \quad
                   İşlem hacmi: birim zamanda tamamlanan istek sayısı.};
 \end{tikzpicture}
 \caption[Gecikme ve işlem hacmi karşılaştırması]{Gecikme ve işlem hacmi karşılaştırması. Gecikme tek bir isteğin ne kadar sürdüğünü, işlem hacmi ise birim zamanda kaç isteğin tamamlandığını ölçer. Aynı süre içinde tek bir isteği izlemek gecikmeyi, tüm istekleri saymak işlem hacmini verir.}
@@ -733,7 +782,7 @@ Başarım denklemini oluşturan üç temel bileşen (buyruk sayısı, BBÇ ve sa
 \caption{Başarım bileşenlerini etkileyen tasarım katmanları}
 \label{tab:basarim-etki}
 \small
-\begin{tabular}{lp{3.2cm}p{3.2cm}p{3.2cm}}
+\begin{tabular}{lp{3.0cm}p{3.0cm}p{3.0cm}}
 \toprule
 \textbf{Tasarım katmanı} & \textbf{Buyruk sayısı} & \textbf{BBÇ} & \textbf{Saat sıklığı} \\
 \midrule
@@ -752,13 +801,13 @@ Devre tasarımı & Yok        & Yok        & Doğrudan    \\
 
 Bu etkileşimleri daha somut olarak inceleyelim:
 \begin{itemize}
-    \item \textbf{Algoritma $\rightarrow$ buyruk sayısı:} Kabarcık sıralaması $O(n^2)$ buyruk üretirken hızlı sıralama $O(n \log n)$ buyruk üretir. Doğru algoritma seçimi, donanım eniyilemesinden çok daha büyük bir etki yaratabilir. 10\,000 öğeyi sıralamak için kabarcık sıralaması $\sim$100 milyon karşılaştırma yaparken hızlı sıralama $\sim$130 bin karşılaştırma yapar, yaklaşık 770 kat fark. Saat sıklığını 770 kat artırmak olanaksızdır, oysa algoritmayı değiştirmek bir satırlık iştir.
+    \item \textbf{Algoritma $\rightarrow$ buyruk sayısı:} Kabarcık sıralaması $O(n^2)$ buyruk üretirken hızlı sıralama $O(n \log n)$ buyruk üretir. Doğru algoritma seçimi, donanım eniyilemesinden çok daha büyük bir etki yaratabilir. 10\,000 öğeyi sıralamak için kabarcık sıralaması $\sim$50 milyon karşılaştırma yaparken hızlı sıralama $\sim$130 bin karşılaştırma yapar, yaklaşık 385 kat fark. Saat sıklığını 385 kat artırmak olanaksızdır, oysa algoritmayı değiştirmek bir satırlık iştir.
 
-    \item \textbf{Derleyici $\rightarrow$ buyruk sayısı ve BBÇ:} Eniyileyici bir derleyici döngü açma (\emph{loop unrolling}) ile buyruk sayısını artırabilir ama dallanma buyruklarını azaltarak BBÇ'yi düşürebilir. Aynı kaynak kodu farklı eniyileme düzeyleriyle derlenmesi (\texttt{-O0} ile \texttt{-O3} gibi) \%30--300 başarım farkı yaratabilir.
+    \item \textbf{Derleyici $\rightarrow$ buyruk sayısı ve BBÇ:} Eniyileyici bir derleyici döngü açma (\emph{loop unrolling}) ile durağan buyruk sayısını artırabilir ama dallanma buyruklarını azaltarak BBÇ'yi düşürebilir. Aynı kaynak kodu farklı eniyileme düzeyleriyle derlenmesi (\texttt{-O0} ile \texttt{-O3} gibi) \%30--300 başarım farkı yaratabilir.
 
     \item \textbf{BKM $\rightarrow$ buyruk sayısı ve BBÇ:} CISC mimariler az sayıda karmaşık buyrukla (düşük buyruk sayısı, yüksek BBÇ), RISC mimariler ise çok sayıda basit buyrukla (yüksek buyruk sayısı, düşük BBÇ) aynı işi yapar. Hangisinin daha hızlı olduğu \emph{toplam çevrim sayısına} bağlıdır.
 
-    \item \textbf{Mikromimari $\rightarrow$ BBÇ ve saat sıklığı:} Sırasız yürütüm\index{sırasız yürütüm} mikromimarisi veri bağımlılıkları olan buyrukları yeniden sıralayarak BBÇ'yi düşürür ama gerektirdiği karmaşık denetim mantığı kritik yolu uzatabilir ve saat sıklığını sınırlayabilir. Tersine, sıralı (\emph{in-order}) bir tasarım daha yüksek saat sıklığına ulaşabilir ama BBÇ'si daha yüksektir.
+    \item \textbf{Mikromimari $\rightarrow$ BBÇ ve saat sıklığı:} Sırasız yürütüm\index{sırasız yürütüm} mikromimarisi bağımlılığı olmayan buyrukları öne alarak BBÇ'yi düşürür ama gerektirdiği karmaşık denetim mantığı kritik yolu uzatabilir ve saat sıklığını sınırlayabilir. Tersine, sıralı (\emph{in-order}) bir tasarım daha yüksek saat sıklığına ulaşabilir ama BBÇ'si daha yüksektir.
 \end{itemize}
 
 Yürütme zamanı denklemi başarımın yazılım ve donanım tasarımı boyutunu özetler. Ancak gerçek dünyada başarımı etkileyen \emph{fiziksel ve çevresel} etkenler de göz ardı edilemez:
@@ -792,7 +841,8 @@ Saniye Başına İşlenen Milyon Buyruk\index{MIPS (ölçüm birimi)} (\emph{Mil
 Bir saniyede işlenen buyruk sayısı ilk bakışta mantıklı bir başarım ölçütü gibi görünür; ancak farklı buyruk kümeleri farklı karmaşıklıkta buyruklar içerdiğinden MIPS değeri yanıltıcı sonuçlar verebilir. Aşağıdaki örnekte bu durum somut olarak gösterilmektedir.
 
 
-\begin{ornek}[2.5]
+\begin{ornek}
+\label{orn:b2-aysegul-demre-nin-bilgisayarlarindaki-islemciler}
 Ayşegül ve Demre'nin bilgisayarlarındaki işlemciler aynıdır ve saat sıklıkları 200\,MHz'dir. MIPS değerlerini karşılaştırın.
 
 \begin{center}
@@ -810,7 +860,7 @@ N & 4  & 4 & N & 4  & 4 \\
 \end{tabular}
 \end{center}
 
-\textbf{Çözüm:}\\
+\cozum
 Ayşegül: toplam buyruk: $8+4+2+4 = 18$\,M. Toplam çevrim: $8 \times 2 + 4 \times 3 + 2 \times 8 + 4 \times 4 = 60$\,M çevrim.
 \[
 t_A = \frac{60 \times 10^6}{200 \times 10^6} = 0{,}3 \text{\,s}, \qquad \text{MIPS}_A = \frac{18}{0{,}3} = 60{,}0
@@ -825,13 +875,13 @@ Demre'nin yürütme zamanı daha uzundur (0,38\,s $>$ 0,30\,s). Dolayısıyla \t
 \begin{bilginot}[Pazarlama Savaşlarında Başarım Ölçütleri]
 Başarım ölçütlerinin pazarlama aracına dönüşmesinin uzun bir tarihi vardır. DEC\index{DEC}, 1977'de VAX-11/780\index{VAX-11/780} işlemcisini ``1 MIPS makine'' diye tanıttı. Oysa gerçekte saniyede yaklaşık 500\,000 buyruk yürütüyordu. Tartışma öyle büyüdü ki DEC sonunda kendi ``VAX MIPS'' birimini tanımlamak zorunda kaldı.
 
-Benzer bir pazarlama savaşı kayan nokta başarımında da yaşandı. Apple\index{Apple}, 1999'da Power Mac G4'ü\index{Power Mac G4} piyasaya sürerken PowerPC G4\index{PowerPC} işlemcisinin 1~gigaflop'u aşmasını öne çıkardı ve bilgisayarı ``kişisel süper bilgisayar'' olarak pazarladı. Steve Jobs, Soğuk Savaş döneminden kalma ABD ihracat yasalarına göre bu eşiği aşan bilgisayarların ``mühimmat'' sayıldığını hatırlattı. Bir televizyon reklamında bilgisayarın etrafı tanklarla sarıldı, Intel tabanlı PC'ler ise ``zararsız'' ilan edildi. Gerçekte aynı dönemde Intel işlemciler pek çok iş yükünde benzer ya da daha iyi başarım gösteriyordu. Fark, hangi ölçütün seçildiğindeydi. Nitekim Apple, 2005'te Intel'e geçerek bu başarım yarışını uygulamada kaybettiğini kabul etti.
+Kayan nokta başarımında da benzer bir pazarlama savaşı yaşandı. Apple\index{Apple}, 1999'da Power Mac G4'ü\index{Power Mac G4} piyasaya sürerken PowerPC G4\index{PowerPC} işlemcisinin 1~gigaflop'u aşmasını öne çıkardı ve bilgisayarı ``kişisel süper bilgisayar'' olarak pazarladı. Steve Jobs, Soğuk Savaş döneminden kalma ABD ihracat yasalarına göre bu eşiği aşan bilgisayarların ``mühimmat'' sayıldığını hatırlattı. Bir televizyon reklamında bilgisayarın etrafı tanklarla sarıldı, Intel tabanlı PC'ler ise ``zararsız'' ilan edildi. Gerçekte aynı dönemde Intel işlemciler pek çok iş yükünde benzer ya da daha iyi başarım gösteriyordu. Fark, hangi ölçütün seçildiğindeydi. Nitekim Apple, 2005'te Intel'e geçerek bu başarım yarışını uygulamada kaybettiğini kabul etti.
 \end{bilginot}
 
 Saniye başına milyon kayan nokta\index{kayan nokta} işlemi, \emph{MFLOPS}\index{MFLOPS} (Million Floating Point Operations per Second) olarak kısaltılır ve yalnızca kayan nokta (floating point) işlemleri yapan buyrukların sayısını hesaba katar. Değişik bilgisayarlarda kayan nokta işlemleri farklılık gösterdiği için MFLOPS da tutarlı bir başarım ölçütü değildir.
 
 \begin{terimnotu}
-\textbf{kayan nokta} (\emph{floating point})\,: İngilizce \emph{floating point} terimi, ondalık ayırıcının sayı içinde ``kayabildiğini'' ifade eder. Türkçede ondalık ayırıcı olarak nokta değil \emph{virgül} kullanıldığından ($3{,}14$ gibi), aslında bu terime ``kayan virgül'' demek dilimize daha uygun olurdu. Nitekim bazı Türkçe kaynaklarda \emph{kayan virgüllü sayı} ifadesine rastlanır. Ne var ki \emph{floating point} karşılığı olarak \emph{kayan nokta}\index{kayan nokta} kullanımı hem uluslararası literatürle tutarlılık hem de yaygınlık açısından bir öz ad haline gelmiştir. Bu kitapta biz de \emph{kayan nokta} ifadesini kullanıyoruz.
+\textbf{kayan nokta} (\emph{floating point})\,: İngilizce \emph{floating point} terimi, ondalık ayırıcının sayı içinde ``kayabildiğini'' ifade eder. Türkçede ondalık ayırıcı olarak nokta değil \emph{virgül} kullanıldığından ($3{,}14$ gibi), aslında bu terime ``kayan virgül'' demek dilimize daha uygun olurdu. Nitekim bazı Türkçe kaynaklarda \emph{kayan virgüllü sayı} ifadesine rastlanır. Ne var ki \emph{floating point} karşılığı olarak \emph{kayan nokta}\index{kayan nokta} kullanımı hem uluslararası literatürle tutarlılık hem de yaygınlık açısından bir öz ad hâline gelmiştir. Bu kitapta biz de \emph{kayan nokta} ifadesini kullanıyoruz.
 \end{terimnotu}
 
 \subsection{FLOPS ve Türevleri}
@@ -863,16 +913,17 @@ EFLOPS\index{EFLOPS}  & $10^{18}$ & Kentilyon & Ekzaölçek süper bilgisayarlar
 \end{tabular}
 \end{center}
 
-Kayan nokta işlemleri farklı duyarlık düzeylerinde gerçekleştirilebilir. \emph{Çift duyarlık}\index{çift duyarlık} (FP64, 64 bit), bilimsel hesaplamada altın standart iken yapay zeka eğitiminde genellikle \emph{tek duyarlık}\index{tek duyarlık} (FP32) veya \emph{yarı duyarlık}\index{yarı duyarlık} (FP16/BF16) kullanılır. Bazı çıkarım iş yükleri INT8 hatta INT4 gibi düşük duyarlıklı tam sayı biçimlerini bile tercih eder. Bu nedenle bir FLOPS değeri karşılaştırılırken hangi duyarlık düzeyinde ölçüldüğü mutlaka belirtilmeli.
+Kayan nokta işlemleri farklı duyarlık düzeylerinde gerçekleştirilebilir. \emph{Çift duyarlık}\index{çift duyarlık} (FP64, 64 bit), bilimsel hesaplamada altın standart iken yapay zekâ eğitiminde genellikle \emph{tek duyarlık}\index{tek duyarlık} (FP32) veya \emph{yarı duyarlık}\index{yarı duyarlık} (FP16/BF16) kullanılır. Bazı çıkarım iş yükleri INT8 hatta INT4 gibi düşük duyarlıklı tam sayı biçimlerini bile tercih eder. Bu nedenle bir FLOPS değeri karşılaştırılırken hangi duyarlık düzeyinde ölçüldüğü mutlaka belirtilmeli.
 
 \begin{bilginot}[Tepe Başarım ve Gerçek Başarım]
-Bir işlemcinin katalog değeri olarak verilen FLOPS rakamı \emph{tepe başarım}\index{tepe başarım} (peak performance) olup, tüm birimlerin her çevrimde tam kapasiteyle çalıştığı kuram düzeyinde bir üst sınırdır. Gerçek uygulamalarda bellek darboğazları, dal yanlış kestirimleri ve veri bağımlılıkları nedeniyle genellikle tepe başarımın \%10--60'ı arasında bir \emph{sürdürülebilir başarım}\index{sürdürülebilir başarım} (sustained performance) elde edilir. Bir sistemin gerçek kapasitesini anlamak için LINPACK\index{LINPACK} gibi karşılaştırma ölçütlerindeki sürdürülebilir değerlere bakmak gerekir.
+Bir işlemcinin katalog değeri olarak verilen FLOPS rakamı \emph{tepe başarım}\index{tepe başarım} (peak performance) olup, tüm birimlerin her çevrimde tam kapasiteyle çalıştığı kuram düzeyinde bir üst sınırdır. Gerçek uygulamalarda bellek darboğazları, yanlış dallanma öngörüleri ve veri bağımlılıkları nedeniyle genellikle tepe başarımın \%10--60'ı arasında bir \emph{sürdürülebilir başarım}\index{sürdürülebilir başarım} (sustained performance) elde edilir. Bir sistemin gerçek kapasitesini anlamak için LINPACK\index{LINPACK} gibi karşılaştırma ölçütlerindeki sürdürülebilir değerlere bakmak gerekir.
 \end{bilginot}
 
-\begin{ornek}[2.6]
+\begin{ornek}
+\label{orn:b2-bir-gpu-nun-teknik-ozelliklerinde}
 Bir GPU'nun teknik özelliklerinde 5120 CUDA çekirdeği, 1,5\,GHz saat sıklığı ve her çekirdeğin çevrim başına 2 tek duyarlıklı (FP32) kayan nokta işlemi yapabildiği belirtilmiştir. Bu GPU'nun FP32 tepe başarımını TFLOPS cinsinden hesaplayın.
 
-\textbf{Çözüm:}
+\cozum*
 \[
 \text{FLOPS}_{\text{FP32}} = 5120 \times 1{,}5 \times 10^9 \times 2 = 15{,}36 \times 10^{12} = 15{,}36 \; \text{TFLOPS}
 \]
@@ -882,32 +933,32 @@ Bir GPU'nun teknik özelliklerinde 5120 CUDA çekirdeği, 1,5\,GHz saat sıklı�
 2003 yapımı \emph{Terminator 3: Rise of the Machines} filminde insanlığı tehdit eden yapay zekâ Skynet'in işlem gücü 60~TFLOPS olarak belirtilir. O dönem için korku verici bir rakamdır. Bugünün gözüyle bakıldığında tablo oldukça farklıdır. Tek bir NVIDIA H100\index{NVIDIA!H100} GPU, FP8 duyarlığında yaklaşık 4~PFLOPS tepe başarıma ulaşır, Skynet'in yaklaşık 67 katı. Hatta bir oyun konsolu olan PlayStation~5 bile $\sim$10~TFLOPS FP32 başarımıyla Skynet'in altıda birini tek başına karşılar. Bu karşılaştırma, Moore Yasası'nın 20~yılda hesaplama kapasitesini ne denli ileriye taşıdığının çarpıcı bir göstergesidir.
 \end{bilginot}
 
-\subsection{Yapay Zeka İş Yüklerinde Başarım}
+\subsection{Yapay Zekâ İş Yüklerinde Başarım}
 \label{subsec:yz-basarim}
 
-Yapay zeka ve özellikle derin öğrenme\index{derin öğrenme} iş yükleri, geleneksel MİB uygulamalarından temelden farklı başarım gereksinimleri ortaya koyar. Bir sinir ağının eğitimi sırasında milyarlarca çarpma-toplama işlemi tekrar tekrar gerçekleştirilir. Bu işlemler büyük ölçüde koşut ve düzenli veri erişim örüntüsüne sahiptir.
+Yapay zekâ ve özellikle derin öğrenme\index{derin öğrenme} iş yükleri, geleneksel MİB uygulamalarından temelden farklı başarım gereksinimleri ortaya koyar. Bir sinir ağının eğitimi sırasında milyarlarca çarpma-toplama işlemi tekrar tekrar gerçekleştirilir. Bu işlemler büyük ölçüde koşut ve düzenli veri erişim örüntüsüne sahiptir.
 
 \subsubsection*{Eğitim ve çıkarım başarımı}
-Yapay zeka iş yüklerinde iki ayrı aşama bulunur. \emph{Eğitim}\index{eğitim (yapay zeka)} (training) aşamasında model parametreleri büyük veri kümeleri üzerinde yinelenerek güncellenir. Bu aşamada yüksek FLOPS kapasitesi ve geniş bellek bant genişliği gereklidir. \emph{Çıkarım}\index{çıkarım (yapay zeka)} (inference) aşamasında ise eğitilmiş model yeni girdilere yanıt üretir. Burada gecikme süresi (latency) ve enerji verimliliği (işlem/watt) öne çıkar.
+Yapay zekâ iş yüklerinde iki ayrı aşama bulunur. \emph{Eğitim}\index{eğitim (yapay zekâ)} (training) aşamasında model parametreleri büyük veri kümeleri üzerinde yinelenerek güncellenir. Bu aşamada yüksek FLOPS kapasitesi ve geniş bellek bant genişliği gereklidir. \emph{Çıkarım}\index{çıkarım (yapay zekâ)} (inference) aşamasında ise eğitilmiş model yeni girdilere yanıt üretir. Burada gecikme süresi (latency) ve enerji verimliliği (işlem/watt) öne çıkar.
 
 \subsubsection*{Hesaplama yoğunluğu}
-Yapay zeka modellerinin hesaplama gereksinimi astronomik boyutlara ulaşmıştır. GPT-3 düzeyinde bir büyük dil modelinin eğitimi yaklaşık $3{,}14 \times 10^{23}$ kayan nokta işlemi (FLOP) gerektirir. Bu büyüklük, tek bir GPU'nun bile yıllar boyunca hesaplama yapmasını gerektireceğinden binlerce hızlandırıcıdan oluşan kümeler kullanılır.
+Yapay zekâ modellerinin hesaplama gereksinimi astronomik boyutlara ulaşmıştır. GPT-3 düzeyinde bir büyük dil modelinin eğitimi yaklaşık $3{,}14 \times 10^{23}$ kayan nokta işlemi (FLOP) gerektirir. Bu büyüklük, tek bir GPU'nun bile yıllar boyunca hesaplama yapmasını gerektireceğinden binlerce hızlandırıcıdan oluşan kümeler kullanılır.
 
 \begin{terimnotu}
-\textbf{belirteç} (\emph{token})\,: \emph{Belirtmek} fiilinden \emph{-eç} ekiyle. Yapay zeka ve doğal dil işleme alanlarında bir metnin işlenebilir en küçük parçasına verilen addır. Bir belirteç bir sözcük, sözcüğün bir parçası (alt sözcük) veya bir noktalama işareti olabilir. Büyük dil modelleri girdi metnini belirteçlere ayırarak işler ve çıktıyı yine belirteç belirteç üretir. Modelin kapasitesi ve hızı genellikle \emph{belirteç/saniye} birimiyle ölçülür. İngilizce \emph{token} sözcüğü ``simge, jeton'' anlamlarına gelir. Bazı Türkçe kaynaklarda \emph{jeton} çevirisi de kullanılır. Bu kitapta Türkçeye daha uygun olan \textbf{belirteç} tercih edilmiştir.
+\textbf{belirteç} (\emph{token})\,: \emph{Belirtmek} fiilinden \emph{-eç} ekiyle. Yapay zekâ ve doğal dil işleme alanlarında bir metnin işlenebilir en küçük parçasına verilen addır. Bir belirteç bir sözcük, sözcüğün bir parçası (alt sözcük) veya bir noktalama işareti olabilir. Büyük dil modelleri girdi metnini belirteçlere ayırarak işler ve çıktıyı yine belirteç belirteç üretir. Modelin kapasitesi ve hızı genellikle \emph{belirteç/saniye} birimiyle ölçülür. İngilizce \emph{token} sözcüğü ``simge, jeton'' anlamlarına gelir. Bazı Türkçe kaynaklarda \emph{jeton} çevirisi de kullanılır. Bu kitapta Türkçeye daha uygun olan \textbf{belirteç} tercih edilmiştir.
 \end{terimnotu}
 
 \subsubsection*{Başarım ölçütleri}
-Yapay zeka alanında FLOPS'un yanı sıra şu ölçütler de yaygın biçimde kullanılır:
+Yapay zekâ alanında FLOPS'un yanı sıra şu ölçütler de yaygın biçimde kullanılır:
 \begin{itemize}
     \item \textbf{Belirteç/saniye}\index{belirteç/saniye} (tokens/second): Büyük dil modellerinin çıkarım hızı.
     \item \textbf{Görüntü/saniye} (images/second): Görüntü sınıflandırma modellerinin işlem hacmi ölçüsü.
     \item \textbf{FLOPS/watt}\index{FLOPS/watt}: Enerji verimliliği. Veri merkezleri için can alıcı.
-    \item \textbf{MLPerf}\index{MLPerf}: SPEC'in yapay zeka karşılığı olarak geliştirilen standart karşılaştırma ölçütü kümesi.
+    \item \textbf{MLPerf}\index{MLPerf}: SPEC'in yapay zekâ karşılığı olarak geliştirilen standart sınama programı kümesi.
 \end{itemize}
 
-\begin{bilginot}[MLPerf: Yapay Zekanın SPEC'i]\label{bn:mlperf}
-MLCommons\index{MLCommons} tarafından yönetilen \emph{MLPerf}\index{MLPerf}, yapay zeka donanımlarını standart iş yükleriyle karşılaştırmak amacıyla oluşturulmuştur. Eğitim (Training) ve çıkarım (Inference) olmak üzere iki ayrı sınama kümesi bulunur. Görüntü sınıflandırma (ResNet-50), nesne algılama (RetinaNet), doğal dil işleme (BERT) ve büyük dil modeli (GPT) gibi çeşitli iş yüklerini kapsar. Sonuçlar hem kapalı (closed: sabit model ve hiperparametre) hem de açık (open: serbest eniyileme) kategorilerde yayımlanır.
+\begin{bilginot}[MLPerf: Yapay Zekânın SPEC'i]\label{bn:mlperf}
+MLCommons\index{MLCommons} tarafından yönetilen \emph{MLPerf}\index{MLPerf}, yapay zekâ donanımlarını standart iş yükleriyle karşılaştırmak amacıyla oluşturulmuştur. Eğitim (Training) ve çıkarım (Inference) olmak üzere iki ayrı sınama kümesi bulunur. Görüntü sınıflandırma (ResNet-50), nesne algılama (RetinaNet), doğal dil işleme (BERT) ve büyük dil modeli (GPT) gibi çeşitli iş yüklerini kapsar. Sonuçlar hem kapalı (closed: sabit model ve hiperparametre) hem de açık (open: serbest eniyileme) kategorilerde yayımlanır.
 \end{bilginot}
 
 
@@ -916,7 +967,7 @@ MLCommons\index{MLCommons} tarafından yönetilen \emph{MLPerf}\index{MLPerf}, y
 
 Bir bilgisayarın başarımını ölçmek isteyen kişinin ilk sorusu şudur: \emph{neyi ölçeceğim?} Bu sorunun yanıtı bakış açısına göre değişir.
 
-\textbf{Kullanıcı açısından} en güvenilir ölçüt, kendi gerçek iş yüküdür. Amacınız bir bilgisayar oyunu oynamaksa, SPEC skorlarına ya da MIPS değerlerine bakmak sizi yanıltabilir. Tek güvenilir yol, aday bilgisayarlarda o oyunu doğrudan çalıştırıp kare hızını karşılaştırmaktır. Hiçbir sınama programı sizin programınızın yerine geçemez; çünkü her programın bellek erişim örüntüsü, dal davranışı ve hesaplama yoğunluğu kendine özgüdür.
+\textbf{Kullanıcı açısından} en güvenilir ölçüt, kendi gerçek iş yüküdür. Amacınız bir bilgisayar oyunu oynamaksa, SPEC puanlarına ya da MIPS değerlerine bakmak sizi yanıltabilir. Tek güvenilir yol, aday bilgisayarlarda o oyunu doğrudan çalıştırıp kare hızını karşılaştırmaktır. Hiçbir sınama programı sizin programınızın yerine geçemez; çünkü her programın bellek erişim örüntüsü, dallanma davranışı ve hesaplama yoğunluğu kendine özgüdür.
 
 \textbf{Tasarımcı açısından} ise durum farklıdır. Bir işlemci tasarımcısı hangi kullanıcının hangi programı çalıştıracağını önceden bilemez. Yeni bir mikromimari önerisinin geniş bir uygulama yelpazesinde nasıl davranacağını anlaması gerekir. Bu nedenle tasarımcılar çok sayıda temsili programdan oluşan \emph{sınama kümeleri}\index{sınama kümesi} kullanır. Büyük işlemci firmalarında yüzlerce gerçek uygulamadan alınan program kesitleri\index{program kesiti}\index{trace} (\emph{trace}) ile testler yapılır. Yalnızca standart sınama kümeleriyle sınırlı kalınmaz. Yine de farklı uygulamalar birbirinden çok farklı sonuçlar üretir. Tek bir programa ya da tek bir ölçüte bakarak ``bu işlemci daha hızlı'' demek yanıltıcıdır.
 
@@ -948,7 +999,8 @@ Geometrik ortalama, \emph{oran} ve \emph{hızlanma} gibi çarpımsal büyüklük
 
 Aşağıdaki basit örnek iki yöntem arasındaki farkı somutlaştırır.
 
-\begin{ornek}[2.7]
+\begin{ornek}
+\label{orn:b2-bir-referans-islemciye-gore-islemcisinin}
 Bir referans işlemciye göre B işlemcisinin beş sınama programındaki hızlanma oranları aşağıda verilmiştir. İki durum için aritmetik ve geometrik ortalamaları hesaplayın ve karşılaştırın.
 
 \begin{center}
@@ -967,8 +1019,7 @@ Program~5 & 10$\times$ & 100$\times$ \\
 \end{tabular}
 \end{center}
 
-\textbf{Çözüm:}
-
+\cozum
 \emph{Durum~1:} Beş programın dördünde hiç hızlanma yok. Yalnızca birinde 10$\times$ hızlanma var.
 \[
 \text{Aritmetik} = \frac{1+1+1+1+10}{5} = \frac{14}{5} = 2{,}8\times
@@ -1027,12 +1078,13 @@ Bu örnek önemli bir ilkeyi gösterir. Aritmetik ortalama, tek bir aşırı de�
     \node[font=\small\bfseries, text=sinyalmavi!70!black, align=center] at (8,3.2) {Aritmetik ortalama\\7,4 kat şişti};
     \node[font=\small\bfseries, text=orange!70!black, align=center] at (8,0.55) {Geometrik ortalama\\yalnızca 1,6 kat arttı};
 \end{tikzpicture}
-\caption[Aritmetik ve geometrik ortalama karşılaştırması]{Aritmetik ve geometrik ortalama karşılaştırması: beş programın yalnızca birindeki uç hızlanma değeri aritmetik ortalamayı orantısız biçimde yükseltirken geometrik ortalama dengeli kalır.}
+\caption[Aritmetik ve geometrik ortalama karşılaştırması]{Aritmetik ve geometrik ortalamanın karşılaştırması. Beş programın yalnızca birindeki uç hızlanma değeri aritmetik ortalamayı orantısız biçimde yükseltirken geometrik ortalama dengeli kalır.}
 \label{fig:arit-geo-karsilastirma}
 \end{figure}
 
-\begin{ornek}[2.8]
-Kasırga~5 işlemcisiyle Kasırga~3 işlemcisinin başarımı 9~yapay sınama programıyla karşılaştırılmıştır. Her programın iki işlemcideki yürütme zamanı aşağıda verilmiştir.
+\begin{ornek}
+\label{orn:b2-kasirga-islemcisiyle-kasirga-islemcisinin-basarimi}
+Kasırga~5 işlemcisiyle Kasırga~3 işlemcisinin başarımı 9~sınama programıyla karşılaştırılmıştır. Her programın iki işlemcideki yürütme zamanı aşağıda verilmiştir.
 
 \begin{center}
 \small
@@ -1059,8 +1111,7 @@ facerec      & 164 & 48   \\
 \item İki ortalama arasındaki farkın nedenini açıklayın. Kasırga~5 gerçekten daha iyi bir işlemci midir?
 \end{enumerate}
 
-\textbf{Çözüm:}
-
+\cozum
 \textbf{(a)} Her program için hızlanma $= T_{\text{Kasırga\,3}} \mathbin{/} T_{\text{Kasırga\,5}}$:
 
 \begin{center}
@@ -1107,7 +1158,7 @@ Kasırga~5 ``kesinlikle daha iyi'' denilebilir mi? Hayır. Üç programda daha y
 
 Bir önceki bölümde gördüğümüz gibi, işlemci tasarımcıları kendi önerilerini geniş bir uygulama yelpazesinde değerlendirmek zorundadır. Ancak 1980'lerin sonuna kadar her üretici kendi seçtiği programlarla başarım ölçümü yapıyor ve sonuçları kendi lehine yorumluyordu. Bir firma ``işlemcimiz rakipten 3 kat hızlı'' derken başka bir firma tam tersi bir iddiada bulunabiliyordu; çünkü her biri farklı programlar, farklı derleyici ayarları ve farklı ölçütler kullanıyordu. Bu durum hem tüketicilerin adil karşılaştırma yapmasını hem de araştırmacıların sonuçları tekrarlamasını olanaksız kılıyordu.
 
-Bu sorunu çözmek için endüstri ortak bir standart oluşturma yoluna gitti. \emph{Yapay sınama programları}\index{yapay sınama programları}\index{benchmark} (\emph{benchmark}), gerçek dünya uygulamalarını temsil eden ve herkesin aynı koşullarda çalıştırabileceği standart iş yükleridir. Farklı işlemcilerin başarımını tekrarlanabilir ve adil koşullar altında karşılaştırmaya olanak tanır. Günümüzde farklı uygulama alanlarına yönelik birçok sınama programı kümesi bulunur. Bunların en eskisi ve işlemci başarımı için en yaygın kabul göreni \textbf{SPEC}'tir.
+Bu sorunu çözmek için endüstri ortak bir standart oluşturma yoluna gitti. \emph{Sınama programları}\index{sınama programı}\index{benchmark} (\emph{benchmark}), gerçek dünya uygulamalarını temsil eden ve herkesin aynı koşullarda çalıştırabileceği standart iş yükleridir. Gerçek bir uygulamadan alınmayıp yalnızca ölçme amacıyla yazılmış olanlara \emph{yapay sınama programı}\index{yapay sınama programı} (\emph{synthetic benchmark}) denir. Farklı işlemcilerin başarımını tekrarlanabilir ve adil koşullar altında karşılaştırmaya olanak tanır. Günümüzde farklı uygulama alanlarına yönelik birçok sınama programı kümesi bulunur. Bunların işlemci başarımı için en yaygın kabul göreni \textbf{SPEC}'tir.
 
 \subsection{SPEC}
 \label{subsec:spec}
@@ -1126,14 +1177,14 @@ Bu sorunu çözmek için endüstri ortak bir standart oluşturma yoluna gitti. \
 SPEC89       & 1989 &  4 &  6 & İlk sürüm; referans makine: VAX~11/780 \\
 SPEC92       & 1992 &  6 & 14 & \emph{SPECrate} ve ``base/peak'' ölçümleri \\
 SPEC95       & 1995 &  8 & 10 & Daha büyük veri kümeleri; L1 önbelleğe sığmayan iş yükleri \\
-SPEC CPU2000 & 2000 & 12 & 14 & Referans skorları 100 olarak belirlendi \\
+SPEC CPU2000 & 2000 & 12 & 14 & Referans puanları 100 olarak belirlendi \\
 SPEC CPU2006 & 2006 & 12 & 17 & Daha kapsamlı ve çeşitli iş yükleri \\
 SPEC CPU 2017 & 2017 & 10 & 13 & OpenMP\index{OpenMP} çoklu iş parçacığı desteği \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Güncel sürüm olan \textbf{SPEC~CPU~2017}\index{SPEC CPU 2017}~\cite{bucek2018}, dört ayrı sınama kümesinden oluşur: \emph{SPECspeed} (tek görev tamamlama süresi) ve \emph{SPECrate} (birim zamanda tamamlanan görev sayısı) ayrımı hem tamsayı hem de kayan nokta için yapılmaktadır. SPEC~2006'ya kıyasla ortalama iş yükü büyüklüğü yaklaşık 10 kat artmış, yapay zeka, video sıkıştırma, 3B görüntüleme ve okyanus modelleme gibi yeni uygulama alanları eklenmiştir. Tamsayı iş yükleri Tablo~\ref{tab:specint2017}'te, kayan nokta iş yükleri ise Tablo~\ref{tab:specfp2017}'da listelenmiştir.
+Güncel sürüm olan \textbf{SPEC~CPU~2017}\index{SPEC CPU 2017}~\cite{bucek2018}, dört ayrı sınama kümesinden oluşur: \emph{SPECspeed} (tek görev tamamlama süresi) ve \emph{SPECrate} (birim zamanda tamamlanan görev sayısı) ayrımı hem tamsayı hem de kayan nokta için yapılmaktadır. SPEC~2006'ya kıyasla ortalama iş yükü büyüklüğü yaklaşık 10 kat artmış, yapay zekâ, video sıkıştırma, 3B görüntüleme ve okyanus modelleme gibi yeni uygulama alanları eklenmiştir. Tamsayı iş yükleri Tablo~\ref{tab:specint2017}'te, kayan nokta iş yükleri ise Tablo~\ref{tab:specfp2017}'da listelenmiştir.
 
 \begin{table}[H]
 \centering
@@ -1150,9 +1201,9 @@ mcf\_r         & C       & Minimum maliyetli ağ akışı; araç rotalama \\
 omnetpp\_r     & C++     & Ayrık olay ağ benzetimi \\
 xalancbmk\_r   & C++     & XML/XSLT dönüşümü \\
 x264\_r        & C       & H.264/AVC video sıkıştırma \\
-deepsjeng\_r   & C++     & Yapay zeka; satranç motoru \\
-leela\_r       & C++     & Yapay zeka; Go oyunu (Monte Carlo ağaç arama) \\
-exchange2\_r   & Fortran & Yapay zeka; Sudoku çözücüsü \\
+deepsjeng\_r   & C++     & Yapay zekâ; satranç motoru \\
+leela\_r       & C++     & Yapay zekâ; Go oyunu (Monte Carlo ağaç arama) \\
+exchange2\_r   & Fortran & Yapay zekâ; Sudoku çözücüsü \\
 xz\_r          & C       & LZMA veri sıkıştırma \\
 \bottomrule
 \end{tabular}
@@ -1185,15 +1236,15 @@ roms\_r        & Fortran    & Bölgesel okyanus modelleme \\
 \end{table}
 
 \begin{bilginot}[SPEC~2006'dan SPEC~2017'ye Geçiş]
-SPEC~CPU~2017~\cite{bucek2018}, selefine~\cite{henning2006} göre önemli değişiklikler içerir. \emph{SPECspeed} kümesinde iş parçacığı düzeyinde koşutluk (OpenMP) ilk kez desteklenerek çok çekirdekli işlemcilerin avantajı ölçülebilir hale gelmiştir. Bellek gereksinimi ortalama 4--6 kat artmıştır. Yapay zeka ve oyun motoru gibi yeni program türleri eklenmiştir. SPEC~2006 ile SPEC~2017 sonuçları doğrudan karşılaştırılamaz. Farklı iş yükleri ve ölçüm yöntemleri kullanıldığından her biri kendi referans çerçevesinde değerlendirilmelidir.
+SPEC~CPU~2017~\cite{bucek2018}, selefine~\cite{henning2006} göre önemli değişiklikler içerir. \emph{SPECspeed} kümesinde iş parçacığı düzeyinde koşutluk (OpenMP) ilk kez desteklenerek çok çekirdekli işlemcilerin avantajı ölçülebilir hâle gelmiştir. Bellek gereksinimi ortalama 4--6 kat artmıştır. Yapay zekâ ve oyun motoru gibi yeni program türleri eklenmiştir. SPEC~2006 ile SPEC~2017 sonuçları doğrudan karşılaştırılamaz. Farklı iş yükleri ve ölçüm yöntemleri kullanıldığından her biri kendi referans çerçevesinde değerlendirilmelidir.
 \end{bilginot}
 
 \subsection{SPEC Puanı Nasıl Hesaplanır?}
 \label{subsec:spec-puan-hesaplama}
 
-Bir SPEC kümesinde 10--23 arasında program bulunur ve her biri farklı bir uygulama alanını temsil eder. Peki bir işlemcinin tüm bu programlardaki başarımını nasıl tek bir sayıda özetleyebiliriz? Çiğ yürütme zamanlarının ortalamasını almak işe yaramaz, çünkü programlar arasında devasa süre farkları vardır. Biri 10~saniyede biterken diğeri 3~saat sürebilir. Böyle bir ortalamada en uzun süren program sonucu baskılar ve kısa programlardaki farklılıklar görünmez olur.
+SPEC CPU 2017'nin her alt kümesinde 10--13 program bulunur ve her biri farklı bir uygulama alanını temsil eder. Peki bir işlemcinin tüm bu programlardaki başarımını nasıl tek bir sayıda özetleyebiliriz? Çiğ yürütme zamanlarının ortalamasını almak işe yaramaz, çünkü programlar arasında devasa süre farkları vardır. Biri 10~saniyede biterken öteki 3~saat sürebilir. Böyle bir ortalamada en uzun süren program sonucu baskılar ve kısa programlardaki farklılıklar görünmez olur.
 
-SPEC bu sorunu iki adımda çözer. Birincisi, her programın yürütme zamanını bir \emph{referans makine}nin süresine bölerek \emph{normalize} eder. Böylece tüm programlar ``referans makineye göre kaç kat hızlı?'' sorusuna yanıt veren birimsiz oranlara dönüşür ve saniye--saat ölçek farkı ortadan kalkar. İkincisi, bu oranları Bölüm~\ref{subsec:karsilastirmali-basarim}'de tartıştığımız \emph{geometrik ortalama} ile birleştirir. Böylece tek bir uç değerin sonucu baskılaması önlenir.
+SPEC bu sorunu iki adımda çözer. Birincisi, bir \emph{referans makine}nin o programdaki süresini sınanan makinenin süresine bölerek \emph{normalize} eder. Böylece tüm programlar ``referans makineye göre kaç kat hızlı?'' sorusuna yanıt veren birimsiz oranlara dönüşür ve saniye--saat ölçek farkı ortadan kalkar. İkincisi, bu oranları Bölüm~\ref{subsec:karsilastirmali-basarim}'de tartıştığımız \emph{geometrik ortalama} ile birleştirir. Böylece tek bir uç değerin sonucu baskılaması önlenir.
 
 Formülleştirelim: SPEC~CPU~2017'de referans makine (sabit bir eski sistem) her program $i$ için bir referans süre $T_{\text{ref},i}$ tanımlar. Sınanan makinenin aynı program için ölçülen süresi $T_{\text{test},i}$ olsun. Her programın bireysel SPEC oranı:
 
@@ -1211,7 +1262,8 @@ r_i = \frac{T_{\text{ref},i}}{T_{\text{test},i}}
 
 \noindent Geometrik ortalamanın burada tercih edilmesinin bir nedeni daha vardır. İki işlemcinin geometrik ortalamalarının oranı, her zaman bireysel oranların geometrik ortalamasına eşittir. Başka bir deyişle, hangi makine referans seçilirse seçilsin, iki işlemci arasındaki göreceli sıralama değişmez.
 
-\begin{ornek}[2.9]
+\begin{ornek}
+\label{orn:b2-firtina-bora-adli-iki-islemci}
 Fırtına ve Bora adlı iki işlemci, SPECint~2017 kümesinden seçilmiş beş programla sınanmıştır. Referans makinenin ve iki işlemcinin yürütme zamanları (saniye) aşağıda verilmiştir.
 
 \begin{center}
@@ -1231,12 +1283,11 @@ xz          & 5600 & 800  & 1120 \\
 
 \begin{enumerate}[label=(\alph*)]
 \item Her program için iki işlemcinin SPEC oranlarını ($r_i$) hesaplayın.
-\item Her iki işlemcinin SPEC puanını bulun. Hangisi daha yüksek skora sahiptir?
-\item Sonucu yorumlayın: yüksek skorlu işlemci her programda daha mı hızlıdır?
+\item Her iki işlemcinin SPEC puanını bulun. Hangisi daha yüksek puana sahiptir?
+\item Sonucu yorumlayın: yüksek puanlı işlemci her programda daha mı hızlıdır?
 \end{enumerate}
 
-\textbf{Çözüm:}
-
+\cozum
 \textbf{(a)} Her program için $r_i = T_{\text{ref},i} \mathbin{/} T_{\text{test},i}$:
 
 \begin{center}
@@ -1267,7 +1318,7 @@ Bora'nın SPEC puanı ($4{,}74$) Fırtına'nınkinden ($4{,}64$) yaklaşık \%2,
 \textbf{(c)} Bora genel SPEC puanında önde olmasına karşın, gcc ve deepsjeng programlarında Fırtına daha hızlıdır; xz'de ise Fırtına belirgin biçimde üstündür ($7{,}00$'e karşı $5{,}00$). SPEC puanı tüm programları eşit ağırlıkla birleştirir. Dolayısıyla tek bir sayı, her programdaki davranışı gizler. Kullanıcının iş yükü gcc ve xz ağırlıklıysa Fırtına daha iyi bir seçim olabilir. Bu örnek, SPEC puanının yararlı bir özet olduğunu ama her durumda yeterli olmadığını göstermektedir. Bireysel program oranlarına da bakılmalıdır.
 \end{ornek}
 
-\subsection{Diğer Sınama Programı Kümeleri}
+\subsection{Öteki Sınama Programı Kümeleri}
 \label{subsec:diger-sinama}
 
 SPEC, işlemci başarımı için en yaygın kabul görmüş standart olsa da tek sınama programı kümesi değildir. Farklı uygulama alanları, kendine özgü sınama standartları geliştirmiştir:
@@ -1280,7 +1331,7 @@ SPEC, işlemci başarımı için en yaygın kabul görmüş standart olsa da tek
     \item \textbf{Geekbench}\index{Geekbench}~\cite{geekbench}, \textbf{Cinebench}\index{Cinebench}, \textbf{3DMark}\index{3DMark}: Tüketici odaklı sınama programlarıdır. Özellikle bilgisayar ve akıllı telefon incelemelerinde yaygın biçimde kullanılır; ancak endüstri ve akademi çevrelerinde SPEC kadar ağırlık taşımaz.
 \end{itemize}
 
-Bu çeşitlilik, Bölüm~\ref{subsec:karsilastirmali-basarim}'de vurguladığımız ilkeyi pekiştirir. Başarım tek boyutlu bir kavram değildir. Gömülü bir sistem tasarımcısı CoreMark sonuçlarına, süper bilgisayar araştırmacısı LINPACK'e, yapay zeka mühendisi MLPerf'e~\cite{mattson2020} (Bilgi Notu~\ref{bn:mlperf}) bakarken, bir oyuncu yalnızca kendi oyunundaki kare hızına güvenir. Doğru sınama programı, ölçülmek istenen iş yüküne bağlıdır.
+Bu çeşitlilik, Bölüm~\ref{subsec:karsilastirmali-basarim}'de vurguladığımız ilkeyi pekiştirir. Başarım tek boyutlu bir kavram değildir. Gömülü bir sistem tasarımcısı CoreMark sonuçlarına, süper bilgisayar araştırmacısı LINPACK'e, yapay zekâ mühendisi MLPerf'e~\cite{mattson2020} (Bilgi Notu~\ref{bn:mlperf}) bakarken, bir oyuncu yalnızca kendi oyunundaki kare hızına güvenir. Doğru sınama programı, ölçülmek istenen iş yüküne bağlıdır.
 
 % -----------------------------------------------------------------
 % 2.4 Başarım Eğilimleri: Geçmişten Günümüze
@@ -1296,34 +1347,34 @@ Bilgisayar başarımının tarihsel gelişimi, mimari kararları derinden şekil
 1980'lerin başından 2000'lerin ortasına kadar uzanan yaklaşık 25 yıllık dönemde tek çekirdekli işlemci başarımı her yıl ortalama \%40--50 oranında artmıştır. Bu büyümenin üç temel kaynağı vardı:
 
 \begin{enumerate}
-    \item \textbf{Saat sıklığının artması:} Transistörlerin küçülmesi, devrelerin daha hızlı anahtarlamasına olanak tanıdı. 1985'te 16\,MHz olan saat sıklığı 2005'te 3,8\,GHz'e ulaştı. Yaklaşık 240 kat artış.
+    \item \textbf{Saat sıklığının artması:} Transistörlerin küçülmesi, devrelerin daha hızlı anahtarlamasına olanak tanıdı. 1985'te 16\,MHz olan saat sıklığı 2005'te 3,8\,GHz'e ulaştı. Bu, yaklaşık 240 katlık bir artıştır.
 
-    \item \textbf{Buyruk düzeyinde koşutluk:} Boru hattı derinleştirme, çoklu yürütme birimi ve sırasız yürütüm (out-of-order execution) gibi mikromimari yenilikler BBÇ değerini düşürdü. Tek çevrimlik işlemcilerden çoklu buyruk başlatımlı işlemcilere geçiş, aynı saat sıklığında bile başarımı birkaç kat artırdı.
+    \item \textbf{Buyruk düzeyinde koşutluk:} Boru hattı, çoklu yürütme birimi ve sırasız yürütüm (out-of-order execution) gibi mikromimari yenilikler BBÇ değerini düşürdü. Tek vuruşluk işlemcilerden çoklu buyruk başlatımlı işlemcilere geçiş, aynı saat sıklığında bile başarımı birkaç kat artırdı.
 
     \item \textbf{Önbellek hiyerarşisinin gelişmesi:} Artan transistör bütçesi daha büyük ve çok katmanlı önbelleklere ayrıldı. Bu sayede bellek erişim gecikmelerinin etkisi azaltıldı.
 \end{enumerate}
 
-Bu dönemde ortaya çıkan en önemli mimari gelişmelerden biri 1980'lerde başlayan \emph{RISC devrimi}\index{RISC devrimi}'dir. Berkeley ve Stanford üniversitelerinde geliştirilen RISC (Reduced Instruction Set Computer, İndirgenmiş Buyruk Kümeli Bilgisayar) felsefesi, az sayıda basit buyruğun boru hattında verimli bir şekilde yürütülmesini öneriyordu. MIPS, SPARC ve ARM gibi BKM'ler bu dönemde doğmuş, RISC-V\index{RISC-V} ise 2010'larda bu geleneğin açık kaynak devamı olarak ortaya çıkmıştır. RISC yaklaşımı, saat sıklığı artışı ve buyruk düzeyinde koşutluk yenilikleriyle birleşerek altın çağın itici gücü olmuştur.
+Bu dönemde ortaya çıkan en önemli mimari gelişmelerden biri 1980'lerde başlayan \emph{RISC devrimi}\index{RISC devrimi}'dir. Berkeley ve Stanford üniversitelerinde geliştirilen RISC (Reduced Instruction Set Computer, İndirgenmiş Buyruk Kümeli Bilgisayar) felsefesi, az sayıda basit buyruğun boru hattında verimli bir şekilde yürütülmesini öneriyordu. MIPS, SPARC ve ARM gibi BKM'ler bu dönemde doğmuş, RISC-V\index{RISC-V} ise 2010'larda bu geleneğin açık ve telifsiz devamı olarak ortaya çıkmıştır. RISC yaklaşımı, saat sıklığı artışı ve buyruk düzeyinde koşutluk yenilikleriyle birleşerek altın çağın itici gücü olmuştur.
 
-Bu 25 yıllık dönemde tek çekirdek başarımı yaklaşık bin kat artmıştır: 1985'teki bir iş istasyonu yaklaşık 1~MIPS başarıma sahipken, 2005'teki bir masaüstü bilgisayar 1000~MIPS düzeyine ulaşıyordu. Programcılar açısından bu dönem son derece verimli bir çağdı. Yazılımı değiştirmeden her 18--24 ayda bir donanımın yenilenmesiyle program kendiliğinden hızlanıyordu. Herb Sutter'ın deyimiyle ``bedava öğle yemeği'' dönemi\index{bedava öğle yemeği} yaşanıyordu. Ne var ki bu dönem 2005'te güç duvarıyla birlikte sona erecekti.
+Bu aralığın ortası olan yılda \%45'lik bir artış, 25 yılda yaklaşık on bin kata karşılık gelir. Gerçekten de 1980'de 1~MIPS dolayında olan tek çekirdek başarımı, 2005'te 10.000~MIPS düzeyine ulaşmıştı. Programcılar açısından bu dönem son derece verimli bir çağdı. Yazılımı değiştirmeden her 18--24 ayda bir donanımın yenilenmesiyle program kendiliğinden hızlanıyordu. Herb Sutter'ın deyimiyle ``bedava öğle yemeği'' dönemi\index{bedava öğle yemeği} yaşanıyordu. Ne var ki bu dönem 2005'te güç duvarıyla birlikte sona erecekti.
 
 \subsection{Güç Duvarı ve Başarım Duraksaması (2005--günümüz)}
 \label{subsec:guc-duvari-basarim}
 
-2005 civarında Dennard ölçeklemesinin\index{Dennard ölçeklemesi} sona ermesiyle güç duvarı ortaya çıktı. Transistörler küçülmeye devam etse de güç yoğunluğu artık düşmüyordu; aksine sızıntı akımları nedeniyle yükseliyordu. Saat sıklığını artırmak sürdürülemez bir güç tüketimine ve ısınma sorununa yol açtığı için endüstri paradigma değiştirmek zorunda kaldı. Bu tarihsel eğilim Şekil~\ref{fig:basarim-egilimi}'te görülmektedir.
+2005 civarında Dennard ölçeklemesinin\index{Dennard ölçeklemesi} sona ermesiyle güç duvarı ortaya çıktı. Transistörler küçülmeye devam etse de güç yoğunluğu artık düşmüyordu; aksine sızıntı akımları nedeniyle yükseliyordu. Saat sıklığını artırmak sürdürülemez bir güç tüketimine ve ısınma sorununa yol açtığı için endüstri paradigma değiştirmek zorunda kaldı. Bu tarihsel eğilim Şekil~\ref{fig:basarim-egilimi}'da görülmektedir.
 
-Bu dönüm noktasından sonra tek çekirdek başarımındaki yıllık artış \%3--5 düzeyine geriledi. Başarım artışı için üç yeni strateji öne çıktı:
+Bu dönüm noktasından sonra tek çekirdek başarımındaki yıllık artış önce \%20 dolayına, 2015'ten sonra ise \%3--5 düzeyine geriledi. Başarım artışı için üç yeni strateji öne çıktı:
 
 \begin{itemize}
     \item \textbf{Çok çekirdekli işlemciler:} Transistör bütçesi tek bir hızlı çekirdeğe değil, birden fazla çekirdeğe harcanmaya başladı. Başarım artışı, yazılımın koşut olarak yazılmasını gerektirdiği için Amdahl Yasası'nın kısıtları devreye girdi.
 
-    \item \textbf{Alana özgü hızlandırıcılar:} GPU, TPU ve NPU gibi özel amaçlı birimlerin işlemci ile aynı yonga üzerine veya aynı sisteme entegre edilmesi. Genel amaçlı esneklikten ödün vererek belirli iş yüklerinde büyük başarım kazanımları sağlar.
+    \item \textbf{Alana özgü hızlandırıcılar:} GPU, TPU ve NPU gibi özel amaçlı birimlerin işlemciyle aynı yonga üzerine ya da aynı sisteme yerleştirilmesi. Genel amaçlı esneklikten ödün vererek belirli iş yüklerinde büyük başarım kazanımları sağlar.
 
     \item \textbf{Gelişmiş bellek hiyerarşisi:} HBM (High Bandwidth Memory)\index{HBM} gibi yüksek bant genişlikli bellek teknolojileri ve 3B yonga istifleme, bellek darboğazını hafifletmek için geliştirildi.
 \end{itemize}
 
 \begin{terimnotu}
-\textbf{koşut} (\emph{parallel})\,: İngilizce \emph{parallel} sözcüğü Latince \emph{parallelus} ``yan yana giden'' kökünden gelir. Türkçe karşılığı olan \emph{koşut}, \emph{koşmak} fiilinden türetilmiştir ve yan yana aynı yönde koşan iki şerit gibi, birbirinden bağımsız ama eş zamanlı ilerleyen süreçleri ifade eder. Bu kitapta \emph{koşut hesaplama} (parallel computing), \emph{koşutluk} (parallelism) ve \emph{koşutlaştırma} (parallelization) biçimlerinde kullanılmıştır.\index{koşut hesaplama}\index{koşutluk}
+\textbf{koşut} (\emph{parallel})\,: İngilizce \emph{parallel} sözcüğü Latince \emph{parallelus} ``yan yana giden'' kökünden gelir. Türkçe karşılığı olan \emph{koşut}, \emph{koşmak} fiilinin ``yan yana getirmek, eşlemek'' anlamından (\emph{koşum} sözcüğündeki gibi) türetilmiştir ve yan yana aynı yönde uzanan iki şerit gibi, birbirinden bağımsız ama eş zamanlı ilerleyen süreçleri ifade eder. Bu kitapta \emph{koşut hesaplama} (parallel computing), \emph{koşutluk} (parallelism) ve \emph{koşutlaştırma} (parallelization) biçimlerinde kullanılmıştır.\index{koşut hesaplama}\index{koşutluk}
 \end{terimnotu}
 
 \begin{figure}[H]
@@ -1347,32 +1398,32 @@ Bu dönüm noktasından sonra tek çekirdek başarımındaki yıllık artış \%
     }
     \draw[gray!20] (0,0) grid[xstep=1.5, ystep=1.5] (13.5,7.5);
 
-    % Tek çekirdek başarımı (hızlı artış 1980-2005, yavaş artış 2005-2025)
-    \draw[very thick, sinyalmavi] (0,0) -- (1.5,0.8) -- (3,1.8) -- (4.5,2.8) -- (6,3.8) -- (7.5,4.5);
-    \draw[very thick, sinyalmavi, densely dashed] (7.5,4.5) -- (9,4.7) -- (10.5,4.85) -- (12,5.0) -- (13.5,5.1);
-    \node[font=\footnotesize\bfseries, text=sinyalmavi, right] at (13.5,5.1) {Tek çekirdek};
+    % Tek çekirdek başarımı: 1980-2005 arası dört kat mertebe (~10.000 kat), sonrası duraklama
+    \draw[very thick, sinyalmavi] (0,0) -- (1.5,1.2) -- (3,2.4) -- (4.5,3.6) -- (6,4.9) -- (7.5,6.0);
+    \draw[very thick, sinyalmavi, densely dashed] (7.5,6.0) -- (9,6.15) -- (10.5,6.25) -- (12,6.35) -- (13.5,6.4);
+    \node[font=\footnotesize\bfseries, text=sinyalmavi, right] at (13.5,6.4) {Tek çekirdek};
 
     % Çok çekirdekli toplam başarım
-    \draw[very thick, sinyalyesil] (7.5,4.5) -- (9,5.2) -- (10.5,5.7) -- (12,6.1) -- (13.5,6.4);
-    \node[font=\footnotesize\bfseries, text=sinyalyesil, right] at (13.5,6.4) {Çok çekirdek};
+    \draw[very thick, sinyalyesil] (7.5,6.0) -- (9,6.5) -- (10.5,6.9) -- (12,7.2) -- (13.5,7.4);
+    \node[font=\footnotesize\bfseries, text=sinyalyesil, right] at (13.5,7.4) {Çok çekirdek};
 
-    % Saat sıklığı
-    \draw[thick, sinyalkirmizi, densely dotted] (0,0) -- (1.5,0.6) -- (3,1.4) -- (4.5,2.2) -- (6,3.0) -- (7.5,3.3);
-    \draw[thick, sinyalkirmizi, densely dotted] (7.5,3.3) -- (9,3.35) -- (10.5,3.4) -- (12,3.45) -- (13.5,3.5);
-    \node[font=\footnotesize\bfseries, text=sinyalkirmizi, right] at (13.5,3.5) {Saat sıklığı};
+    % Saat sıklığı: 1985'te 16 MHz, 2005'te 3,8 GHz (~240 kat, 2,4 kat mertebe)
+    \draw[thick, sinyalkirmizi, densely dotted] (0,0) -- (1.5,0.5) -- (3,1.3) -- (4.5,2.1) -- (6,3.0) -- (7.5,3.7);
+    \draw[thick, sinyalkirmizi, densely dotted] (7.5,3.7) -- (9,3.78) -- (10.5,3.82) -- (12,3.85) -- (13.5,3.87);
+    \node[font=\footnotesize\bfseries, text=sinyalkirmizi, right] at (13.5,3.87) {Saat sıklığı};
 
     % Güç duvarı çizgisi
     \draw[very thick, dashed, gray!60] (7.5,0) -- (7.5,8);
     \node[font=\small\bfseries, text=gray!60, anchor=south] at (7.5,8) {Güç Duvarı};
 
     % Dönem etiketleri
-    \node[font=\small\bfseries, text=sinyalmavi!80, align=center] at (4,5.5) {Yılda $\sim$\%50 artış};
-    \draw[->, very thick, sinyalmavi!60] (4,5.15) -- (3.5,3.2);
-    \node[font=\small\bfseries, text=gray!60, align=center] at (11,4.0) {Yılda $\sim$\%3 artış};
-    \draw[->, very thick, gray!50] (11,4.3) -- (11,4.8);
+    \node[font=\small\bfseries, text=sinyalmavi!80, align=center] at (2.6,6.9) {Yılda $\sim$\%45 artış};
+    \draw[->, very thick, sinyalmavi!60] (2.6,6.55) -- (3.3,2.9);
+    \node[font=\small\bfseries, text=gray!60, align=center] at (11,5.4) {Yılda $\sim$\%3 artış};
+    \draw[->, very thick, gray!50] (11,5.7) -- (11,6.15);
 
 \end{tikzpicture}
-\caption[İşlemci başarım eğilimleri]{İşlemci başarım eğilimleri: tek çekirdek başarımı 2005'ten sonra duraklama dönemine girmiş, çok çekirdekli ve heterojen mimariler büyümeyi devam ettirmektedir.}
+\caption[İşlemci başarım eğilimleri]{İşlemci başarımının tarihsel eğilimleri. Tek çekirdek başarımı 2005'ten sonra duraklama dönemine girmiş, büyümeyi çok çekirdekli ve heterojen mimariler sürdürmüştür.}
 \label{fig:basarim-egilimi}
 \end{figure}
 
@@ -1381,7 +1432,7 @@ Bu dönüm noktasından sonra tek çekirdek başarımındaki yıllık artış \%
 
 Transistör sayısı Moore Yasası doğrultusunda artmaya devam etmektedir; ancak bu transistörler artık saat sıklığını yükseltmek yerine daha fazla çekirdek, daha büyük önbellek veya alana özgü hızlandırıcı birimler olarak kullanılmaktadır.
 
-Yapay zeka iş yüklerindeki patlayıcı büyüme, başarım talebini yeni boyutlara taşımıştır. Tablo~\ref{tab:basarim-kilometre} bazı tarihi dönüm noktalarını özetlemektedir.
+Yapay zekâ iş yüklerindeki patlayıcı büyüme, başarım talebini yeni boyutlara taşımıştır. Tablo~\ref{tab:basarim-kilometre} bazı tarihi dönüm noktalarını özetlemektedir.
 
 \begin{table}[H]
 \centering
@@ -1397,16 +1448,16 @@ Yapay zeka iş yüklerindeki patlayıcı büyüme, başarım talebini yeni boyut
 1985 & Cray-2          & 1,9\,GFLOPS       & Gigaflops sınırı \\
 1997 & ASCI Red        & 1,07\,TFLOPS      & İlk teraflops sistemi \\
 2008 & IBM Roadrunner  & 1,0\,PFLOPS       & İlk petaflops sistemi \\
-2022 & Frontier        & 1,2\,EFLOPS       & İlk ekzaflops sistemi \\
+2022 & Frontier        & 1,1\,EFLOPS       & İlk ekzaflops sistemi \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Bu tablo, hesaplama başarımının kabaca her 10--15 yılda 1000 kat arttığını göstermektedir. Ancak bu artış artık tek bir işlemcinin hızlanmasıyla değil, binlerce işlemcinin ve hızlandırıcının koşut çalışmasıyla elde edilmektedir.
 
-Günümüzün en belirgin eğilimlerinden biri \emph{Tek Yongada Sistem}\index{Tek Yongada Sistem}\index{SoC} (System on Chip, SoC) yaklaşımıdır. MİB çekirdekleri, GPU, sinir ağı motoru, medya işleme birimi ve bellek denetleyicisi gibi farklı bileşenler tek bir yongada tümleştirilir. Apple'ın 2020'de Mac bilgisayarlarını Intel x86 mimarisinden kendi tasarladığı ARM tabanlı M~serisi yongalara geçirmesi bu eğilimin en çarpıcı örneklerinden biridir. M1'den M5'e uzanan bu yonga ailesi, her kuşakta artan çekirdek sayısı ve genişleyen bellek bant genişliğiyle yüksek başarım ve düşük güç tüketimini bir arada sunarak alana özgü hızlandırıcıların potansiyelini somut olarak göstermiştir.
+Günümüzün en belirgin eğilimlerinden biri \emph{tek yongada sistem}\index{Tek Yongada Sistem}\index{SoC} (\emph{System on Chip}, SoC) yaklaşımıdır. MİB çekirdekleri, GPU, sinir ağı motoru, medya işleme birimi ve bellek denetleyicisi gibi farklı bileşenler tek bir yongada tümleştirilir. Apple'ın 2020'de Mac bilgisayarlarını Intel x86 mimarisinden kendi tasarladığı ARM tabanlı M~serisi yongalara geçirmesi bu eğilimin en çarpıcı örneklerinden biridir. M1'den M5'e uzanan bu yonga ailesi, her kuşakta artan çekirdek sayısı ve genişleyen bellek bant genişliğiyle yüksek başarım ve düşük güç tüketimini bir arada sunarak alana özgü hızlandırıcıların potansiyelini somut olarak göstermiştir.
 
-Bir diğer önemli eğilim ise \emph{yongacık mimarisidir}\index{yongacık mimarisi} (chiplet architecture). Tek bir büyük yonga yerine, küçük yonga parçacıklarının (\emph{chiplet}) gelişmiş paketleme teknolojisiyle birbirine bağlanması hem üretim verimini artırır hem de farklı üretim süreçlerinin (örneğin MİB çekirdekleri için 5\,nm, G/Ç birimleri için 14\,nm) bir arada kullanılmasına olanak tanır. AMD'nin Zen mimarisi ve Intel'in Ponte Vecchio gibi tasarımları bu yaklaşımın öncüleridir. Yongacık mimarisi, Moore Yasası'nın yavaşladığı bir dönemde maliyet ve üretim verimliliği açısından yeni bir ölçekleme yolu sunmaktadır.
+Bir başka önemli eğilim ise \emph{yongacık mimarisidir}\index{yongacık mimarisi} (chiplet architecture). Tek bir büyük yonga yerine, küçük yonga parçacıklarının (\emph{chiplet}) gelişmiş paketleme teknolojisiyle birbirine bağlanması hem üretim verimini artırır hem de farklı üretim süreçlerinin (örneğin MİB çekirdekleri için 5\,nm, G/Ç birimleri için 14\,nm) bir arada kullanılmasına olanak tanır. AMD'nin Zen mimarisi ve Intel'in Ponte Vecchio gibi tasarımları bu yaklaşımın öncüleridir. Yongacık mimarisi, Moore Yasası'nın yavaşladığı bir dönemde maliyet ve üretim verimliliği açısından yeni bir ölçekleme yolu sunmaktadır.
 
 
 % -----------------------------------------------------------------
@@ -1452,7 +1503,7 @@ Bu ifadeyi Denklem~\ref{eq:hizlanma}'daki hızlanma tanımında yerine koyarsak 
 \label{eq:amdahl}
 \end{equation}
 
-Formülün iki uç durumunu inceleyelim. Eğer $P = 0$ ise (iyileştirme programın hiçbir bölümünü etkilemiyorsa) hızlanma~$= 1$ olur. Başka bir deyişle program hiç hızlanmaz. Eğer $P = 1$ ise (programın tamamı etkileniyorsa) hızlanma~$= H$ olur ve iyileştirmenin tüm etkisi sisteme yansır. Uygulamada $P$ bu iki uç arasında bir yerdedir ve iyileştirmenin anlamlı bir hızlanma sağlaması için programın yeterince büyük bir bölümünü etkilemesi gerekir. Şekil~\ref{fig:amdahl-gorsel}'da üç farklı etki oranı için aynı hızlandırmanın ($H=5$) toplam başarıma etkisi gösterilmektedir. Şekilde Program~C'de görüldüğü gibi, yapılan iyileştirme 5 kat gibi yüksek bir düzeyde olsa bile programın çok küçük bir bölümünü ($P=0{,}1$) etkiliyorsa genel hızlanma yalnızca $1{,}09\times$ düzeyinde kalır.
+Formülün iki uç durumunu inceleyelim. Eğer $P = 0$ ise (iyileştirme programın hiçbir bölümünü etkilemiyorsa) hızlanma~$= 1$ olur. Başka bir deyişle program hiç hızlanmaz. Eğer $P = 1$ ise (programın tamamı etkileniyorsa) hızlanma~$= H$ olur ve iyileştirmenin tüm etkisi sisteme yansır. Uygulamada $P$ bu iki uç arasında bir yerdedir ve iyileştirmenin anlamlı bir hızlanma sağlaması için programın yeterince büyük bir bölümünü etkilemesi gerekir. Şekil~\ref{fig:amdahl-gorsel}'de üç farklı etki oranı için aynı hızlandırmanın ($H=5$) toplam başarıma etkisi gösterilmektedir. Şekilde Program~C'de görüldüğü gibi, yapılan iyileştirme 5 kat gibi yüksek bir düzeyde olsa bile programın çok küçük bir bölümünü ($P=0{,}1$) etkiliyorsa genel hızlanma yalnızca $1{,}09\times$ düzeyinde kalır.
 
 \begin{figure}[H]
 \centering
@@ -1559,7 +1610,7 @@ Formülün iki uç durumunu inceleyelim. Eğer $P = 0$ ise (iyileştirme program
         at ({6*\xs}, {-\barh-1.25})
         {Üç programda da aynı bileşen $5\times$ hızlandırılmış; ancak $P$ oranı farklıdır};
 \end{tikzpicture}
-\caption[Amdahl Yasası'nın etkisi]{Amdahl Yasası'nın etkisi: aynı hızlandırma ($H=5$), farklı etki oranları. Program~A'da $P=0{,}8$, B'de $P=0{,}5$, C'de $P=0{,}1$.}
+\caption[Amdahl Yasası'nın etkisi]{Amdahl Yasası'nın etkisi. Üç programda da hızlandırma aynıdır ($H=5$), değişen tek şey etkilenen kesirdir. Program~A'da $P=0{,}8$, B'de $P=0{,}5$, C'de $P=0{,}1$.}
 \label{fig:amdahl-gorsel}
 \end{figure}
 
@@ -1568,7 +1619,8 @@ Olağan durumu hızlandırmak\index{olağan durumu hızlandır} bilgisayar mimar
 \end{tanim}
 
 
-\begin{ornek}[2.10]
+\begin{ornek}
+\label{orn:b2-bir-goruntu-isleme-programinin-toplam}
 Bir görüntü işleme programının toplam yürütme zamanı 10~saniyedir. Programın profil analizi, bu sürenin \%50'sinin kayan nokta (ondalıklı sayı) işlemlerinde harcandığını göstermektedir. Mühendislik ekibi, kayan nokta birimini yeniden tasarlayarak bu işlemleri 5~kat hızlandırmayı planlamaktadır.
 \begin{enumerate}[(a)]
     \item Bu iyileştirmeden sonra programın yeni yürütme zamanı ve toplam hızlanma ne olur?
@@ -1576,7 +1628,7 @@ Bir görüntü işleme programının toplam yürütme zamanı 10~saniyedir. Prog
     \item Kayan nokta birimi sonsuz hıza ulaşsa bile (\,$H \to \infty$\,) elde edilebilecek en yüksek hızlanma nedir?
 \end{enumerate}
 
-\textbf{Çözüm:}
+\cozum
 \begin{enumerate}[(a)]
     \item $P = 0{,}5$ ve $H = 5$ değerlerini Amdahl Yasası'na (Denklem~\ref{eq:amdahl}) yerleştirelim:
     \[
@@ -1600,15 +1652,15 @@ Bir görüntü işleme programının toplam yürütme zamanı 10~saniyedir. Prog
     \[
     \text{Hızlanma}_{\max} = \frac{1}{1 - P} = \frac{1}{1 - 0{,}5} = 2
     \]
-    Kayan nokta birimi ne kadar hızlandırılırsa hızlandırılsın, programın kayan nokta dışında kalan yarısı toplam hızlanmayı en fazla $2\times$ ile sınırlar. Bu sonuç Amdahl Yasası'nın en çarpıcı mesajıdır: \emph{etkilenmeyen kısım, iyileştirmenin üst sınırını belirler.}
+    Kayan nokta birimi ne kadar hızlandırılırsa hızlandırılsın, programın kayan nokta dışında kalan yarısı toplam hızlanmayı en fazla $2\times$ ile sınırlar. Bu sonuç Amdahl Yasası'nın en çarpıcı iletisidir. \emph{Etkilenmeyen kısım, iyileştirmenin üst sınırını belirler.}
 \end{enumerate}
 \end{ornek}
 
 \begin{bilginot}[Amdahl Yasası ve Koşut Hesaplama]
-Amdahl Yasası, bir programın seri kalan kısmının koşut hızlanmayı ciddi biçimde sınırladığını gösterir. Örneğin programın \%10'u seri ise, sonsuz sayıda çekirdek kullansak bile en fazla 10 kat hızlanma elde edebiliriz. Bu durum çok çekirdekli tasarımlarda yazılımın da koşut olarak yazılması gerekliliğini vurgular. Amdahl Yasası'nın boru hattı tasarımında verimliliği nasıl sınırladığını Bölüm~\ref{chap:boruhatti}'de somut örneklerle inceleyeceğiz.
+Amdahl Yasası, bir programın seri kalan kısmının koşut hızlanmayı ciddi biçimde sınırladığını gösterir. Örneğin programın \%10'u seri ise, sonsuz sayıda çekirdek kullansak bile en fazla 10 kat hızlanma elde edebiliriz. Bu durum çok çekirdekli tasarımlarda yazılımın da koşut olarak yazılması gerekliliğini vurgular.
 \end{bilginot}
 
-Şekil~\ref{fig:amdahl-hizlanma-egrileri}, Amdahl Yasası'nın koşut oran ($P$) ve işlemci sayısına göre hızlanma üst sınırını nasıl belirlediğini göstermektedir. İşlemci sayısı arttıkça her eğri yataylaşmakta. Azalan getiri yasası devreye girmektedir. $P=0{,}99$ ($\%99$ koşut) olan programda bile 64 işlemciyle yalnızca $\sim$$39\times$ hızlanma elde edilebilmektedir. Bunun nedeni, seri kalan $\%1$'lik kısmın $H\to\infty$ durumunda toplam hızlanmayı $1/0{,}01 = 100\times$ ile sınırlamasıdır.
+Şekil~\ref{fig:amdahl-hizlanma-egrileri}, Amdahl Yasası'nın koşut oran ($P$) ve işlemci sayısına göre hızlanma üst sınırını nasıl belirlediğini göstermektedir. İşlemci sayısı arttıkça her eğri yataylaşmakta ve azalan getiri yasası devreye girmektedir. $P=0{,}99$ ($\%99$ koşut) olan programda bile 64 işlemciyle yalnızca $\sim$$39\times$ hızlanma elde edilebilmektedir. Bunun nedeni, seri kalan $\%1$'lik kısmın $H\to\infty$ durumunda toplam hızlanmayı $1/0{,}01 = 100\times$ ile sınırlamasıdır.
 
 \begin{figure}[H]
 \centering
@@ -1619,7 +1671,7 @@ Amdahl Yasası, bir programın seri kalan kısmının koşut hızlanmayı ciddi 
     ylabel={Hızlanma ($\times$)},
     xmin=1, xmax=64,
     ymin=0, ymax=60,
-    xtick={1,2,4,8,16,32,64},
+    xtick={1,4,8,16,32,64},
     ytick={0,10,20,30,40,50,60},
     grid=both,
     grid style={gray!20},
@@ -1664,16 +1716,16 @@ Amdahl Yasası, bir programın seri kalan kısmının koşut hızlanmayı ciddi 
 
 \end{axis}
 \end{tikzpicture}
-\caption[Amdahl Yasası hızlanma eğrileri]{Amdahl Yasası hızlanma eğrileri: farklı koşut oranlar ($P$) için işlemci sayısına göre elde edilebilecek hızlanma. Her eğri, işlemci sayısı arttıkça $1/(1-P)$ değerine yaklaşır ve yataylaşır. Kesik çizgi ideal (doğrusal) hızlanmayı gösterir.}
+\caption[Amdahl Yasası hızlanma eğrileri]{Amdahl Yasası'nın hızlanma eğrileri. Her eğri, belirli bir koşut oran ($P$) için işlemci sayısına göre elde edilebilecek hızlanmayı verir. Her eğri, işlemci sayısı arttıkça $1/(1-P)$ değerine yaklaşır ve yataylaşır. Kesik çizgi ideal (doğrusal) hızlanmayı gösterir.}
 \label{fig:amdahl-hizlanma-egrileri}
 \end{figure}
 
 \subsection{Gustafson Yasası}
 \label{subsec:gustafson}
 
-Amdahl Yasası önemli bir gerçeği ortaya koyar; ancak karamsar bir varsayıma dayanır: \emph{problem büyüklüğü sabittir.} Daha fazla çekirdek eklediğimizde aynı programı, aynı veriyle, sadece daha hızlı çözeceğimizi varsayar. Peki gerçek hayatta kullanıcılar böyle mi davranır?
+Amdahl Yasası önemli bir gerçeği ortaya koyar, ancak karamsar bir varsayıma, \emph{problem büyüklüğünün sabit kaldığı} varsayımına dayanır. Daha fazla çekirdek eklediğimizde aynı programı, aynı veriyle, sadece daha hızlı çözeceğimizi varsayar. Peki gerçek hayatta kullanıcılar böyle mi davranır?
 
-Bir hava tahmini merkezini düşünelim. Merkez tek işlemcili bir sistemle 10\,km çözünürlükte tahmin yapabiliyorken 64~çekirdekli bir sisteme geçtiğinde genellikle aynı 10\,km tahmini 64~kat hızlı yapmaz. Bunun yerine çözünürlüğü 1\,km'ye çıkararak \emph{daha ayrıntılı} bir tahmin üretir. Benzer şekilde, bir yapay zeka araştırmacısı daha fazla GPU aldığında aynı modeli daha hızlı eğitmek yerine \emph{daha büyük} bir model eğitmeye yönelir. Kısacası, uygulamada hesaplama kapasitesi arttığında insanlar doğal olarak problem büyüklüğünü de artırır.
+Bir hava tahmini merkezini düşünelim. Merkez tek işlemcili bir sistemle 10\,km çözünürlükte tahmin yapabiliyorken 64~çekirdekli bir sisteme geçtiğinde genellikle aynı 10\,km tahmini 64~kat hızlı yapmaz. Bunun yerine çözünürlüğü 1\,km'ye çıkararak \emph{daha ayrıntılı} bir tahmin üretir. Benzer şekilde, bir yapay zekâ araştırmacısı daha fazla GPU aldığında aynı modeli daha hızlı eğitmek yerine \emph{daha büyük} bir model eğitmeye yönelir. Kısacası, uygulamada hesaplama kapasitesi arttığında insanlar doğal olarak problem büyüklüğünü de artırır.
 
 John Gustafson\index{Gustafson, John} 1988'de tam da bu gözlemi formüle dökmüştür~\cite{gustafson1988}. Gustafson'un bakış açısına göre çekirdek sayısı arttıkça programın koşut kısmı büyür (daha fazla veri işlenir, daha ince çözünürlük hesaplanır), ama seri kısım (başlatma, yapılandırma, sonuçları birleştirme gibi işlemler) hemen hemen aynı kalır. Dolayısıyla seri kısmın \emph{mutlak süresi} değişmese bile programın geneline oranla \emph{payı} düşer. Amdahl ``elimdeki program sabit, kaç çekirdek gerekir?'' diye sorarken, Gustafson ``elimde $N$~çekirdek var, ne büyüklükte problem çözebilirim?'' diye sorar.
 
@@ -1686,14 +1738,15 @@ S_{\text{Gustafson}}(N) = N - s \times (N - 1)
 
 \noindent Burada $N$ çekirdek sayısı, $s$ ise $N$~çekirdekli koşut yürütme sırasında ölçülen seri kısmın oranıdır ($0 \le s \le 1$). Formülün iki uç durumuna bakalım: $s = 0$ (tamamen koşut program) ise $S = N$, başka bir deyişle çekirdek sayısıyla doğru orantılı, \emph{doğrusal ölçeklenme} elde edilir. $s = 1$ (tamamen seri program) ise $S = 1$ olup hiç hızlanma yoktur. $s$ küçüldükçe hızlanma $N$'ye yaklaşır. Bu da Amdahl'ın koyduğu üst sınırın çok ötesinde bir ölçeklenme vaat eder.
 
-\begin{ornek}[2.11]
+\begin{ornek}
+\label{orn:b2-bir-hava-tahmini-programi-cekirdekli}
 Bir hava tahmini programı 64~çekirdekli bir sistemde 1\,km çözünürlükle çalıştırılıyor. Koşut yürütme sırasında yapılan ölçümde seri kısmın oranı $s = 0{,}04$ (\%4) olarak belirlenmiştir.
 \begin{enumerate}[(a)]
     \item Gustafson Yasası'na göre ölçeklenmiş hızlanma nedir?
     \item Amdahl Yasası aynı seri oran için ne söyler?
 \end{enumerate}
 
-\textbf{Çözüm:}
+\cozum
 \begin{enumerate}[(a)]
     \item Gustafson formülünü uygularsak:
     \[
@@ -1712,15 +1765,15 @@ Bir hava tahmini programı 64~çekirdekli bir sistemde 1\,km çözünürlükle �
 \end{ornek}
 
 \begin{bilginot}[Amdahl ve Gustafson: Hangisi Doğru?]
-Her iki yasa da doğrudur. Farklı senaryoları modellerler. Eğer problem büyüklüğü \emph{sabit} ise (örneğin belirli bir matris çarpımı), Amdahl Yasası geçerlidir ve daha fazla çekirdek eklemek azalan getiri sağlar. Eğer çekirdek sayısı arttıkça problem de büyütülüyorsa (örneğin daha yüksek çözünürlüklü tahmin, daha büyük yapay zeka modeli), Gustafson Yasası daha gerçekçi bir tablo çizer.
+Her iki yasa da doğrudur. Farklı senaryoları modellerler. Eğer problem büyüklüğü \emph{sabit} ise (örneğin belirli bir matris çarpımı), Amdahl Yasası geçerlidir ve daha fazla çekirdek eklemek azalan getiri sağlar. Eğer çekirdek sayısı arttıkça problem de büyütülüyorsa (örneğin daha yüksek çözünürlüklü tahmin, daha büyük yapay zekâ modeli), Gustafson Yasası daha gerçekçi bir tablo çizer.
 \end{bilginot}
 
 \subsection{Heterojen Sistemlerde Başarım}
 \label{subsec:heterojen-basarim}
 
-Amdahl ve Gustafson yasaları bir programın seri ve koşut kısımlarını ele alır; ancak her iki yasa da tüm çekirdeklerin \emph{aynı türde} olduğunu varsayar. Günümüzün tek yonga\index{tek yonga} (\emph{System on Chip -- SoC}) tasarımlarında bu varsayım artık geçerli değildir. Bir akıllı telefon ya da dizüstü bilgisayar yongası, genel amaçlı MİB çekirdeklerinin yanı sıra grafik işlemcisi (\emph{GPU}), yapay zeka işlemcisi (\emph{NPU}), görüntü işlemcisi (\emph{ISP}), video işlemcisi ve ses işleme birimi gibi düzinelerce özelleşmiş birim barındırır. Her birim, belirli bir iş yükünde MİB'den onlarca hatta yüzlerce kat daha hızlı ve enerji verimli çalışabilir.
+Amdahl ve Gustafson yasaları bir programın seri ve koşut kısımlarını ele alır; ancak her iki yasa da tüm çekirdeklerin \emph{aynı türde} olduğunu varsayar. Günümüzün tek yongada sistem\index{Tek Yongada Sistem} (SoC) tasarımlarında bu varsayım artık geçerli değildir. Bir akıllı telefon ya da dizüstü bilgisayar yongası, genel amaçlı MİB çekirdeklerinin yanı sıra grafik işlemcisi (\emph{GPU}), yapay zekâ işlemcisi (\emph{NPU}), görüntü işlemcisi (\emph{ISP}), video işlemcisi ve ses işleme birimi gibi düzinelerce özelleşmiş birim barındırır. Her birim, belirli bir iş yükünde MİB'den onlarca hatta yüzlerce kat daha hızlı ve enerji verimli çalışabilir.
 
-Şekil~\ref{fig:soc-blok} günümüzde yaygın bir tek yonganın basitleştirilmiş blok diyagramını göstermektedir. Bu yongada her birim kendi uzmanlık alanındaki hesaplamayı üstlenir. MİB ise genel amaçlı denetim ve hesaplama görevlerini yürütür.
+Şekil~\ref{fig:soc-blok} günümüzde yaygın bir tek yonganın basitleştirilmiş blok şemasını göstermektedir. Bu yongada her birim kendi uzmanlık alanındaki hesaplamayı üstlenir. MİB ise genel amaçlı denetim ve hesaplama görevlerini yürütür.
 
 \begin{figure}[H]
 \centering
@@ -1748,7 +1801,7 @@ Amdahl ve Gustafson yasaları bir programın seri ve koşut kısımlarını ele 
 
 % Hızlandırıcılar — araları açıldı, eşit dağılımlı
 \node[birim, fill=sinyalyesil!20] (gpu) at (-3.8, 1.2) {Grafik\\[-2pt]\scriptsize İşlemcisi};
-\node[birim, fill=sinyalkirmizi!15] (npu) at (-1.3, 1.2) {Yapay Zeka\\[-2pt]\scriptsize İşlemcisi};
+\node[birim, fill=sinyalkirmizi!15] (npu) at (-1.3, 1.2) {Yapay Zekâ\\[-2pt]\scriptsize İşlemcisi};
 \node[birim, fill=orange!20] (media) at (1.3, 1.2) {Video\\[-2pt]\scriptsize İşlemcisi};
 \node[birim, fill=orange!15] (isp) at (3.8, 1.2) {Görüntü\\[-2pt]\scriptsize İşlemcisi};
 
@@ -1775,11 +1828,11 @@ Amdahl ve Gustafson yasaları bir programın seri ve koşut kısımlarını ele 
 \node[font=\footnotesize\bfseries, color=gray!50, anchor=north east] at (5.4, -2.35) {Tek Yonga};
 
 \end{tikzpicture}
-\caption[Günümüz tek yonga blok diyagramı]{Günümüzde yaygın bir tek yonga mimarisi. Büyük (Ç0--Ç3) ve küçük (ç4--ç6) MİB çekirdekleri genel amaçlı hesaplama yaparken grafik işlemcisi, yapay zeka işlemcisi, video işlemcisi ve görüntü işlemcisi gibi birimler kendi uzmanlık alanlarında çok daha yüksek başarım ve enerji verimliliği sunar.}
+\caption[Günümüz tek yonga blok şeması]{Günümüzde yaygın bir tek yonga mimarisi. Büyük (Ç0--Ç3) ve küçük (ç4--ç6) MİB çekirdekleri genel amaçlı hesaplama yaparken grafik işlemcisi, yapay zekâ işlemcisi, video işlemcisi ve görüntü işlemcisi gibi birimler kendi uzmanlık alanlarında çok daha yüksek başarım ve enerji verimliliği sunar.}
 \label{fig:soc-blok}
 \end{figure}
 
-Bu mimari yapıda başarımı yalnızca MİB hızıyla ölçmek yanıltıcı olur. Bir video düzenleme uygulamasının süresini belirleyen asıl etken MİB değil video işlemcisidir. Bir yapay zeka uygulamasının çıkarım hızını belirleyen yapay zeka işlemcisidir. Kullanıcı deneyimini şekillendiren, her iş yükünün doğru birime yönlendirilmesidir.
+Bu mimari yapıda başarımı yalnızca MİB hızıyla ölçmek yanıltıcı olur. Bir video düzenleme uygulamasının süresini belirleyen asıl etken MİB değil video işlemcisidir. Bir yapay zekâ uygulamasının çıkarım hızını belirleyen yapay zekâ işlemcisidir. Kullanıcı deneyimini şekillendiren, her iş yükünün doğru birime yönlendirilmesidir.
 
 \subsubsection*{Genişletilmiş Amdahl Yasası}
 
@@ -1790,11 +1843,12 @@ Heterojen bir sistemde iş yükünün farklı kısımları farklı birimlerde y�
 \label{eq:heterojen-amdahl}
 \end{equation}
 
-\noindent Denklem~\ref{eq:heterojen-amdahl}, klasik Amdahl formülünün (Denklem~\ref{eq:amdahl}) özel bir hâlidir. Tek bir hızlandırıcı ($K = 1$) ve $f_1 = P$, $S_1 = H$ alınırsa özgün biçime dönüşür.
+\noindent Klasik Amdahl formülü (Denklem~\ref{eq:amdahl}), bu genelleştirilmiş denklemin $K = 1$ özel hâlidir. Tek bir hızlandırıcı alınıp $f_1 = P$, $S_1 = H$ konursa Denklem~\ref{eq:heterojen-amdahl} özgün biçime dönüşür.
 
-Bu formül iki önemli gerçeği açığa çıkarır. Birincisi, her hızlandırıcının katkısı yalnızca kendi kapsadığı iş yükü oranıyla ($f_k$) sınırlıdır, tıpkı klasik Amdahl'da olduğu gibi. İkincisi, iş yükünün MİB'de kalan kısmı azaldıkça toplam hızlanma çarpıcı biçimde artabilir. Günümüzün tek yonga tasarımlarında grafik işlemcisi, yapay zeka işlemcisi ve video işlemcisi gibi birimlerin bir arada bulunmasının nedeni budur. Her biri iş yükünün farklı bir dilimini hızlandırarak MİB'de kalan oranı en aza indirir.
+Bu formül iki önemli gerçeği açığa çıkarır. Birincisi, her hızlandırıcının katkısı yalnızca kendi kapsadığı iş yükü oranıyla ($f_k$) sınırlıdır, tıpkı klasik Amdahl'da olduğu gibi. İkincisi, iş yükünün MİB'de kalan kısmı azaldıkça toplam hızlanma çarpıcı biçimde artabilir. Günümüzün tek yonga tasarımlarında grafik işlemcisi, yapay zekâ işlemcisi ve video işlemcisi gibi birimlerin bir arada bulunmasının nedeni budur. Her biri iş yükünün farklı bir dilimini hızlandırarak MİB'de kalan oranı en aza indirir.
 
-\begin{ornek}[2.12]
+\begin{ornek}
+\label{orn:b2-bir-akilli-telefon-tek-yongasinda}
 Bir akıllı telefon tek yongasında video düzenleme uygulaması çalıştırılıyor. Uygulamanın iş yükü dağılımı ve her birimin MİB'e göre hızlanma katsayısı şöyledir:
 
 \begin{center}
@@ -1804,7 +1858,7 @@ Bir akıllı telefon tek yongasında video düzenleme uygulaması çalıştırı
 \textbf{İş yükü bileşeni} & \textbf{Oran ($f_k$)} & \textbf{Hızlanma ($S_k$)} \\
 \midrule
 Video kodlama/kod çözme (video işlemcisi) & 0,45 & 50$\times$ \\
-Yapay zeka süzgeçleri (yapay zeka işlemcisi) & 0,20 & 30$\times$ \\
+Yapay zekâ süzgeçleri (yapay zekâ işlemcisi) & 0,20 & 30$\times$ \\
 Grafik önizleme (grafik işlemcisi)          & 0,15 & 20$\times$ \\
 Genel işlemler (yalnızca MİB)          & 0,20 & 1$\times$ \\
 \bottomrule
@@ -1817,7 +1871,7 @@ Genel işlemler (yalnızca MİB)          & 0,20 & 1$\times$ \\
     \item Video işlemcisi 50$\times$ yerine 200$\times$ hızlandırsa toplam hızlanma ne olurdu?
 \end{enumerate}
 
-\textbf{Çözüm:}
+\cozum
 \begin{enumerate}[(a)]
     \item Denklem~\ref{eq:heterojen-amdahl}'i uygulayalım. MİB'de kalan oran $= 0{,}20$. Hızlandırıcılara dağıtılan oranlar toplamı $= 0{,}45 + 0{,}20 + 0{,}15 = 0{,}80$. O hâlde:
     \begin{align*}
@@ -1842,7 +1896,7 @@ Genel işlemler (yalnızca MİB)          & 0,20 & 1$\times$ \\
 \end{ornek}
 
 \begin{bilginot}[Doğru İş Yükünü Doğru Birime Yönlendirmek]
-Heterojen sistemlerde en büyük başarım kazanımı, mümkün olan her iş yükü parçasını uygun hızlandırıcıya yönlendirmekten gelir. Yazılımın MİB üzerinde kalan oranını azaltmak, tek bir hızlandırıcıyı daha da güçlendirmekten çok daha etkilidir. Bu ilke, işletim sistemi ve derleyici tasarımında giderek daha önemli bir rol oynamaktadır. Çağdaş işletim sistemleri iş yükü karakterizasyonuna göre görevleri büyük veya küçük çekirdeklere, grafik işlemcisine ya da yapay zeka işlemcisine otomatik olarak yönlendirebilir.
+Heterojen sistemlerde en büyük başarım kazanımı, mümkün olan her iş yükü parçasını uygun hızlandırıcıya yönlendirmekten gelir. Yazılımın MİB üzerinde kalan oranını azaltmak, tek bir hızlandırıcıyı daha da güçlendirmekten çok daha etkilidir. Bu ilke, işletim sistemi ve derleyici tasarımında giderek daha önemli bir rol oynamaktadır. Çağdaş işletim sistemleri iş yükü karakterizasyonuna göre görevleri büyük veya küçük çekirdeklere, grafik işlemcisine ya da yapay zekâ işlemcisine otomatik olarak yönlendirebilir.
 \end{bilginot}
 
 
@@ -1903,12 +1957,12 @@ Heterojen sistemlerde en büyük başarım kazanımı, mümkün olan her iş yü
 Bu sorunu hafifletmek için birçok yöntem geliştirilmiştir:
 \begin{itemize}
     \item \textbf{Çok katmanlı önbellek hiyerarşisi} (L1, L2, L3): Sık erişilen veriler işlemciye yakın, küçük ama hızlı belleklerde tutulur.
-    \item \textbf{Donanımda önceden getirme} (hardware prefetching)\index{önceden getirme}: İşlemci, yakında ihtiyaç duyulacak veriyi tahmin ederek önceden belleğe yükler.
-    \item \textbf{Sırasız yürütüm} (out-of-order execution)\index{sırasız yürütüm}: Bellek erişimi beklerken diğer bağımsız buyrukları yürütür.
+    \item \textbf{Donanımda önceden getirme} (hardware prefetching)\index{önceden getirme}: İşlemci, yakında gereksinim duyulacak veriyi tahmin ederek önceden önbelleğe yükler.
+    \item \textbf{Sırasız yürütüm} (out-of-order execution)\index{sırasız yürütüm}: Bellek erişimi beklerken öteki bağımsız buyrukları yürütür.
     \item \textbf{HBM ve yığılmış bellek}\index{HBM}: 3B yonga istifleme ile bant genişliğini artırır.
 \end{itemize}
 
-Bu uçurumun büyüklüğünü somut sayılarla görelim. 1990~yılında tipik bir işlemcinin saat sıklığı 50\,MHz (çevrim süresi 20\,ns), DRAM erişim süresi ise 100\,ns idi. Dolayısıyla bir bellek erişimi $100/20 = 5$~çevrim sürerdi. 2020'ye gelindiğinde saat sıklığı 4\,GHz'e (çevrim süresi 0,25\,ns) çıkmış, DRAM erişim süresi ise ancak 50\,ns'ye düşmüştür. Bir bellek erişimi artık $50/0{,}25 = 200$~çevrim bekletmektedir. İşlemci hızı 80~kat artarken bellek bekleme süresi çevrim cinsinden 40~kat artmıştır. İşte önbellek hiyerarşisini zorunlu kılan temel neden budur.
+Bu uçurumun büyüklüğünü somut sayılarla görelim. 1990~yılında tipik bir işlemcinin saat sıklığı 50\,MHz (çevrim zamanı 20\,ns), DRAM erişim süresi ise 100\,ns idi. Dolayısıyla bir bellek erişimi $100/20 = 5$~çevrim sürerdi. 2020'ye gelindiğinde saat sıklığı 4\,GHz'e (çevrim zamanı 0,25\,ns) çıkmış, DRAM erişim süresi ise ancak 50\,ns'ye düşmüştür. Bir bellek erişimi artık $50/0{,}25 = 200$~çevrim bekletmektedir. İşlemci hızı 80~kat artarken bellek bekleme süresi çevrim cinsinden 40~kat artmıştır. İşte önbellek hiyerarşisini zorunlu kılan temel neden budur.
 
 Bellek duvarı sorunu Bölüm~\ref{chap:bellek}'de ayrıntılı olarak incelenecektir. Burada vurgulanması gereken nokta, işlemci hızını artırmanın tek başına yeterli olmadığı, bellek hiyerarşisinin de buna uygun şekilde tasarlanması gerektiğidir.
 
@@ -1919,7 +1973,7 @@ Bellek duvarı sorunu Bölüm~\ref{chap:bellek}'de ayrıntılı olarak incelenec
 \section{Güç-Başarım Dengesi}
 \label{sec:guc-basarim}
 
-Günümüzde bir bilgisayarın başarımını değerlendirirken yalnızca hızına değil, harcadığı enerjiye de bakmak gerekir. Veri merkezlerinde elektrik maliyeti, dizüstü bilgisayarlarda pil ömrü ve taşınabilir aygıtlarda ısı kısıtları, \emph{güç-başarım oranını}\index{güç-başarım oranı} (performance per watt) önemli bir tasarım ölçütü haline getirmiştir.
+Günümüzde bir bilgisayarın başarımını değerlendirirken yalnızca hızına değil, harcadığı enerjiye de bakmak gerekir. Veri merkezlerinde elektrik maliyeti, dizüstü bilgisayarlarda pil ömrü ve taşınabilir aygıtlarda ısı kısıtları, \emph{güç-başarım oranını}\index{güç-başarım oranı} (performance per watt) önemli bir tasarım ölçütü hâline getirmiştir.
 
 Bölüm~\ref{sec:devingen-guc}'de gördüğümüz gibi devingen güç tüketimi $P_{\text{devingen}} = C \times V_{dd}^2 \times f$ formülüyle hesaplanır ve besleme geriliminin \emph{karesiyle} orantılıdır (Denklem~\ref{eq:devingen-guc}). Gerilimin karesiyle doğru orantılı olan bu ilişki önemli bir sonuç doğurur. Saat sıklığını ($f$) artırmak devingen gücü doğru orantılı olarak artırırken, bunu desteklemek için gerilimin de yükseltilmesi gerektiğinde güç tüketimi çok daha hızlı yükselir. Buna ek olarak, Bölüm~\ref{sec:duragan-guc}'de ele alınan durağan güç (sızıntı akımları) da transistörler küçüldükçe artmaktadır. İşte bu iki etken, 2005'ten sonra endüstrinin saat sıklığını artırmak yerine çok çekirdekli ve heterojen tasarımlara yönelmesinin temel nedenidir.
 
@@ -1930,8 +1984,9 @@ Enerji verimliliği artık başarım kadar önemli bir tasarım ölçütüdür:
 \label{eq:enerji-verimlilik}
 \end{equation}
 
-\begin{ornek}[2.13]
-Bir veri merkezi yöneticisi yapay zeka eğitimi için 1000 sunucudan oluşan bir küme kuracaktır. İki aday işlemci vardır:
+\begin{ornek}
+\label{orn:b2-bir-veri-merkezi-yoneticisi-yapay}
+Bir veri merkezi yöneticisi yapay zekâ eğitimi için 1000 sunucudan oluşan bir küme kuracaktır. İki aday işlemci vardır:
 
 \begin{center}
 \begin{tabular}{lcc}
@@ -1950,7 +2005,7 @@ Güç tüketimi & 200\,W & 45\,W \\
     \item Elektrik birim fiyatı 0,10\,\$/kWh ise her iki seçeneğin yıllık enerji maliyetini karşılaştırın.
 \end{enumerate}
 
-\textbf{Çözüm:}
+\cozum
 \begin{enumerate}[(a)]
     \item Denklem~\ref{eq:enerji-verimlilik}'yi uygularsak:
 
@@ -1974,7 +2029,7 @@ Güç tüketimi & 200\,W & 45\,W \\
 \noindent\emph{Not:} Bu hesap yalnızca işletme maliyetini kapsar. B seçeneğinde sunucu başına 2 işlemci gerektiğinden ilk yatırım maliyeti daha yüksek olabilir. Gerçek kararda bu iki maliyet birlikte değerlendirilir ve yatırımın kendini ne kadar sürede geri ödediğine (\emph{payback period}) bakılır.
 \end{ornek}
 
-\begin{ornek}[2.14]
+\begin{ornek}
 \label{orn:edp}
 Enerji-gecikme çarpımı\index{enerji-gecikme çarpımı}\index{EDP|see{enerji-gecikme çarpımı}} (\emph{Energy-Delay Product}, EDP), hem enerji verimliliğini hem de başarımı tek bir sayıda birleştiren bir ölçüttür:
 \[
@@ -2000,8 +2055,7 @@ Görev süresi & 400\,ms & 120\,ms \\
     \item İşlemci~L'nin gerilimi \%20 düşürülürse saat sıklığı \%15 azalır. Yeni güç tüketimini, görev süresini ve EDP değerini hesaplayın.
 \end{enumerate}
 
-\textbf{Çözüm:}
-
+\cozum
 \begin{enumerate}[(a)]
     \item Enerji = güç $\times$ süre:
 
@@ -2025,7 +2079,7 @@ Görev süresi & 400\,ms & 120\,ms \\
 \end{enumerate}
 \end{ornek}
 
-Bu ödünleşme, ARM tabanlı sunucu işlemcilerinin (AWS Graviton, Ampere Altra) ve RISC-V tabanlı tasarımların yükselişinin temel nedenidir. Aynı toplam başarımı daha az enerjiyle elde etmek, hem ekonomi hem çevre açısından önemlidir. Şekil~\ref{fig:guc-basarim-dagilim}'da farklı işlemci türlerinin güç-başarım düzlemi üzerindeki konumu görülmektedir.
+Bu ödünleşme, ARM tabanlı sunucu işlemcilerinin (AWS Graviton, Ampere Altra) ve RISC-V tabanlı tasarımların yükselişinin temel nedenidir. Aynı toplam başarımı daha az enerjiyle elde etmek, hem ekonomi hem çevre açısından önemlidir. Şekil~\ref{fig:guc-basarim-dagilim}'de farklı işlemci türlerinin güç-başarım düzlemi üzerindeki konumu görülmektedir.
 
 \begin{figure}[H]
 \centering
@@ -2046,8 +2100,8 @@ Bu ödünleşme, ARM tabanlı sunucu işlemcilerinin (AWS Graviton, Ampere Altra
     }
 
     % Eş-verimlilik eğrileri (GFLOPS/W = sabit)
-    \draw[gray!30, thin, dashed] (0,0) -- (9,2.7) node[right, font=\scriptsize, text=gray!50] {1 GFLOPS/W};
-    \draw[gray!30, thin, dashed] (0,0) -- (9,5.4) node[right, font=\scriptsize, text=gray!50] {2 GFLOPS/W};
+    \draw[gray!30, thin, dashed] (0,0) -- (9,2.25) node[right, font=\scriptsize, text=gray!50] {1 GFLOPS/W};
+    \draw[gray!30, thin, dashed] (0,0) -- (9,4.5) node[right, font=\scriptsize, text=gray!50] {2 GFLOPS/W};
 
     % Gömülü / IoT (düşük güç, düşük başarım)
     \filldraw[sinyalyesil!70!black] (0.3, 0.2) circle (3pt);
@@ -2073,25 +2127,26 @@ Bu ödünleşme, ARM tabanlı sunucu işlemcilerinin (AWS Graviton, Ampere Altra
     \filldraw[sinyalmavi!70!black] (7.5, 5.7) circle (3pt);
     \node[font=\scriptsize\bfseries, anchor=south west, text=sinyalmavi!70!black] at (7.6, 5.8) {Ampere Altra};
 
-    % GPU (NVIDIA)
-    \filldraw[orange!80!black] (9, 6.5) circle (3pt);
-    \node[font=\scriptsize\bfseries, anchor=south, text=orange!80!black] at (8.5, 6.55) {GPU (NVIDIA)};
+    % GPU: bu ölçeğin çok üstünde kaldığından düzleme yerleştirilmez
+    \node[font=\scriptsize\bfseries, text=orange!80!black, anchor=west] at (0.6, 6.45)
+        {GPU'lar bu ölçeğin çok üstünde kalır};
+    \draw[->, thick, orange!80!black] (5.7, 6.55) -- (9.4, 6.9);
 
     % Verimlilik yönü oku ve etiket (sağ alt köşeye yatay)
     \draw[->, thick, sinyalyesil!60!black, dashed] (7.5,1.0) -- (3.5,3.5);
     \node[font=\scriptsize\bfseries, text=sinyalyesil!60!black, anchor=west] at (7.7,1.0) {$\leftarrow$ Daha verimli};
 \end{tikzpicture}
-\caption[Farklı işlemci türlerinin güç-başarım düzlemindeki konumu]{Farklı işlemci türlerinin güç-başarım düzlemindeki konumu. Sol üst köşeye yakın noktalar daha yüksek enerji verimliliğine sahiptir.}
+\caption[Farklı işlemci türlerinin güç-başarım düzlemindeki konumu]{Farklı işlemci türlerinin güç-başarım düzlemindeki konumu. Sol üst köşeye yakın noktalar daha yüksek enerji verimliliğine sahiptir. Noktaların yerleri temsilidir; ürünler arasındaki büyüklük sırasını göstermek için konmuştur, ölçülmüş değerler değildir. GPU'lar bu düzlemin çok üstünde kalır; örneğin bir RTX~4090 yaklaşık 450~W'ta 80~TFLOPS'un üzerine çıkar.}
 \label{fig:guc-basarim-dagilim}
 \end{figure}
 
-\subsubsection*{Yapay zeka ve veri merkezlerinde güç-başarım ilişkisi}
-Güç-başarım dengesi, yapay zeka çağında daha da can alıcı bir hale gelmiştir\index{veri merkezi enerji tüketimi}. Büyük bir dil modelinin (örneğin GPT-4 düzeyinde) eğitimi, binlerce hızlandırıcının haftalarca çalışmasını gerektirir ve tek bir eğitim döngüsü milyonlarca dolar değerinde elektrik tüketebilir. Bir yapay zeka veri merkezinin işletme maliyetinin en büyük kalemi artık donanım satın alma değil, \emph{elektrik faturasıdır}. Yüzlerce megawatt güç çeken bir veri merkezi için yılda yüz milyonlarca dolarlık enerji gideri söz konusudur. Buna bir de soğutma sistemlerinin enerji tüketimi eklenir.
+\subsubsection*{Yapay zekâ ve veri merkezlerinde güç-başarım ilişkisi}
+Güç-başarım dengesi, yapay zekâ çağında daha da can alıcı bir hâle gelmiştir\index{veri merkezi enerji tüketimi}. Büyük bir dil modelinin (örneğin GPT-4 düzeyinde) eğitimi, binlerce hızlandırıcının haftalarca çalışmasını gerektirir ve tek bir eğitim döngüsü milyonlarca dolar değerinde elektrik tüketebilir. Bir yapay zekâ veri merkezinin işletme maliyetinin en büyük kalemi artık donanım satın alma değil, \emph{elektrik faturasıdır}. Yüzlerce megawatt güç çeken bir veri merkezi için yılda yüz milyonlarca dolarlık enerji gideri söz konusudur. Buna bir de soğutma sistemlerinin enerji tüketimi eklenir.
 
 Bu gerçek, ``harcanan her bir watt için en yüksek başarımı almak'' ilkesini (FLOPS/watt ölçütünü) mimari tasarımın merkezine taşımıştır. Hızlandırıcı üreticileri (NVIDIA, AMD, Google TPU, Intel) yeni nesil ürünlerini tanıtırken artık yalnızca mutlak FLOPS değerini değil, watt başına FLOPS değerini de ön plana çıkarmaktadır. Benzer şekilde bulut servis sağlayıcıları, sunucu donanımı seçerken toplam sahip olma maliyetinde (TCO, \emph{total cost of ownership}) enerji payını birincil parametre olarak değerlendirmektedir.
 
 \begin{bilginot}[Green500: Süper Bilgisayarların Enerji Verimliliği Sıralaması]
-Top500\index{Top500} listesi en hızlı süper bilgisayarları sıralarken, \emph{Green500}\index{Green500} listesi en enerji verimli süper bilgisayarları sıralar. Ölçüt, LINPACK karşılaştırma sınavındaki GFLOPS/watt değeridir. 2024 yılı itibarıyla en verimli sistemler 60--70 GFLOPS/watt düzeyine ulaşmıştır. Bu değer, 1990'ların başındaki en hızlı süper bilgisayarların \emph{toplam} işlem başarımıyla aynı mertebededir (örneğin 1993'te Top500 listesinin zirvesindeki sistem yaklaşık 60 GFLOPS başarım sunuyordu)!
+Top500\index{Top500} listesi en hızlı süper bilgisayarları sıralarken, \emph{Green500}\index{Green500} listesi en enerji verimli süper bilgisayarları sıralar. Ölçüt, LINPACK karşılaştırma sınamasındaki GFLOPS/watt değeridir. 2024 yılı itibarıyla en verimli sistemler 60--70 GFLOPS/watt düzeyine ulaşmıştır. Bu değer, 1990'ların başındaki en hızlı süper bilgisayarların \emph{toplam} işlem başarımıyla aynı mertebededir (örneğin 1993'te Top500 listesinin zirvesindeki sistem yaklaşık 60 GFLOPS başarım sunuyordu)!
 \end{bilginot}
 
 
@@ -2117,7 +2172,7 @@ BKM               & x86-64    & ARMv8     & x86-64    & ARMv8     \\
 Çekirdek sayısı   & 8P+16E   & 12P+4E   & 16        & 128       \\
 Maks. saat sıklığı & 6,0\,GHz & 4,05\,GHz & 5,7\,GHz & 3,0\,GHz \\
 TDP               & 253\,W   & $\sim$92\,W & 170\,W  & 250\,W   \\
-SPECint rate (est.) & $\sim$310 & $\sim$280 & $\sim$290 & $\sim$370 \\
+SPECint rate (kestirim) & $\sim$310 & $\sim$280 & $\sim$290 & $\sim$370 \\
 Kullanım alanı    & Masaüstü & Dizüstü  & Masaüstü  & Sunucu    \\
 \bottomrule
 \end{tabular}
@@ -2130,7 +2185,7 @@ Bu tablodan çarpıcı gözlemler çıkarmak mümkündür:
 
     \item \textbf{İşlem hacmi için çekirdek sayısı:} Ampere Altra Max 128 çekirdekle en düşük saat sıklığına sahip olmasına rağmen, çok iş parçacıklı iş yüklerinde en yüksek toplam işlem hacmini sağlar.
 
-    \item \textbf{Enerji verimliliği:} Apple M3 Max, 92\,W ile diğerlerinin yarısı kadar güç harcayarak yakın başarım sunar. Bu, ARM mimarisinin enerji verimliliği avantajını somut olarak gösterir. Sonraki kuşak M4 ve M5 yongaları bu verimliliği daha da ileriye taşımıştır.
+    \item \textbf{Enerji verimliliği:} Apple M3 Max, 92\,W ile ötekilerin yarısı ya da daha azı kadar güç harcayarak yakın başarım sunar. Sonraki kuşak M4 ve M5 yongaları bu verimliliği daha da ileriye taşımıştır.
 
     \item \textbf{Heterojen tasarım:} Hem Intel hem Apple, büyük (başarım) ve küçük (verimlilik) çekirdekleri bir arada kullanarak farklı iş yüklerine uyum sağlar.
 \end{itemize}
@@ -2144,24 +2199,29 @@ Bu tablodan çarpıcı gözlemler çıkarmak mümkündür:
 
 Başarım kavramı ilk bakışta basit görünse de sezgiye dayanan yaklaşımlar çoğu zaman yanıltıcı sonuçlara yol açar\index{yanılgılar ve tuzaklar}. Tek bir ölçüte odaklanmak, korelasyonu nedensellikle karıştırmak ya da pazarlama verilerini mühendislik gerçeği gibi kabul etmek. Bunların hepsi hem öğrencilerin hem de deneyimli mühendislerin düşebileceği tuzaklardır. Bu bölümde başarımla ilgili en yaygın yanılgıları ve tasarım hatalarını somut örneklerle ele alacağız.
 
-\yanilgi{Saat sıklığı yüksek olan işlemci her zaman daha hızlıdır}
-Örnek~2.3'te gördüğümüz gibi, 300\,MHz'lik işlemci 200\,MHz'lik olandan daha yavaş çalışabilir. Başarım üç bileşenin çarpımına bağlıdır (Denklem~\ref{eq:yurutme-zamani-bbc}). Saat sıklığı bunlardan yalnızca biridir. Intel Pentium~4 işlemcisi 3,8\,GHz'e ulaşmıştı ancak aynı dönemdeki 2\,GHz'lik AMD Athlon~64 birçok iş yükünde daha hızlıydı; çünkü Athlon~64'ün daha kısa boru hattı ve daha verimli mikromimarisi sayesinde BBÇ değeri çok daha düşüktü. Günümüzde de Apple M serisi (3--4\,GHz) ile Intel i9 (6\,GHz) arasında benzer bir tablo mevcuttur. Düşük saat sıklığına rağmen Apple çevrimi başına daha fazla iş yaparak yakın tek çekirdek başarımı elde etmektedir.
+\begin{yanilgi}{Saat sıklığı yüksek olan işlemci her zaman daha hızlıdır}
+Örnek~\ref{orn:b2-ayni-program-kez-farkli-bir}'te gördüğümüz gibi, 300\,MHz'lik işlemci 200\,MHz'lik olandan daha yavaş çalışabilir. Başarım üç bileşenin çarpımına bağlıdır (Denklem~\ref{eq:yurutme-zamani-bbc}). Saat sıklığı bunlardan yalnızca biridir. Intel Pentium~4 işlemcisi 3,8\,GHz'e ulaşmıştı ancak aynı dönemdeki 2\,GHz'lik AMD Athlon~64 birçok iş yükünde daha hızlıydı; çünkü Athlon~64'ün daha kısa boru hattı ve daha verimli mikromimarisi sayesinde BBÇ değeri çok daha düşüktü. Günümüzde de Apple M serisi (3--4\,GHz) ile Intel i9 (6\,GHz) arasında benzer bir tablo mevcuttur. Düşük saat sıklığına rağmen Apple çevrimi başına daha fazla iş yaparak yakın tek çekirdek başarımı elde etmektedir.
+\end{yanilgi}
 
-\yanilgi{MIPS güvenilir bir başarım ölçüsüdür}
-MIPS değeri, farklı buyruk kümelerine sahip işlemciler arasında anlamlı bir karşılaştırma yapılmasına izin vermez. Aynı işi yapan iki farklı BKM, biri 100 basit buyrukla diğeri 40 karmaşık buyrukla tamamlayabilir. Basit buyruklu olan MIPS'te daha yüksek skor alır ama toplam çevrim sayısı daha fazla olabilir. Hatta aynı işlemci üzerinde bile farklı programlar farklı MIPS değerleri verir. Daha da kötüsü, bazı derleyici eniyilemeleri buyruk sayısını artırarak MIPS'i yükseltebilir ama programı yavaşlatabilir. Örnek~2.5'te bunu somut olarak gördük. Bu nedenle MIPS, işlemcilerin başarımını karşılaştırmak için tek başına güvenilir bir ölçüt değildir.
+\begin{yanilgi}{MIPS güvenilir bir başarım ölçüsüdür}
+MIPS değeri, farklı buyruk kümelerine sahip işlemciler arasında anlamlı bir karşılaştırma yapılmasına izin vermez. Aynı işi yapan iki farklı BKM, biri 100 basit buyrukla öteki 40 karmaşık buyrukla tamamlayabilir. Basit buyruklu olan MIPS'te daha yüksek puan alır ama toplam çevrim sayısı daha fazla olabilir. Hatta aynı işlemci üzerinde bile farklı programlar farklı MIPS değerleri verir. Daha da kötüsü, bazı derleyici eniyilemeleri buyruk sayısını artırarak MIPS'i yükseltebilir ama programı yavaşlatabilir. Örnek~\ref{orn:b2-aysegul-demre-nin-bilgisayarlarindaki-islemciler}'te bunu somut olarak gördük. Bu nedenle MIPS, işlemcilerin başarımını karşılaştırmak için tek başına güvenilir bir ölçüt değildir.
+\end{yanilgi}
 
-\tuzak{Tepe başarımı gerçek başarım sanmak}
+\begin{tuzak}{Tepe başarımı gerçek başarım sanmak}
 Bir GPU'nun 80 TFLOPS tepe başarıma sahip olması, gerçek uygulamalarda bu değere ulaşacağı anlamına gelmez. Tepe başarım, tüm hesaplama birimlerinin her saat çevriminde tam kapasiteyle ve kesintisiz çalıştığı kuram düzeyinde bir üst sınırdır. Ancak gerçek uygulamalarda bellek bant genişliği darboğazları, veri bağımlılıkları ve denetim akışı düzensizlikleri nedeniyle tepe başarımın genellikle \%10--60'ı arasında bir sürdürülebilir başarımla sonuçlanır. Bir işlemciyi tepe başarımına bakarak seçmek, bir otomobili yalnızca en yüksek hızına bakarak seçmek gibidir. Şehir içi trafikte 300\,km/sa yapabilen spor otomobil, 180\,km/sa yapabilen aile otomobilinden daha yavaş kalabilir.
+\end{tuzak}
 
-\tuzak{Amdahl Yasası'nı göz ardı etmek}
-Bir mühendis, programın yalnızca \%5'ini oluşturan bir birimi 100 kat hızlandırmak için aylarca çalışabilir. Amdahl Yasası'na göre bu çabanın karşılığı en fazla $\frac{1}{0{,}95 + 0{,}05/100} \approx 1{,}05$ kat hızlanma. Yalnızca \%5'lik bir iyileşme. Aynı sürede programın \%60'ını oluşturan bileşeni 2 kat hızlandırmak $\frac{1}{0{,}4 + 0{,}6/2} \approx 1{,}43$ kat hızlanma sağlardı. Uygulamada bu tuzağa sıkça düşülür. Mühendisler çoğu zaman en ``ilginç'' veya en ``yavaş'' bileşeni eniyileme eğilimindedir, oysa Amdahl Yasası bize bileşenin mutlak yavaşlığının değil \emph{toplam yürütme zamanı içindeki payının} önemli olduğunu söyler.
+\begin{tuzak}{Amdahl Yasası'nı göz ardı etmek}
+Bir mühendis, programın yalnızca \%5'ini oluşturan bir birimi 100 kat hızlandırmak için aylarca çalışabilir. Amdahl Yasası'na göre bu çabanın karşılığı en fazla $\frac{1}{0{,}95 + 0{,}05/100} \approx 1{,}05$ kat hızlanmadır. Bu yalnızca \%5'lik bir iyileşmedir. Aynı sürede programın \%60'ını oluşturan bileşeni 2 kat hızlandırmak $\frac{1}{0{,}4 + 0{,}6/2} \approx 1{,}43$ kat hızlanma sağlardı. Uygulamada bu tuzağa sıkça düşülür. Mühendisler çoğu zaman en ``ilginç'' veya en ``yavaş'' bileşeni eniyileme eğilimindedir, oysa Amdahl Yasası bize bileşenin mutlak yavaşlığının değil \emph{toplam yürütme zamanı içindeki payının} önemli olduğunu söyler.
+\end{tuzak}
 
-\yanilgi{Transistör sayısı arttıkça başarım aynı oranda artar}
+\begin{yanilgi}{Transistör sayısı arttıkça başarım aynı oranda artar}
 Moore Yasası transistör sayısını her iki yılda ikiye katlamıştır; ancak 2005'ten sonra eklenen transistörler tek çekirdek başarımına doğrudan katkı sağlamamaktadır. Ek transistörler çekirdek sayısını artırmak, önbellek boyutunu büyütmek veya GPU, sinir ağı motoru gibi özel amaçlı hızlandırıcılar eklemek için kullanılır. Bu birimlerin başarıma dönüşmesi, yazılımın koşutlaştırılmasına veya ilgili hızlandırıcıyı kullanacak şekilde yazılmasına bağlıdır. Dolayısıyla ``transistör sayısı iki katına çıktı, bilgisayar iki kat hızlandı'' çıkarımı artık geçerli değildir.
+\end{yanilgi}
 
-\yanilgi{Enerji verimli işlemci her zaman yavaştır}
+\begin{yanilgi}{Enerji verimli işlemci her zaman yavaştır}
 Yüksek başarım ile düşük güç tüketiminin bir arada olamayacağı yaygın bir önyargıdır. Oysa Apple M serisi yongalar, ARM tabanlı sunucu işlemcileri (AWS Graviton, Ampere Altra) ve RISC-V tabanlı tasarımlar, daha az güç harcayarak rakipleriyle yarışan veya onları geçen başarım sunmaktadır. Enerji verimliliği, yalnızca pil ömrü için değil, veri merkezlerinin soğutma ve elektrik maliyeti açısından da doğrudan ekonomik bir kazanımdır.
-
+\end{yanilgi}
 
 % -----------------------------------------------------------------
 % 2.9 Özet
@@ -2175,15 +2235,15 @@ Yürütme zamanı, başarımın en doğrudan ölçütüdür ve üç bileşenin �
 
 İşlem hacmi ile gecikme, birbirini tamamlayan iki ayrı başarım boyutudur. Gecikme tek bir görevin ne kadar sürede tamamlandığını, işlem hacmi ise birim zamanda kaç görevin bitirildiğini ölçer. Etkileşimli uygulamalar, örneğin bir örün tarayıcısı veya oyun, gecikmeye duyarlıdır. Kullanıcı her tuş vuruşunda hızlı yanıt bekler. Sunucu iş yükleri ise genellikle işlem hacmini önceliklendirir. Tek bir isteğin birkaç milisaniye geç yanıtlanması, günde milyonlarca isteği doğru biçimde karşılayabilmek kadar önemli değildir.
 
-MIPS ve MFLOPS gibi ölçütler yanıltıcı olabilir, çünkü farklı buyruk kümesi mimarilerindeki buyruklar eşdeğer iş yapmaz. İki işlemci arasında MIPS değerleri üzerinden doğrudan karşılaştırma yapmak, birinin kilometreyle diğerinin mille hız ölçtüğü iki aracı karşılaştırmaya benzer. Kayan nokta işlemi sayısını esas alan FLOPS ölçütü, bilimsel hesaplama ve yapay zeka iş yüklerinde daha anlamlıdır; ancak burada da tepe başarım ile sürdürülebilir başarım arasındaki farka ve hangi sayısal duyarlık düzeyinde çalışıldığına dikkat etmek gerekir. SPEC ve MLPerf gibi standart sınama kümeleri, gerçekçi iş yükleri üzerinde tekrarlanabilir ve adil karşılaştırma imkânı sunar.
+MIPS ve MFLOPS gibi ölçütler yanıltıcı olabilir, çünkü farklı buyruk kümesi mimarilerindeki buyruklar eşdeğer iş yapmaz. İki işlemci arasında MIPS değerleri üzerinden doğrudan karşılaştırma yapmak, birinin kilometreyle ötekinin mille hız ölçtüğü iki aracı karşılaştırmaya benzer. Kayan nokta işlemi sayısını esas alan FLOPS ölçütü, bilimsel hesaplama ve yapay zekâ iş yüklerinde daha anlamlıdır; ancak burada da tepe başarım ile sürdürülebilir başarım arasındaki farka ve hangi sayısal duyarlık düzeyinde çalışıldığına dikkat etmek gerekir. SPEC ve MLPerf gibi standart sınama kümeleri, gerçekçi iş yükleri üzerinde tekrarlanabilir ve adil karşılaştırma imkânı sunar.
 
-Amdahl Yasası, bir iyileştirmenin toplam başarıma katkısını nicel olarak ortaya koyar. Yalnızca programın $P$ oranındaki kısmını $H$ kat hızlandırırsanız toplam hızlanma $\frac{1}{(1-P)+P/H}$ ile sınırlıdır. Bu formülün temel çıkarımı ``olağan durumu hızlandır'' ilkesidir. Programın büyük bölümünü oluşturan kısmı hızlandırmak, küçük bir bölümü büyük ölçüde hızlandırmaktan çok daha etkilidir. Gustafson Yasası ise farklı bir bakış açısı sunar. Çekirdek sayısı arttıkça problem büyüklüğü de artırılırsa Amdahl'ın belirlediği karamsar üst sınır aşılabilir. Gerçek uygulamalarda büyük ölçekli bilimsel simülasyonlar bu modele yakın davranır.
+Amdahl Yasası, bir iyileştirmenin toplam başarıma katkısını nicel olarak ortaya koyar. Yalnızca programın $P$ oranındaki kısmını $H$ kat hızlandırırsanız toplam hızlanma $\frac{1}{(1-P)+P/H}$ ile sınırlıdır. Bu formülün temel çıkarımı ``olağan durumu hızlandır'' ilkesidir. Programın büyük bölümünü oluşturan kısmı hızlandırmak, küçük bir bölümü büyük ölçüde hızlandırmaktan çok daha etkilidir. Gustafson Yasası ise farklı bir bakış açısı sunar. Çekirdek sayısı arttıkça problem büyüklüğü de artırılırsa Amdahl'ın belirlediği karamsar üst sınır aşılabilir. Gerçek uygulamalarda büyük ölçekli bilimsel benzetimler bu modele yakın davranır.
 
 Çağdaş işlemciler ve sistemler heterojen yapıdadır. Tek bir yonga üzerinde grafik işlemciler, sinir ağı hızlandırıcıları ve video kod çözücüler bir arada bulunur. Bu hızlandırıcılar, iş yükünün belirli dilimlerini genel amaçlı işlemciden çok daha hızlı işler. Genişletilmiş Amdahl formülü bu durumu modellemek için kullanılır. MİB'de kalan iş oranı, tüm sistemin ulaşabileceği hızlanmayı sınırlar. Dolayısıyla heterojen sistemlerde iş yükünü farklı işlem birimlerine ne ölçüde aktarabildiğiniz, genel başarımı belirleyen en önemli etkenlerden biridir.
 
 Bellek duvarı, işlemci hızının bellek hızından çok daha hızlı ilerlemesinin yarattığı darboğazı ifade eder. Önbellek hiyerarşisi ve yüksek bant genişlikli bellek (HBM) bu farkı hafifletmek için kullanılan başlıca araçlardır. Güç tüketimi de başarımla doğrudan bağlantılıdır. Devingen güç, gerilimin karesiyle orantılıdır. Bu ilişki, saat sıklığı yerine koşutluğa yönelmenin temel fiziksel nedenidir ve Green500 listesindeki başarım/watt ölçütünün neden bu denli önem kazandığını açıklar.
 
-Başarım eğilimleri 2005'ten bu yana köklü bir dönüşüm geçirmiştir. O güne kadar yılda yaklaşık \%50 oranında seyreden tek çekirdek başarım artışı, güç duvarının devreye girmesiyle \%3--5 düzeyine gerilemiştir. Günümüzde başarım artışı çok çekirdekli işlemciler, alana özgü hızlandırıcılar ve gelişmiş bellek hiyerarşileriyle sağlanmaktadır. Saat sıklığının tek başına belirleyici olduğu, MIPS'in güvenilir bir karşılaştırma ölçütü olduğu ve tepe başarımın sürdürülebilir başarıma eşit sayılabileceği gibi yaygın yanılgılar, hem tasarım kararlarında hem de sınav sorularında sıkça karşılaşılan tuzaklardır.
+Başarım eğilimleri 2005'ten bu yana köklü bir dönüşüm geçirmiştir. O güne kadar yılda yaklaşık \%50 oranında seyreden tek çekirdek başarım artışı, güç duvarının devreye girmesiyle önce yavaşlamış, 2015'ten sonra \%3--5 düzeyine gerilemiştir. Günümüzde başarım artışı çok çekirdekli işlemciler, alana özgü hızlandırıcılar ve gelişmiş bellek hiyerarşileriyle sağlanmaktadır. Saat sıklığının tek başına belirleyici olduğu, MIPS'in güvenilir bir karşılaştırma ölçütü olduğu ve tepe başarımın sürdürülebilir başarıma eşit sayılabileceği gibi yaygın yanılgılar, hem tasarım kararlarında hem de sınav sorularında sıkça karşılaşılan tuzaklardır.
 
 Başarım, yazılım ile donanım arasındaki arayüzde şekillenir. Bir programın kaç buyruk çalıştırdığı, bu buyrukların hangi kaynakları ne kadar süre kullandığı ve donanımın bu kaynakları nasıl organize ettiği birlikte başarımı belirler. Bir sonraki bölümde bu arayüzün temel sözleşmesini, buyruk kümesi mimarisini ele alacağız.
 
@@ -2210,7 +2270,7 @@ Bir bilgisayarın başarımı hangi ölçüt (ya da ölçütler) kullanılarak �
 \begin{alistirma}[\orta]
 Elektrik-elektronik mühendisliği bölümünden bilgisayar mühendisliği bölümüne yan dal yapmaya gelen öğrencilerin temsilcisi Çorumlu Orhan ile ev sahibi bilgisayarcıların temsilcisi Edirneli Orhan koşu yarışı yapacaklardır. Koşulacak mesafe 400 metredir. Çorumlunun her koşu adımı 1,6 metre, Edirnelinin her koşu adımı 1 metredir. Çorumlu dakikada 60, Edirneli ise dakikada 120 adım atıyorsa:
 \begin{enumerate}[(a)]
-    \item Hangi Orhan yarışı kazanır? Kazanan Orhan diğerinden ne kadar daha hızlıdır?
+    \item Hangi Orhan yarışı kazanır? Kazanan Orhan ötekinden ne kadar daha hızlıdır?
     \item Eğer yenilen Orhan dakikada \%25 daha fazla adım atmaya başlarsa yarışın sonucu değişir mi?
     \item Bu sorudaki yarış mesafesi, koşu adımı ve dakikada atılan adım sayısı değişkenlerinin bilgisayar mimarisindeki karşılıkları nelerdir?
 \end{enumerate}
@@ -2244,7 +2304,7 @@ Amdahl Yasası'na göre, bir programın \%40'ını oluşturan kayan nokta işlem
 \end{alistirma}
 
 \begin{alistirma}[\orta]
-Bir yapay zeka hızlandırıcısı FP16 duyarlığında 312\,TFLOPS tepe başarıma sahip. Ancak bellek bant genişliği 2\,TB/s ile sınırlıdır. Eğer bir matris çarpımı işlemi her 2 baytlık veri okuması için 128 kayan nokta işlemi gerçekleştiriyorsa bu iş yükü hesaplama sınırlı mı yoksa bellek sınırlı mı? Aritmetik yoğunluk kavramını açıklayarak yanıtlayın. (Aritmetik yoğunluk, bellekten okunan her bayt başına yapılan kayan nokta işlemi sayısıdır.)
+Bir yapay zekâ hızlandırıcısı FP16 duyarlığında 312\,TFLOPS tepe başarıma sahip. Ancak bellek bant genişliği 2\,TB/s ile sınırlıdır. Eğer bir matris çarpımı işlemi her 2 baytlık veri okuması için 128 kayan nokta işlemi gerçekleştiriyorsa bu iş yükü hesaplama sınırlı mı yoksa bellek sınırlı mı? Aritmetik yoğunluk kavramını açıklayarak yanıtlayın. (Aritmetik yoğunluk, bellekten okunan her bayt başına yapılan kayan nokta işlemi sayısıdır.)
 \end{alistirma}
 
 \begin{alistirma}[\orta]
@@ -2252,7 +2312,7 @@ Bir GPU'nun 10\,240 çekirdeği, 2\,GHz saat sıklığı var ve her çekirdek ç
 \begin{enumerate}[(a)]
     \item FP32 tepe başarımını TFLOPS cinsinden hesaplayın.
     \item Aynı GPU FP16 işlemlerinde çekirdek başına çevrim başına 4 işlem yapabiliyorsa FP16 tepe başarımı nedir?
-    \item LINPACK sınavında sürdürülebilir başarım tepe değerinin \%55'i olarak ölçülmüştür. Sürdürülebilir FP32 başarımı kaç TFLOPS'tur?
+    \item LINPACK sınamasında sürdürülebilir başarım tepe değerinin \%55'i olarak ölçülmüştür. Sürdürülebilir FP32 başarımı kaç TFLOPS'tur?
 \end{enumerate}
 \end{alistirma}
 
@@ -2267,7 +2327,7 @@ Her senaryo için darboğazın nereden kaynaklandığını yorumlayın.
 \end{alistirma}
 
 \begin{alistirma}[\zor]
-SPEC CPU2017 ölçüt paketinde aşağıdaki üç tamsayı programı için iki işlemcinin puanları verilmiştir:
+SPEC CPU2017 sınama kümesinde aşağıdaki üç tamsayı programı için iki işlemcinin puanları verilmiştir:
 
 \begin{center}
 \small
@@ -2341,9 +2401,9 @@ Farklı buyruk türlerinden oluşan bir P programı, 1\,GHz saat sıklığına s
 Yusuf yeni bir bilgisayar almak istiyor. Araştırmasının sonucunda Y, C ve T adında üç bilgisayar buluyor:
 
 \begin{itemize}
-    \item \textbf{Y bilgisayarı:} 5\,MHz saat sıklığı, tek çevrimlik işlemci, fiyatı 20\,000\,TL.
-    \item \textbf{C bilgisayarı:} 25\,MHz saat sıklığı, çok çevrimlik işlemci (çarpma buyruğu 5 çevrim, bellek buyrukları 6 çevrim, diğer buyruklar 4 çevrim), fiyatı 25\,000\,TL.
-    \item \textbf{T bilgisayarı:} 20\,MHz saat sıklığı, 4 aşamalı boru hattı (çarpma 2 çevrim, bellek 3 çevrim, diğerleri 1 çevrim), fiyatı 30\,000\,TL.
+    \item \textbf{Y bilgisayarı:} 5\,MHz saat sıklığı, tek vuruşluk işlemci, fiyatı 20\,000\,TL.
+    \item \textbf{C bilgisayarı:} 25\,MHz saat sıklığı, çok vuruşluk işlemci (çarpma buyruğu 5 çevrim, bellek buyrukları 6 çevrim, öteki buyruklar 4 çevrim), fiyatı 25\,000\,TL.
+    \item \textbf{T bilgisayarı:} 20\,MHz saat sıklığı, 4 aşamalı boru hattı (çarpma 2 çevrim, bellek 3 çevrim, ötekiler 1 çevrim), fiyatı 30\,000\,TL.
 \end{itemize}
 
 \begin{enumerate}[(a)]
@@ -2395,7 +2455,7 @@ Bir iklim modelleme programı 128 çekirdekli bir sistemde çalıştırılmaktad
     \item İşlemci bir saat çevriminde kaç nanosaniye harcar? Bellek erişimi kaç çevrime karşılık gelir?
     \item 2025'te saat sıklığı 5\,GHz, DRAM erişim süresi 40\,ns olmuştur. Aynı hesabı tekrarlayın.
     \item Sonuçları karşılaştırarak ``bellek duvarı'' kavramının zaman içinde nasıl derinleştiğini sayısal olarak açıklayın.
-    \item L1 önbellek erişim süresi 1\,ns ise 2025 için önbellekte bulma oranının en az ne kadar olması gerekir ki ortalama bellek erişim süresi 10 çevrimden az olsun? (Ortalama bellek erişim süresi = isabet süresi $+$ ıska oranı $\times$ ıska cezası. Buradaki ıska cezası ana belleğe erişim süresidir.)
+    \item L1 önbellek erişim süresi 1\,ns ise 2025 için önbellekte bulma oranının en az ne kadar olması gerekir ki ortalama bellek erişim süresi 10 çevrimden az olsun? (Ortalama bellek erişim süresi = bulma süresi $+$ bulamama oranı $\times$ bulamama cezası. Buradaki bulamama cezası ana belleğe erişim süresidir.)
 \end{enumerate}
 \end{alistirma}
 
@@ -2410,7 +2470,7 @@ Bir iklim modelleme programı 128 çekirdekli bir sistemde çalıştırılmaktad
 \midrule
 Saat sıklığı & 3,5\,GHz & 2,8\,GHz & 3,0\,GHz \\
 Çekirdek sayısı & 8 & 32 & 16 \\
-SPEC rate skoru & 180 & 420 & 310 \\
+SPEC rate puanı & 180 & 420 & 310 \\
 TDP (Watt) & 125 & 250 & 150 \\
 \bottomrule
 \end{tabular}
@@ -2419,7 +2479,7 @@ TDP (Watt) & 125 & 250 & 150 \\
 \begin{enumerate}[(a)]
     \item Hangi işlemci tek çekirdek başarımında en iyidir? (İpucu: SPECrate / çekirdek sayısı)
     \item Hangi işlemci en yüksek enerji verimliliğine (SPECrate/Watt) sahiptir?
-    \item Bir veri merkezi yöneticisi toplam 1000 SPECrate skoru elde etmek istiyor. Her işlemciden kaç tane alması gerekir ve hangi seçenek en az güç harcar?
+    \item Bir veri merkezi yöneticisi toplam 1000 SPECrate puanı elde etmek istiyor. Her işlemciden kaç tane alması gerekir ve hangi seçenek en az güç harcar?
 \end{enumerate}
 \end{alistirma}
 
@@ -2437,7 +2497,7 @@ Bir yazılım ekibi, bir uygulamanın başarımını artırmak için iki farklı
 \end{alistirma}
 
 \begin{alistirma}[\orta]
-Dört farklı yapay sınama programındaki hızlanma değerleri şöyledir: 0,8$\times$, 2,5$\times$, 1,1$\times$ ve 12,0$\times$.
+Dört farklı sınama programındaki hızlanma değerleri şöyledir: 0,8$\times$, 2,5$\times$, 1,1$\times$ ve 12,0$\times$.
 \begin{enumerate}[(a)]
     \item Aritmetik ortalama hızlanmayı hesaplayın.
     \item Geometrik ortalama hızlanmayı hesaplayın.
@@ -2486,7 +2546,7 @@ Bellek BBÇ & 8 & 10 \\
 \begin{enumerate}[(a)]
     \item 700 toplama, 200 çarpma, 300 dallanma ve 250 bellek buyruğundan oluşan DOTA-1500 programının C0 ve C1 işlemcilerinde yürütülmesi kaç nanosaniye sürer? Hangisi daha hızlıdır ve ne kadar?
     \item Uzun bir incelemeden sonra C0 ve C1 işlemcisinde çalışan programların ortalama \%35 toplama, \%20 çarpma, \%15 dallanma ve \%30 bellek buyruklarından oluştuğunu gözlemlediniz. Buna göre aynı programları yürüten C0 işlemcisinin başarımının C1 ile aynı olması için C0'ın dallanma buyruklarını ortalama kaç çevrimde yürütmesi gerekmektedir?
-    \item C0 işlemcisi saat vuruş sıklığını devingen olarak 2,1\,GHz'den 3,0\,GHz'ye artırabilmektedir. Ancak bu işlemi yalnızca bir buyruk türü için gerçekleştirebilmektedir. Eşit sayıda toplama, çarpma, dallanma ve bellek buyruğu içeren bir program için C0 işlemcisi hangi buyruk tipinde bu işlemi uygularsa en yüksek başarım artışı gözlemlenir?
+    \item C0 işlemcisi saat vuruş sıklığını devingen olarak 2,1\,GHz'den 3,0\,GHz'ye artırabilmektedir. Ancak bu işlemi yalnızca bir buyruk türü için gerçekleştirebilmektedir. Eşit sayıda toplama, çarpma, dallanma ve bellek buyruğu içeren bir program için C0 işlemcisi hangi buyruk türünde bu işlemi uygularsa en yüksek başarım artışı gözlemlenir?
 \end{enumerate}
 \end{alistirma}
 
@@ -2508,7 +2568,7 @@ Dallanma BBÇ & 8 & 7 \\
 \end{center}
 
 \begin{enumerate}[(a)]
-    \item $X=19$ için, 400 toplama, 700 bölme, 100 dallanma ve 650 bellek buyruğundan oluşan Ka-Fa programının K0 ve K1 işlemcilerinde yürütülmesi kaç nanosaniye sürer? Hangi işlemci diğerinden kaç kat hızlıdır?
+    \item $X=19$ için, 400 toplama, 700 bölme, 100 dallanma ve 650 bellek buyruğundan oluşan Ka-Fa programının K0 ve K1 işlemcilerinde yürütülmesi kaç nanosaniye sürer? Hangi işlemci ötekinden kaç kat hızlıdır?
     \item K0 ve K1 işlemcisinde çalışan programların ortalama \%5 toplama, \%60 bölme, \%20 dallanma ve \%15 bellek buyruklarından oluştuğu biliniyor. Buna göre aynı programları yürüten bu işlemcilerden K0 işlemcisinin başarımı K1 ile aynı olabilir mi? Olabiliyorsa K1 ile aynı olması için K0'ın bellek buyruğu başına çevrim sayısı ($X$) kaç olmalıdır?
 \end{enumerate}
 \end{alistirma}
@@ -2582,11 +2642,11 @@ dongu:
   add  x6, x0, x4
 \end{lstlisting}
 
-\textbf{Y bilgisayarı:} 8\,MHz saat sıklığı, tek çevrimlik işlemci, fiyatı 24\,bin\,TL.
+\textbf{Y bilgisayarı:} 8\,MHz saat sıklığı, tek vuruşluk işlemci, fiyatı 24\,bin\,TL.
 
-\textbf{C bilgisayarı:} 40\,MHz saat sıklığı, çok çevrimlik işlemci (çarpma 6~çevrim, bellek 8~çevrim, diğer buyruklar 5~çevrim), fiyatı 30\,bin\,TL.
+\textbf{C bilgisayarı:} 40\,MHz saat sıklığı, çok vuruşluk işlemci (çarpma 6~çevrim, bellek 8~çevrim, öteki buyruklar 5~çevrim), fiyatı 30\,bin\,TL.
 
-\textbf{T bilgisayarı:} 25\,MHz saat sıklığı, boru hattı olan işlemci. Boru hattı Getir~(G), Çöz~(Ç), yÜrüt~(Ü), geri~Yaz~(Y) olmak üzere 4~aşamadan oluşur. Yürüt aşaması buyruk tiplerine göre farklı çevrimlerde gerçekleştirilir: çarpma 3~çevrim, bellek 4~çevrim, diğer buyruklar 1~çevrim. Yürüt aşamasında tek bir buyruk olabilir. Dallanmalar her zaman doğru öngörülür. Veri yönlendirmesi yoktur. Yazmaçlar yazıldığı çevrimde okunabilir. Fiyatı 35\,bin\,TL.
+\textbf{T bilgisayarı:} 25\,MHz saat sıklığı, boru hattı olan işlemci. Boru hattı Getir~(G), Çöz~(Ç), yÜrüt~(Ü), geri~Yaz~(Y) olmak üzere 4~aşamadan oluşur. Yürüt aşaması buyruk türlerine göre farklı çevrimlerde gerçekleştirilir: çarpma 3~çevrim, bellek 4~çevrim, öteki buyruklar 1~çevrim. Yürüt aşamasında tek bir buyruk olabilir. Dallanmalar her zaman doğru öngörülür. Veri yönlendirmesi yoktur. Yazmaçlar yazıldığı çevrimde okunabilir. Fiyatı 35\,bin\,TL.
 
 \begin{enumerate}[(a)]
     \item $N = 1$ için kod parçacığını \texttt{dongu} etiketinden itibaren T~bilgisayarında çalıştırdığınızda oluşan boru hattı şemasını çizin. (Bu şık, Bölüm~\ref{chap:boruhatti}'deki boru hattı bilgisini kullanır.)

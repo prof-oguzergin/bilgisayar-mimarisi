@@ -1,8 +1,8 @@
 # Bilgisayar Mimarisi: RISC-V Tabanlı Yaklaşım
 
-**Oğuz Ergin** — TOBB ETÜ
+**Oğuz Ergin**, TOBB ETÜ
 
-**Sürüm 0.4.8** — 6 bölüm + 4 ek yayında (531 sayfa)
+**Sürüm 0.5.0**: 7 bölüm + 4 ek yayında (643 sayfa)
 
 [![License: CC BY-NC-ND 4.0](https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18903608.svg)](https://doi.org/10.5281/zenodo.18903608)
@@ -19,7 +19,7 @@ Kitabın güncel PDF sürümünü doğrudan indirmek için:
 
 Kitaba eşlik eden video ders serisi YouTube'da yayınlanmaktadır:
 
-🎬 **[Bilgisayar Mimarisi — Video Dersler](https://www.youtube.com/playlist?list=PLvNq8wrSYGAU6CF4UleG6HbXa9paQDsLK)**
+🎬 **[Bilgisayar Mimarisi Video Dersleri](https://www.youtube.com/playlist?list=PLvNq8wrSYGAU6CF4UleG6HbXa9paQDsLK)**
 
 ## Hakkında
 
@@ -37,7 +37,7 @@ Bu kitap, RISC-V buyruk kümesi mimarisi temelinde yazılmış Türkçe bir bilg
 | 4 | RISC-V ile Programlama | ✅ Yayında |
 | 5 | Aritmetik İşlemler | ✅ Yayında |
 | 6 | İşlemci Tasarımı | ✅ Yayında |
-| 7 | Boru Hattı | 🔧 Hazırlanıyor |
+| 7 | Boru Hattı | ✅ Yayında |
 | 8 | Bellek Hiyerarşisi | 🔧 Hazırlanıyor |
 | 9 | Giriş/Çıkış | 🔧 Hazırlanıyor |
 | 10 | Çok Çekirdekli İşlemciler | 🔧 Hazırlanıyor |
@@ -92,4 +92,4 @@ Bu kitabı akademik çalışmalarınızda kullanıyorsanız lütfen aşağıdaki
 
 Bu eser [Creative Commons Atıf-GayriTicari-Türetilemez 4.0 Uluslararası](https://creativecommons.org/licenses/by-nc-nd/4.0/) lisansı ile lisanslanmıştır.
 
-Özgürce paylaşabilir ve dağıtabilirsiniz — uygun atıf yapmanız, ticari amaçla kullanmamanız ve değişiklik yapmamanız koşuluyla. Ticari kullanım veya uyarlama izni için yazarla iletişime geçiniz.
+Uygun atıf yapmanız, ticari amaçla kullanmamanız ve değişiklik yapmamanız koşuluyla özgürce paylaşabilir ve dağıtabilirsiniz. Ticari kullanım veya uyarlama izni için yazarla iletişime geçiniz.

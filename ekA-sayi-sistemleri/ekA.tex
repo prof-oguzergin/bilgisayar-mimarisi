@@ -5,14 +5,7 @@
 \label{ch:sayi-sistemleri}
 \bolumfoto[İnsanlığın bilinen en eski yapısı olan Göbekli Tepe, uygarlığın başlangıç noktasıdır. Sayı sistemleri de bilgisayar biliminin başlangıç noktasıdır, çünkü her şey ikilik tabanda bir sayıyla başlar.]{gorseller/ekA-gobeklitepe.jpg}{Göbekli Tepe -- Şanlıurfa}
 
-\begin{tcolorbox}[
-    colback=blokyesil!15,
-    colframe=sinyalyesil!60!black,
-    title={\textbf{Öğrenme Hedefleri}},
-    fonttitle=\bfseries,
-    rounded corners,
-    boxrule=0.8pt
-]
+\begin{tcolorbox}[seritli={sinyalyesil!60!black}, title={Öğrenme Hedefleri}]
 Bu eki tamamladığınızda aşağıdakileri yapabileceksiniz:
 \begin{itemize}[nosep, leftmargin=*]
     \item İkilik, sekizlik ve on altılık tabanlar arasında dönüşüm yapmak.
@@ -45,10 +38,11 @@ Burada $b_i$, sağdan $i$.~basamaktaki rakamı gösterir ($b_0$ en sağdaki basa
 
 İkilik tabanda $t = 2$ olduğu için, her basamaktaki bit ikinin ilgili kuvveti ile çarpılır ve sonuçlar toplanır.
 
-\begin{ornek}[A.1]
+\begin{ornek}
+\label{orn:ba-ikilik-tabandaki-1010011-sayisini-luk}
 İkilik tabandaki $1010011$ sayısını 10'luk tabana çevirin.
 
-\textbf{Çözüm:}
+\cozum*
 \begin{align*}
 (1010011)_2 &= 1\times 2^6 + 0\times 2^5 + 1\times 2^4 + 0\times 2^3 + 0\times 2^2 + 1\times 2^1 + 1\times 2^0 \\
 &= 64 + 0 + 16 + 0 + 0 + 2 + 1 \\
@@ -56,10 +50,11 @@ Burada $b_i$, sağdan $i$.~basamaktaki rakamı gösterir ($b_0$ en sağdaki basa
 \end{align*}
 \end{ornek}
 
-\begin{ornek}[A.2]
+\begin{ornek}
+\label{orn:ba-ikilik-tabandaki-100101010-sayisinin-luk}
 İkilik tabandaki $100101010$ sayısının 10'luk tabanda değeri nedir?
 
-\textbf{Çözüm:}
+\cozum*
 \begin{align*}
 (100101010)_2 &= 1\times 2^8 + 0\times 2^7 + 0\times 2^6 + 1\times 2^5 + 0\times 2^4 + 1\times 2^3 + 0\times 2^2 + 1\times 2^1 + 0\times 2^0 \\
 &= 256 + 32 + 8 + 2 \\
@@ -69,11 +64,11 @@ Burada $b_i$, sağdan $i$.~basamaktaki rakamı gösterir ($b_0$ en sağdaki basa
 
 Sayılar onluk tabandan ikilik tabana çevrilmek istendiğinde, sayının içerisinde ikinin üssü olabilecek değerler aranır. Sayıdan küçük ve ikinin üzeri olan en büyük değer bulunduğunda, sonuçta ortaya çıkacak ikilik tabandaki sayının ilgili basamağına 1 değeri verilir ve sayıdan ikinin üssü olarak bulunan değer çıkarılır. Bu işlem tüm basamaklar için yinelenir.
 
-\begin{ornek}[A.3]
+\begin{ornek}
+\label{orn:ba-sayisini-cikarma-yontemini-kullanarak-ikilik}
 $(83)_{10}$ sayısını çıkarma yöntemini kullanarak ikilik tabana çevirin.
 
-\textbf{Çözüm:}
-
+\cozum
 \begin{table}[H]
 \centering
 \begin{tabular}{ll}
@@ -94,11 +89,11 @@ $1 - 2^0 = 0$ & 1010011 \\
 
 Onluk tabandaki bir sayıyı ikilik tabana çevirmek için sayıyı sürekli ikiye bölerek kalana bakma yöntemi de kullanılabilir.
 
-\begin{ornek}[A.4]
+\begin{ornek}
+\label{orn:ba-sayisini-ikiye-bolme-yontemini-kullanarak}
 $(83)_{10}$ sayısını ikiye bölme yöntemini kullanarak ikilik tabana çevirin.
 
-\textbf{Çözüm:}
-
+\cozum
 \begin{table}[H]
 \centering
 \begin{tabular}{ll}
@@ -115,7 +110,7 @@ $2 / 2 = 1$ & 0, Sonuç $= 1$ \\
 \end{tabular}
 \end{table}
 
-Bölme işlemlerinin ardından, son bölme işleminin sonucu en büyük basamağı ve bölme işlemlerinin kalanları diğer basamakları oluşturacak biçimde kalanlar sırayla yazılır ve sonuç $(83)_{10} = (1010011)_2$ olarak bulunur.
+Bölme işlemlerinin ardından, son bölme işleminin sonucu en büyük basamağı ve bölme işlemlerinin kalanları öteki basamakları oluşturacak biçimde kalanlar sırayla yazılır ve sonuç $(83)_{10} = (1010011)_2$ olarak bulunur.
 \end{ornek}
 
 \subsection{İkilik Tabanda Dört İşlem}
@@ -124,10 +119,11 @@ Bölme işlemlerinin ardından, son bölme işleminin sonucu en büyük basamağ
 
 \subsubsection*{Toplama işlemi:} 0 ve 1 dışında bir rakam kullanılamadığı için, ikilik tabanda onluk tabandan farklı olarak, iki basamağın toplamı 1'den büyük çıktığında toplam basamağına toplamın 2'ye bölümünden kalan yazılır ve soldaki basamağa bir elde aktarılır.
 
-\begin{ornek}[A.5]
+\begin{ornek}
+\label{orn:ba-1101011-sayisi-ile-11011-sayisini}
 $(1101011)_2$ sayısı ile $(11011)_2$ sayısını toplayın.
 
-\textbf{Çözüm:}
+\cozum*
 \[
 \begin{array}{r}
   1101011 \\
@@ -141,10 +137,11 @@ Toplama sağdan sola yapılır. İki bitin toplamı 2'ye ulaştığında ($1+1=1
 
 \subsubsection*{Çıkarma işlemi:} Onluk tabandan farklı olarak, elde alınacak olan yan basamaktan 10 yerine 2 alınır.
 
-\begin{ornek}[A.6]
+\begin{ornek}
+\label{orn:ba-1101011-sayisindan-11011-sayisini-cikarin}
 $(1101011)_2$ sayısından $(11011)_2$ sayısını çıkarın.
 
-\textbf{Çözüm:}
+\cozum*
 \[
 \begin{array}{r}
 1101011 \\
@@ -160,10 +157,11 @@ Bilgisayar donanımında çıkarma işlemi genellikle ayrı bir devre ile yapıl
 
 \subsubsection*{Çarpma işlemi:} İkilik tabandaki çarpma işleminde, ara çarpımların toplanması sırasında ikilik tabanda yapılan toplama işleminin kuralları uygulanır.
 
-\begin{ornek}[A.7]
+\begin{ornek}
+\label{orn:ba-1101-sayisi-ile-sayisini-carpin}
 $(1101)_2$ sayısı ile $(11)_2$ sayısını çarpın.
 
-\textbf{Çözüm:}
+\cozum*
 \[
 \begin{array}{r}
 1101 \\
@@ -179,11 +177,11 @@ $(1101)_2$ sayısı ile $(11)_2$ sayısını çarpın.
 
 \subsubsection*{Bölme işlemi:} İkilik tabanda, çarpma ve çıkarma işlemlerindeki kurallar gözetilerek bölme işlemi yapılmaktadır.
 
-\begin{ornek}[A.8]
+\begin{ornek}
+\label{orn:ba-110101-sayisini-110-sayisina-bolun}
 $(110101)_2$ sayısını $(110)_2$ sayısına bölün.
 
-\textbf{Çözüm:}
-
+\cozum
 Onluk bölmedeki gibi, bölünenin solundaki basamaklardan başlanır. Bölen sığıyorsa bölüm basamağına 1, sığmıyorsa 0 yazılır:
 \begin{itemize}[nosep]
     \item İlk 3 bit $(110)$: bölen $110$'a eşit $\Rightarrow$ bölüm biti $= 1$, kalan $= 000$.
@@ -208,7 +206,7 @@ Gruplamaya hangi uçtan başlandığı önemlidir. Bölme her zaman \emph{virgü
 
 \begin{table}[H]
 \centering
-\caption{16'lık tabandaki sayıların diğer tabanlardaki gösterimleri}
+\caption{16'lık tabandaki sayıların öteki tabanlardaki gösterimleri}
 \label{tab:hex-tablo}
 \begin{tabular}{cccc}
 \toprule
@@ -234,12 +232,12 @@ F & 15 & 17 & 1111 \\
 \end{tabular}
 \end{table}
 
-\begin{ornek}[A.9]
+\begin{ornek}
+\label{orn:ba-onluk-tabandaki-223-357-sayisini}
 Onluk tabandaki $1.223.357$ sayısını ikilik, sekizlik ve onaltılık tabanda gösterin.
 
-\textbf{Çözüm:}
-
-İkiye bölme yöntemiyle (bkz.\ Örnek~A.4) sayı ikilik tabana çevrilir:
+\cozum
+İkiye bölme yöntemiyle (bkz.\ Örnek~\ref{orn:ba-sayisini-ikiye-bolme-yontemini-kullanarak}) sayı ikilik tabana çevrilir:
 
 $(1.223.357)_{10} = (100\;101\;010\;101\;010\;111\;101)_2$
 
@@ -270,22 +268,22 @@ Bir sayının işaretini göstermenin en kolay yolu saklama alanının bir bitin
 
 Ayrı işaret biti kullanma yönteminde işaret biti sayıya dahil değildir ve ayrıca işlenir. Bu yöntemde $+0$ ve $-0$ olmak üzere iki ayrı sıfır değeri ortaya çıkar.
 
-\subsection{Artık N}
-\index{artık-N gösterimi}
+\subsection{Eklentili Gösterim}
+\index{eklentili gösterim}
 
-Artık-N (İngilizcesi: \textit{Excess-N}) gösteriminde sayılara belirli bir $N$ sayısı eklenir ve sayı bu ekleme işleminin ardından ikilik tabana çevrilir. Örneğin, artık-3'te 0 sayısının nasıl gösterildiğini bulmak için önce sayıya 3 eklenir ve çıkan sonuç ikilik tabana çevrilerek $0011$ bulunur. Bu yöntemin en önemli kullanım alanı IEEE~754 kayan nokta standardında üs alanının kodlanmasıdır (bkz.\ Bölüm~\ref{sec:ekA-ieee754}). Artık-N gösteriminin avantajı, saklanan değerlerin doğrudan büyüklük karşılaştırmasına olanak tanımasıdır. Saklanan bit dizileri üzerinde işaretsiz karşılaştırma yapmak, gerçek üs değerlerini karşılaştırmakla eşdeğerdir.
+\textbf{Eklentili gösterimde} (\emph{excess-N notation}) sayılara belirli bir $N$ eklentisi eklenir ve sayı bu ekleme işleminin ardından ikilik tabana çevrilir. Örneğin eklentinin 3 olduğu bir gösterimde 0 sayısının nasıl gösterildiğini bulmak için önce sayıya 3 eklenir ve çıkan sonuç ikilik tabana çevrilerek $0011$ bulunur. Bu yöntemin en önemli kullanım alanı IEEE~754 kayan nokta standardında üs alanının kodlanmasıdır (bkz.\ Bölüm~\ref{sec:ekA-ieee754}). Eklentili gösterimin üstünlüğü, saklanan değerlerin doğrudan büyüklük karşılaştırmasına olanak tanımasıdır. Saklanan bit dizileri üzerinde işaretsiz karşılaştırma yapmak, gerçek üs değerlerini karşılaştırmakla eşdeğerdir.
 
-\begin{ornek}[A.10]
-4 bitlik artık-3 gösteriminde $-2$ ve $+5$ sayılarını gösterin.
+\begin{ornek}
+\label{orn:ba-bitlik-artik-gosteriminde-sayilarini-gosterin}
+4 bitlik, eklentisi 3 olan bir gösterimde $-2$ ve $+5$ sayılarını gösterin.
 
-\textbf{Çözüm:}
-
-Artık-3 gösteriminde her sayıya 3 eklenir ve sonuç ikilik tabana çevrilir:
+\cozum
+Bu gösterimde her sayıya 3 eklenir ve sonuç ikilik tabana çevrilir:
 \begin{itemize}[nosep]
     \item $-2$: \;$-2 + 3 = 1 = (0001)_2$
     \item $+5$: \;$5 + 3 = 8 = (1000)_2$
 \end{itemize}
-4 bitlik artık-3 gösteriminde gösterilebilecek aralık $-3$ ile $+12$ arasıdır; $0000$ en küçük ($-3$), $1111$ en büyük ($+12$) değeri temsil eder.
+4 bitlik, eklentisi 3 olan bir gösterimde gösterilebilecek aralık $-3$ ile $+12$ arasıdır; $0000$ en küçük ($-3$), $1111$ en büyük ($+12$) değeri temsil eder.
 \end{ornek}
 
 \subsection{Bire Tümleyen Gösterimi}
@@ -293,11 +291,11 @@ Artık-3 gösteriminde her sayıya 3 eklenir ve sonuç ikilik tabana çevrilir:
 
 İkilik tabandaki bir sayının bire tümleyenini almak için her bir basamaktaki rakam 0 ise 1, 1 ise 0 yapılarak sayının her biti ters çevrilir. Örneğin $10101$ sayısının bire tümleyeni $01010$'dır. Bire tümleyen gösteriminde de $+0$ ve $-0$ olmak üzere iki ayrı sıfır değeri vardır. Bu çift sıfır sorunu ve toplama işleminde ``dairesel elde'' gerektirmesi gibi dezavantajları nedeniyle bire tümleyen gösterimi günümüz bilgisayarlarında neredeyse hiç kullanılmamaktadır; yerini ikiye tümleyen almıştır.
 
-\begin{ornek}[A.11]
+\begin{ornek}
+\label{orn:ba-bitlik-bire-tumleyen-gosteriminde-sayisini}
 8 bitlik bire tümleyen gösteriminde $-45$ sayısını gösterin.
 
-\textbf{Çözüm:}
-
+\cozum
 Önce $45$ sayısı 8 bitlik ikilik tabana çevrilir: $45 = (00101101)_2$. Bire tümleyeni almak için tüm bitler ters çevrilir:
 \[
 -45 = \overline{00101101} = (11010010)_2
@@ -359,32 +357,32 @@ En soldaki bit bu yüzden sayının artı mı eksi mi olduğunu belli eder, anca
 
 Bir sayının ikiye tümleyenini almak için sayının bire tümleyeni alınır ve sonuca bir eklenir.
 
-\begin{ornek}[A.12]
+\begin{ornek}
+\label{orn:ba-sayisinin-bitlik-tumleyen-gosteriminde-karsiligi}
 $-1$ sayısının 4 bitlik 2'ye tümleyen gösteriminde karşılığı nedir?
 
-\textbf{Çözüm:}
-
+\cozum
 $1$ sayısının 4 bitle gösterilen karşılığı $0001$'dir. Bu sayının bire tümleyeni alınıp 1 eklenerek ikiye tümleyeni bulunur:
 \[
 1 = (0001)_2 \rightarrow -1 = \overline{0001} + 1 = (1110)_2 + 1 = (1111)_2
 \]
 \end{ornek}
 
-\begin{ornek}[A.13]
+\begin{ornek}
+\label{orn:ba-sayisinin-bitlik-tumleyen-gosteriminde-karsiligi-2}
 $-8$ sayısının 4 bitlik 2'ye tümleyen gösteriminde karşılığı nedir?
 
-\textbf{Çözüm:}
-
+\cozum
 $8 = (1000)_2 \rightarrow -8 = \overline{1000} + 1 = (0111)_2 + 1 = (1000)_2$
 
 İkiye tümleyen yönteminde belirli bir bit sayısıyla gösterilebilen eksi sayıların sayısı artı sayıların sayısından bir fazladır. Bu nedenle 4 bitlik alanda $-8$ gösterilebilse de $+8$ gösterilemez. 4 bitlik alanda gösterilebilen en yüksek sayı $+7$'dir.
 \end{ornek}
 
-\begin{ornek}[A.14]
+\begin{ornek}
+\label{orn:ba-ikiye-tumleyen-gosteriminde-degeri-1011010}
 İkiye tümleyen gösteriminde değeri $(1011010)_2$ olan sayının onluk tabandaki karşılığı nedir?
 
-\textbf{Çözüm:}
-
+\cozum
 Sayının işaret biti 1 olduğu için sayı eksidir. Sayının ikiye tümleyeni alınır:
 \[
 \overline{1011010} + 1 = (0100101)_2 + 1 = (0100110)_2 = (38)_{10}
@@ -394,22 +392,22 @@ Dolayısıyla ikiye tümleyen düzeninde $(1011010)_2 = -38$'dir.
 
 Bir sayının ikiye tümleyenini bulmanın daha hızlı bir yolu vardır. Sayının en sağdaki bitinden başla, sola doğru yürü, 1 olan ilk basamağa kadar bütün sıfırları ve ilk 1'i kopyala, sonraki bütün basamakları ters çevir.
 
-\begin{ornek}[A.15]
+\begin{ornek}
+\label{orn:ba-ikiye-tumleyen-gosteriminde-degeri-1011010-2}
 İkiye tümleyen gösteriminde değeri $(1011010)_2$ olan sayının ikiye tümleyenini hızlı yolu kullanarak bulun.
 
-\textbf{Çözüm:}
-
+\cozum
 Sayının en sağdaki basamağından başlanır, sola doğru yürürken ilk 1'e kadar (ilk 1 dahil) tüm basamaklar kopyalanır, sonraki tüm bitler ters çevrilir:
 \[
 1011010 \xrightarrow{\text{hızlı yol}} 0100110
 \]
 \end{ornek}
 
-\begin{ornek}[A.16]
+\begin{ornek}
+\label{orn:ba-15122-sayisini-tumleyen-yontemini-kullanarak}
 $(-15122)_{10}$ sayısını 2'ye tümleyen yöntemini kullanarak 2'lik, 8'lik ve 16'lık düzenlerde yazın.
 
-\textbf{Çözüm:}
-
+\cozum
 Önce sayının mutlak değeri 2'lik tabana çevrilir:
 \[
 15122 = (011101100010010)_2
@@ -429,11 +427,11 @@ Sayının ikiye tümleyeni alınır:
 Eksi sayılarda 4'erli gruplara ayrılırken en soldaki grubun başına 0 değil 1 eklenir.
 \end{ornek}
 
-\begin{ornek}[A.17]
+\begin{ornek}
+\label{orn:ba-lik-tabandaki-fc36a-sayisini-lik}
 16'lık tabandaki $FC36A$ sayısını 2'lik, 8'lik ve 10'luk düzende gösterin.
 
-\textbf{Çözüm:}
-
+\cozum
 Her bir hane 4 bitlik ikilik tabana çevrilir:
 \[
 \underbrace{F}_{1111}\;\underbrace{C}_{1100}\;\underbrace{3}_{0011}\;\underbrace{6}_{0110}\;\underbrace{A}_{1010}
@@ -461,7 +459,7 @@ Sekizlik tabana çevirmek için 3'erli gruplara ayrılır:
 \label{tab:isaretli-yontemler}
 \begin{tabular}{ccccc}
 \toprule
-\textbf{İkilik} & \textbf{Ayrı İşaret} & \textbf{1'e Tümleyen} & \textbf{Artık-3} & \textbf{2'ye Tümleyen} \\
+\textbf{İkilik} & \textbf{Ayrı İşaret} & \textbf{1'e Tümleyen} & \textbf{Eklentili (3)} & \textbf{2'ye Tümleyen} \\
 \midrule
 0000 & $+0$ & $+0$ & $-3$ & $0$  \\
 0001 & $1$  & $1$  & $-2$ & $1$  \\
@@ -483,7 +481,7 @@ Sekizlik tabana çevirmek için 3'erli gruplara ayrılır:
 \end{tabular}
 \end{table}
 
-İkiye tümleyen yönteminde gösterilen işaretli sayıların daha yüksek sayıda bitle ifade edilmesi gerektiğinde \textbf{İşaretle Genişletme}\index{işaretle genişletme} (İngilizcesi: \textit{Sign Extension}) kullanılır. Sayının işaret bitinin kendisinin soluna eklenmesiyle sayı daha büyük bir alana yazılabilir hale gelir. Örneğin 4 bitlik $1110$ sayısı ikiye tümleyen gösteriminde $-2$'ye karşılık gelir. 8 bite işaretle genişletilirse ortaya çıkan $11111110$ sayısının değeri de $-2$'dir.
+İkiye tümleyen yönteminde gösterilen işaretli sayıların daha yüksek sayıda bitle ifade edilmesi gerektiğinde \textbf{İşaretle Genişletme}\index{işaretle genişletme} (İngilizcesi: \textit{Sign Extension}) kullanılır. Sayının işaret bitinin kendisinin soluna eklenmesiyle sayı daha büyük bir alana yazılabilir hâle gelir. Örneğin 4 bitlik $1110$ sayısı ikiye tümleyen gösteriminde $-2$'ye karşılık gelir. 8 bite işaretle genişletilirse ortaya çıkan $11111110$ sayısının değeri de $-2$'dir.
 
 \subsection{Taşma Tespiti}
 \label{sec:tasma-tespiti}
@@ -500,10 +498,11 @@ Sekizlik tabana çevirmek için 3'erli gruplara ayrılır:
 
 Taşma donanım düzeyinde en anlamlı bit konumundaki elde girişi ($c_{n-1}$) ile elde çıkışının ($c_n$) karşılaştırılmasıyla tespit edilir. $c_{n-1} \neq c_n$ ise taşma vardır.
 
-\begin{ornek}[A.18]
+\begin{ornek}
+\label{orn:ba-bitlik-ikiye-tumleyen-duzeninde-islemini}
 4 bitlik ikiye tümleyen düzeninde $5 + 4$ işlemini yapın ve taşma olup olmadığını belirleyin.
 
-\textbf{Çözüm:}
+\cozum*
 \[
 \begin{array}{r@{\quad}l}
   0101 & (+5)\\
@@ -515,11 +514,11 @@ Taşma donanım düzeyinde en anlamlı bit konumundaki elde girişi ($c_{n-1}$) 
 Sonuç $1001$'dir ve işaret biti 1'dir; ikiye tümleyen düzeninde bu $-7$'ye karşılık gelir. İki pozitif sayı toplanmasına karşın sonuç negatif çıktığı için taşma oluşmuştur. Gerçek sonuç olan $+9$, 4 bitlik alanda ($-8$ ile $+7$ arası) gösterilemez.
 \end{ornek}
 
-\begin{ornek}[A.19]
+\begin{ornek}
+\label{orn:ba-bitlik-ikiye-tumleyen-duzeninde-islemini-2}
 4 bitlik ikiye tümleyen düzeninde $(-6) + (-5)$ işlemini yapın ve taşma olup olmadığını belirleyin.
 
-\textbf{Çözüm:}
-
+\cozum
 $-6 = (1010)_2$, $-5 = (1011)_2$:
 \[
 \begin{array}{r@{\quad}l}
@@ -532,11 +531,11 @@ $-6 = (1010)_2$, $-5 = (1011)_2$:
 Elde çıkışı atıldığında sonuç $0101$, başka bir deyişle $+5$ olarak görünür. İki negatif sayının toplamının pozitif çıkması taşma olduğunu gösterir. Gerçek sonuç olan $-11$, 4 bitlik alanda gösterilemez.
 \end{ornek}
 
-\begin{ornek}[A.20]
+\begin{ornek}
+\label{orn:ba-bitlik-ikiye-tumleyen-duzeninde-islemini-3}
 4 bitlik ikiye tümleyen düzeninde $3 + (-5)$ işlemini yapın ve taşma olup olmadığını belirleyin.
 
-\textbf{Çözüm:}
-
+\cozum
 $3 = (0011)_2$, $-5 = (1011)_2$:
 \[
 \begin{array}{r@{\quad}l}
@@ -560,7 +559,7 @@ Sonuç $1110$, ikiye tümleyen düzeninde $-2$'dir. Beklenen sonuç da $3 + (-5)
 \label{sec:gray-kodu}
 \index{Gray kodu}
 
-Gray Kodu, Bell Laboratuvarları'nda çalışan Frank Gray tarafından bulunmuştur. Sayıların kodlanması sırasında birbiri arasında değer açısından 1 fark olan iki sayının yalnızca 1 bitinin farklı olması esasına dayanır. Bu özellik, birden fazla bitin aynı anda değiştiği geçiş anlarında oluşabilecek hatalı ara değerleri ortadan kaldırır. Gray kodu özellikle döner konum kodlayıcılarda (rotary encoder) ve Karnaugh haritalarında (bkz.\ Ek~\ref{ch:sayisal-tasarim}) kullanılır. Tablo~\ref{tab:gray-kodu}'da 3 bitlik ikilik ve Gray kodları yan yana gösterilmiştir; ardışık satırlar arasında yalnızca tek bir bitin değiştiğine dikkat ediniz.
+Gray Kodu, Bell Laboratuvarları'nda çalışan Frank Gray tarafından bulunmuştur. Sayıların kodlanması sırasında birbiri arasında değer açısından 1 fark olan iki sayının yalnızca 1 bitinin farklı olması esasına dayanır. Bu özellik, birden fazla bitin aynı anda değiştiği geçiş anlarında oluşabilecek hatalı ara değerleri ortadan kaldırır. Gray kodu özellikle döner konum kodlayıcılarda (rotary encoder) ve Karno haritalarında (bkz.\ Ek~\ref{ch:sayisal-tasarim}) kullanılır. Tablo~\ref{tab:gray-kodu}'te 3 bitlik ikilik ve Gray kodları yan yana gösterilmiştir; ardışık satırlar arasında yalnızca tek bir bitin değiştiğine dikkat ediniz.
 
 \begin{table}[H]
 \centering
@@ -584,11 +583,11 @@ Gray Kodu, Bell Laboratuvarları'nda çalışan Frank Gray tarafından bulunmuş
 
 İkilik tabandaki bir sayıyı Gray koduna çevirmek için basit bir kural vardır. En soldaki (en anlamlı) bit aynen korunur; sonraki her Gray biti, ikilik sayının o basamağı ile bir soldaki basamağının Dışlayan VEYA (XOR) işlemiyle elde edilir. Tersi yönde ise Gray kodundan ikilik tabana çevirirken, en soldaki bit yine aynen korunur ve sonraki her ikilik bit, bir önceki ikilik bit ile o konumdaki Gray bitinin XOR'u olarak hesaplanır.
 
-\begin{ornek}[A.21]
+\begin{ornek}
+\label{orn:ba-sayisini-gray-koduna-cevirin}
 $(13)_{10}$ sayısını Gray koduna çevirin.
 
-\textbf{Çözüm:}
-
+\cozum
 Önce ikilik tabana çevirelim: $13 = (1101)_2$. Şimdi XOR kuralını uygulayalım:
 \[
 \begin{array}{cccc}
@@ -606,7 +605,7 @@ $(13)_{10}$ sayısını Gray koduna çevirin.
 \label{sec:bcd}
 \index{BCD}
 
-Onluk tabandaki her bir rakamın ikilik tabanda kodlandığı bu gösterim biçimine \textbf{İkiye Kodlanmış Onlu} (İngilizcesi: \textit{Binary Coded Decimal -- BCD}) gösterimi denir. Onluk tabanda toplam 10 rakam vardır ve bu 10 rakam ikilik tabanda 4 bitle gösterilebilir. BCD gösteriminin özelliği 9'dan büyük bir sayı yazılacağı zaman her bir sayı basamağı için 4 bitlik rakam kodunun ayrıca kullanılmasıdır. Tablo~\ref{tab:bcd-tablo}'da 0--9 arası onluk rakamların BCD karşılıkları verilmiştir.
+Onluk tabandaki her bir rakamın ikilik tabanda kodlandığı bu gösterim biçimine \textbf{İkiye Kodlanmış Onlu} (İngilizcesi: \textit{Binary Coded Decimal -- BCD}) gösterimi denir. Onluk tabanda toplam 10 rakam vardır ve bu 10 rakam ikilik tabanda 4 bitle gösterilebilir. BCD gösteriminin özelliği 9'dan büyük bir sayı yazılacağı zaman her bir sayı basamağı için 4 bitlik rakam kodunun ayrıca kullanılmasıdır. Tablo~\ref{tab:bcd-tablo}'te 0--9 arası onluk rakamların BCD karşılıkları verilmiştir.
 
 \begin{table}[H]
 \centering
@@ -636,11 +635,11 @@ Onluk tabandaki her bir rakamın ikilik tabanda kodlandığı bu gösterim biçi
 
 BCD gösteriminde aritmetik işlemler, olağan ikilik toplama kurallarından farklıdır. Her 4 bitlik grubun sonucu 9'u ($1001$'i) aşarsa, o gruba 6 ($0110$) eklenerek düzeltme yapılır; bu düzeltme bir elde oluşturur ve bir üst basamağa aktarılır.
 
-\begin{ornek}[A.22]
+\begin{ornek}
+\label{orn:ba-bcd-duzeninde-islemini-yapin}
 BCD düzeninde $27 + 35$ işlemini yapın.
 
-\textbf{Çözüm:}
-
+\cozum
 Her basamağı ayrı ayrı 4 bitlik BCD olarak yazalım ve toplayalım:
 \[
 \begin{array}{rcl}
@@ -708,9 +707,9 @@ Ekrana basılacak harflerin ve her türlü noktalama işaretlerinin ikilik taban
     \node[font=\footnotesize\ttfamily] at (0.9*\ci+1.2, 3.45) {\c};
   }
   % Çerçeve
-  \draw[thick, rounded corners=3pt] (-0.6, 3.1) rectangle (15.9, 7.1);
+  \draw[thick, rounded corners=3pt] (-0.6, 3.1) rectangle (15.4, 7.1);
   % Ayırıcı çizgi
-  \draw[thin, gray] (-0.6, 6.5) -- (15.9, 6.5);
+  \draw[thin, gray] (-0.6, 6.5) -- (15.4, 6.5);
   \draw[thin, gray] (0.55, 3.1) -- (0.55, 7.1);
 \end{tikzpicture}
 \caption{ASCII Karakter Tablosu (95 yazdırılabilir karakter ve DEL denetim karakteri)}
@@ -728,7 +727,7 @@ Ekrana basılacak harflerin ve her türlü noktalama işaretlerinin ikilik taban
 
 Genişletilmiş ASCII tablolarının ülkeler arası uyumsuzluk sorunu, 1991 yılında Unicode standardı ile kökten çözülmüştür. Unicode, dünyadaki tüm yazı sistemlerini kapsayan evrensel bir karakter kümesidir ve günümüzde 150\,000'den fazla karakter tanımlamaktadır. Her karaktere ``kod noktası'' (İngilizcesi: \textit{code point}) adı verilen benzersiz bir numara atanır; örneğin büyük A harfi U+0041, Türkçe ğ harfi U+011F koduna sahiptir.
 
-Unicode karakterlerini bellekte saklamak için farklı kodlama biçimleri kullanılır. Bunların en yaygını \textbf{UTF-8}'dir\index{UTF-8}. UTF-8 değişken uzunluklu bir kodlamadır. Her karakter 1 ile 4 bayt arasında yer kaplar. ASCII ile tam uyumludur. İlk 128 karakter (U+0000 ile U+007F arası) aynen tek bir baytla gösterilir. Tablo~\ref{tab:utf8-kodlama}'da her bayt sayısı için kod noktası aralığı ve bayt deseni gösterilmiştir; baştaki sabit bitler (\texttt{110}, \texttt{1110}, vb.) bayt sayısını, \texttt{10} öneki ise devam baytını belirtir.
+Unicode karakterlerini bellekte saklamak için farklı kodlama biçimleri kullanılır. Bunların en yaygını \textbf{UTF-8}'dir\index{UTF-8}. UTF-8 değişken uzunluklu bir kodlamadır. Her karakter 1 ile 4 bayt arasında yer kaplar. ASCII ile tam uyumludur. İlk 128 karakter (U+0000 ile U+007F arası) aynen tek bir baytla gösterilir. Tablo~\ref{tab:utf8-kodlama}'te her bayt sayısı için kod noktası aralığı ve bayt örüntüsü gösterilmiştir; baştaki sabit bitler (\texttt{110}, \texttt{1110}, vb.) bayt sayısını, \texttt{10} öneki ise devam baytını belirtir.
 
 \begin{table}[H]
 \centering
@@ -736,7 +735,7 @@ Unicode karakterlerini bellekte saklamak için farklı kodlama biçimleri kullan
 \label{tab:utf8-kodlama}
 \begin{tabular}{ccl}
 \toprule
-\textbf{Bayt sayısı} & \textbf{Kod noktası aralığı} & \textbf{Bayt deseni} \\
+\textbf{Bayt sayısı} & \textbf{Kod noktası aralığı} & \textbf{Bayt örüntüsü} \\
 \midrule
 1 & U+0000 -- U+007F   & \texttt{0xxxxxxx} \\
 2 & U+0080 -- U+07FF   & \texttt{110xxxxx 10xxxxxx} \\
@@ -748,11 +747,11 @@ Unicode karakterlerini bellekte saklamak için farklı kodlama biçimleri kullan
 
 İngilizce metin UTF-8'de karakter başına 1 bayt harcarken, Türkçe'ye özgü ç, ğ, ı, ö, ş, ü harfleri 2 bayt yer kaplar. Çince ve Japonca gibi diller ise karakter başına 3 bayt gerektirir. Bu değişken uzunluk, depolama ve iletim açısından verimlilik sağlarken, dizgi içinde $i$.~karaktere doğrudan erişimi zorlaştırır.
 
-\begin{ornek}[A.23]
+\begin{ornek}
+\label{orn:ba-sozcugunun-utf-kodlamasini-onaltilik-tabanda}
 ``İş'' sözcüğünün UTF-8 kodlamasını onaltılık tabanda yazın.
 
-\textbf{Çözüm:}
-
+\cozum
 İlk karakter ``İ'' harfi, Unicode kod noktası U+0130'dur. $0130_{16} = 0001\;0011\;0000_2$ olup $007F$'den büyük ve $07FF$'den küçüktür; bu nedenle 2 baytla kodlanır. 11 bitlik değer $00100110000$ ikiye ayrılarak \texttt{110} ve \texttt{10} öneklerine yerleştirilir:
 \[
 \texttt{110\,00100\quad 10\,110000} = \texttt{C4\;B0}_{16}
@@ -814,20 +813,20 @@ Sayının değeri şu formülle hesaplanır:
 \text{değer} = (-1)^s \times 1{,}f \times 2^{(e - 127)}
 \label{eq:ieee754}
 \end{equation}
-Burada $s$ işaret biti, $e$ üs alanının işaretsiz tam sayı değeri ve $f$ kesir alanıdır. Üs alanında 127 \textbf{kaydırması}\index{üs kaydırması} (İngilizcesi: \textit{bias}) kullanılır. Saklanan $e$ değerinden 127 çıkarılarak gerçek üs elde edilir. $e = 127$ ise gerçek üs $0$, $e = 130$ ise gerçek üs $+3$, $e = 124$ ise gerçek üs $-3$ olur.
+Burada $s$ işaret biti, $e$ üs alanının işaretsiz tam sayı değeri ve $f$ kesir alanıdır. Üs alanında 127 \textbf{eklentisi}\index{eklenti (üs)}\index{bias|see{eklenti (üs)}} (\emph{bias}) kullanılır. Saklanan $e$ değerinden 127 çıkarılarak gerçek üs elde edilir. $e = 127$ ise gerçek üs $0$, $e = 130$ ise gerçek üs $+3$, $e = 124$ ise gerçek üs $-3$ olur.
 
 Kesir alanının solunda örtük bir ``$1,$'' bulunur (normalleştirilmiş sayılarda); bu sayede 23 bitlik kesir alanı aslında 24 bitlik bir doğruluk sağlar.
 
 \subsection{IEEE 754 Duyarlık Düzeyleri}
 \label{sec:ekA-ieee754-duzeyler}
 
-IEEE~754 standardı farklı duyarlık düzeyleri tanımlar. Dört temel biçim Şekil~\ref{fig:ieee754-tum}'de karşılaştırmalı olarak gösterilmiştir; tüm biçimlerde yapı aynıdır (işaret $+$ üs $+$ kesir), yalnızca alan genişlikleri farklıdır.
+IEEE~754 standardı farklı duyarlık düzeyleri tanımlar. Dört temel biçim Şekil~\ref{fig:ieee754-tum}'te karşılaştırmalı olarak gösterilmiştir; tüm biçimlerde yapı aynıdır (işaret $+$ üs $+$ kesir), yalnızca alan genişlikleri farklıdır.
 
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[every node/.style={font=\footnotesize}]
-  % Orantılı genişlik: 1 bit = 0.11 TikZ birimi (128 bit → ~14 cm)
-  \def\bpu{0.11}
+  % Orantılı genişlik: 1 bit = 0.104 TikZ birimi (128 bit → ~13,3 cm)
+  \def\bpu{0.104}
   \def\barh{0.7}
   \def\gap{1.3}
 
@@ -946,18 +945,18 @@ IEEE~754 standardı, olağan sayıların yanı sıra birkaç özel durumu da tan
 0       & $\neq 0$  & Denormalize sayı: $(-1)^s \times 0{,}f \times 2^{-126}$ \\
 1--254  & herhangi  & Normalleştirilmiş sayı: $(-1)^s \times 1{,}f \times 2^{(e-127)}$ \\
 255     & 0       & $\pm \infty$ (sonsuz) \\
-255     & $\neq 0$  & NaN (sayı değil — \textit{Not a Number}) \\
+255     & $\neq 0$  & NaN (sayı değil, \textit{Not a Number}) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Sonsuz ($\infty$) değeri, sıfıra bölme gibi işlemlerin sonucu olarak ortaya çıkar. NaN ise $0/0$ veya $\sqrt{-1}$ gibi tanımsız işlemlerin sonucudur. Bu özel değerler sayesinde program çökmek yerine hesaplamaya devam edebilir ve hata daha sonra tespit edilebilir.
 
-\begin{ornek}[A.24]
+\begin{ornek}
+\label{orn:ba-625-sayisini-ieee-754-tek}
 $-6{,}625$ sayısını IEEE~754 tek duyarlı biçimde gösterin.
 
-\textbf{Çözüm:}
-
+\cozum
 \textit{Adım 1 (İşaret biti):} Sayı negatif olduğu için $s = 1$.
 
 \textit{Adım 2 (İkilik tabana çevirme):} $6 = (110)_2$; kesir kısmı: $0{,}625 = 0{,}5 + 0{,}125 = 2^{-1} + 2^{-3} = (0{,}101)_2$. Dolayısıyla $6{,}625 = (110{,}101)_2$.
@@ -974,11 +973,11 @@ Sonuç:
 \]
 \end{ornek}
 
-\begin{ornek}[A.25]
+\begin{ornek}
+\label{orn:ba-ieee-754-tek-duyarli-bicimde}
 IEEE~754 tek duyarlı biçimde saklanan \texttt{41C80000}$_{16}$ değerinin onluk tabandaki karşılığını bulun.
 
-\textbf{Çözüm:}
-
+\cozum
 Onaltılık değeri ikilik tabana açalım:
 \[
 \texttt{41C80000}_{16} = 0\;10000011\;10010000000000000000000
@@ -986,11 +985,11 @@ Onaltılık değeri ikilik tabana açalım:
 İşaret: $s = 0$ (pozitif). Üs: $e = (10000011)_2 = 131$; gerçek üs $= 131 - 127 = 4$. Kesir: $f = 10010\ldots$; örtük 1 ile: $1{,}1001$. Değer: $1{,}1001 \times 2^4 = 11001{,}0 = 16 + 8 + 1 = 25{,}0$. Sonuç: $+25{,}0$.
 \end{ornek}
 
-\begin{ornek}[A.26]
+\begin{ornek}
+\label{orn:ba-ieee-754-tek-duyarli-bicimde-2}
 IEEE~754 tek duyarlı biçimde $0{,}1$ sayısını gösterin. Geri dönüşümde tam olarak $0{,}1$ elde edilir mi?
 
-\textbf{Çözüm:}
-
+\cozum
 $0{,}1$ sayısının ikilik tabandaki açılımı sonsuz yinelenen bir kesirdir:
 \[
 0{,}1_{10} = 0{,}0\overline{0011}\;0\overline{0011}\ldots_2
@@ -1011,29 +1010,37 @@ Geri dönüşümde elde edilen değer tam olarak $0{,}1$ değildir; yaklaşık $
 
 Sayı sistemleri ve kodlama yöntemleri ilk bakışta mekanik kurallar bütünü gibi görünse de uygulamada sürpriz hatalar doğuran pek çok yanılgı ve tuzak barındırır\index{yanılgılar ve tuzaklar}. Sezginin yanıltıcı olduğu bu noktalarda küçük bir kavram kargaşası, yazılım hatalarına ya da donanım tasarımında beklenmeyen davranışlara yol açabilir.
 
-\yanilgi{İkiye tümleyende en yüksek değerli bit yalnızca işaret bitidir ve farklı işlenir}
-$n$-bitlik ikiye tümleyen gösteriminde en yüksek değerli bit, $-2^{n-1}$ ağırlığına sahip sıradan bir bit konumudur; geri kalan bitler ise $+2^{n-2}, +2^{n-3}, \ldots, +2^0$ ağırlıklarıyla katkıda bulunur. Toplama ve çıkarma işlemleri, bu bit için özel bir kural gerektirmeksizin modüler aritmetikle gerçekleştirilir. Örneğin 4-bitlik gösterimde $1101_2$ değeri $-3$'tür: $-8 + 4 + 0 + 1 = -3$. Donanım toplayıcısı bu sayıyı diğerlerinden farklı biçimde işlemez; tüm bitler aynı devre kurallarına tabidir. ``İşaret biti ayrı hesaplanır'' yanılgısı, konunun tersine tümleyen ve ayrı işaret biti gösterimi (\emph{sign-magnitude}) ile birlikte öğrenilmesinden kaynaklanır; oysa ikiye tümleyene geçilince bu ayrım ortadan kalkar. Basamak ağırlığı okuması Alt Bölüm~\ref{subsec:ikiye-tumleyen}'de tanıtılmıştır.
+\begin{yanilgi}{İkiye tümleyende en yüksek değerli bit yalnızca işaret bitidir ve farklı işlenir}
+$n$-bitlik ikiye tümleyen gösteriminde en yüksek değerli bit, $-2^{n-1}$ ağırlığına sahip sıradan bir bit konumudur; geri kalan bitler ise $+2^{n-2}, +2^{n-3}, \ldots, +2^0$ ağırlıklarıyla katkıda bulunur. Toplama ve çıkarma işlemleri, bu bit için özel bir kural gerektirmeksizin modüler aritmetikle gerçekleştirilir. Örneğin 4-bitlik gösterimde $1101_2$ değeri $-3$'tür: $-8 + 4 + 0 + 1 = -3$. Donanım toplayıcısı bu sayıyı ötekilerden farklı biçimde işlemez; tüm bitler aynı devre kurallarına tabidir. ``İşaret biti ayrı hesaplanır'' yanılgısı, konunun tersine tümleyen ve ayrı işaret biti gösterimi (\emph{sign-magnitude}) ile birlikte öğrenilmesinden kaynaklanır; oysa ikiye tümleyene geçilince bu ayrım ortadan kalkar. Basamak ağırlığı okuması Alt Bölüm~\ref{subsec:ikiye-tumleyen}'te tanıtılmıştır.
+\end{yanilgi}
 
-\tuzak{İşaretli ve işaretsiz karşılaştırmayı karıştırmak}
+\begin{tuzak}{İşaretli ve işaretsiz karşılaştırmayı karıştırmak}
 C ve C++ dillerinde \texttt{int} ile \texttt{unsigned int} türleri aynı bit kalıbını farklı yorumlar. İki değer karşılaştırıldığında derleyici, kurallar gereği \texttt{int} tarafını \texttt{unsigned}'a dönüştürür. Bu durumda $-1$ değeri, 32-bitlik gösterimde $2^{32}-1 = 4\,294\,967\,295$ olarak yorumlanır ve karşılaştırma ``\texttt{-1 > 1}'' ifadesi beklenmedik biçimde doğru sonuç verir. Döngülerde \texttt{i >= 0} koşuluyla kullanılan işaretsiz sayaç hiç sonlanmaz; çünkü işaretsiz tamsayılar her zaman sıfırdan büyük ya da eşittir. Bu tuzağa düşmemek için karşılaştırma operandlarının türlerini açıkça eşleştirmek gerekir.
+\end{tuzak}
 
-\yanilgi{ASCII Türkçe karakterleri kapsar}
+\begin{yanilgi}{ASCII Türkçe karakterleri kapsar}
 ASCII, 7~bit ile yalnızca 128 karakter tanımlar; bunlar temel Latin harfleri, rakamlar ve noktalama işaretleridir. Ğ, ğ, İ, ı, Ö, ö, Ş, ş, Ü, ü gibi Türkçe karakterler bu kümede yer almaz. Bu karakterleri aktarmak için ISO~8859-9 (Latin-5) ya da UTF-8 kodlaması gereklidir. ``Bilgisayar zaten ASCII kullanıyorsa Türkçe de çalışır'' yanılgısı, tarihsel olarak Türkçe metin dosyalarında veri bozulmasına ve platformlar arası uyumsuzluğa yol açmıştır. UTF-8, ASCII ile tam geriye dönük uyumlu olduğundan ve tüm Unicode karakterlerini desteklediğinden çağdaş sistemlerde tercih edilen standarttır.
+\end{yanilgi}
 
-\tuzak{Kayan nokta sayılarını \texttt{==} ile karşılaştırmak}
+\begin{tuzak}{Kayan nokta sayılarını \texttt{==} ile karşılaştırmak}
 İkili gösterim, $0{,}1$ gibi pek çok onluk kesri tam olarak ifade edemez; bu nedenle $0{,}1 + 0{,}2$ işleminin sonucu IEEE~754 tek duyarlıda tam olarak $0{,}3$ değil $0{,}30000001192\ldots$ olur. Eşitlik karşılaştırması iki kayan nokta sayısının bit bit örtüşmesini arar; art arda yapılan hesaplar kümülâtif yuvarlama hatası biriktirdiğinden aynı matematiksel değer farklı bit kalıplarına dönüşebilir. Doğru yaklaşım $|a - b| < \varepsilon$ biçiminde bir hata payı denetimidir; burada $\varepsilon$ değeri uygulamaya özgü bir tolerans sınırıdır. Özellikle döngü sayacı ve durdurma koşulu olarak kayan nokta karşılaştırması kullanmak ciddi hataya kapı aralar.
+\end{tuzak}
 
-\yanilgi{Kayan nokta aritmetiği sınırsız hassasiyet sunar}
+\begin{yanilgi}{Kayan nokta aritmetiği sınırsız hassasiyet sunar}
 IEEE~754 tek duyarlı biçimde kesir alanı yalnızca 23 bit genişliğindedir; bu, yaklaşık 7~onluk basamak duyarlığa karşılık gelir. Çift duyarlıda bu değer 15--16~basamağa çıkar, ancak yine de sonsuza değil. Bilimsel hesaplamalarda art arda gerçekleştirilen toplama ve çıkarma işlemleri bağıl hata büyüklüğünü artırabilir (felaket iptali); döngüsel toplama yöntemi (Kahan toplamı) bu hatayı hafifletir. Yapay zeka uygulamalarında kullanılan yarım duyarlı (16~bit) biçim ise yalnızca 3~onluk basamak hassasiyet sağlar. ``Kayan nokta kesindir, tamsayı gibi güvenilir'' anlayışı, finans ve ölçüm yazılımlarında ciddi hatalara neden olmuştur.
+\end{yanilgi}
 
-\tuzak{BCD ile ikilik gösterimi karıştırmak}
+\begin{tuzak}{BCD ile ikilik gösterimi karıştırmak}
 BCD'de her onluk basamak bağımsız olarak 4~bit ile kodlanır. Örneğin $29_{10}$ değeri BCD'de \texttt{0010 1001} olurken ikilik gösterimde \texttt{00011101} olur. Bu iki gösterim görünüşte benzer bit dizileri üretebilir, ancak değerleri farklıdır. BCD toplamasında her 4-bitlik grup için kural dışı durum denetimi (sonuç 9'u aşıyorsa 6 eklenir) gereklidir; standart ikilik toplayıcı bu düzeltmeyi otomatik yapmaz. Donanım ve yazılım arasında veri aktarımında kodlama biçiminin belgelenmemesi, BCD ile ikilik verinin birbirinin yerine yorumlanmasına ve yanlış sayı gösterimine yol açar.
+\end{tuzak}
 
-\tuzak{Negatif ikilik sayı çevrilirken mutlak değer adımını atlamak}
+\begin{tuzak}{Negatif ikilik sayı çevrilirken mutlak değer adımını atlamak}
 Bir onluk negatif sayıyı ikiye tümleyen gösterimine dönüştürmenin klasik yöntemi şudur: (1) sayının mutlak değerini ikilik tabanda yaz, (2) tüm bitleri tersle, (3) sonuca 1 ekle. Yaygın hata, mutlak değer alınmadan doğrudan negatif sayının basamakları üzerinden işlem yapmaktır. Örneğin $-5$'i 4~bitte göstermek için önce $5 = 0101_2$, sonra tersle $1010_2$, son olarak $1 + 1010_2 = 1011_2$ adımları izlenir. ``Eksi işaretini kor, kalanı çevir'' yaklaşımı hatalı sonuç verir ve doğrulama yapılmadan donanım tasarımına taşındığında zorlu hata ayıklama süreçlerine kapı aralar.
+\end{tuzak}
 
-\yanilgi{Onaltılık gösterim yalnızca bir yazım biçimidir, 16 tabanıyla ilgisi yoktur}
+\begin{yanilgi}{Onaltılık gösterim yalnızca bir yazım biçimidir, 16 tabanıyla ilgisi yoktur}
 Onaltılık (hex) gösterim, 16 tabanlı bir sayı sistemidir. Her basamak $0$'dan $\text{F}$'ye kadar 16 farklı değer alır ve $n$. konumdaki basamak $16^n$ ile ağırlıklandırılır. ``Hex yalnızca ikilik bitlerin okunabilir biçimde gösterilmesidir'' düşüncesi bu sistemi indirger. Onaltılık basamaklar ikilik gruplarla doğrudan eşleştiğinden (her hex basamağı 4~bit) dönüşüm kolaydır; ancak bu kolaylık, hex'in bağımsız bir sayı sistemi olduğu gerçeğini değiştirmez. Aritmetik işlemler hex basamaklarına doğrudan uygulanabilir. $\text{A}_{16} + \text{B}_{16} = \text{15}_{16}$ hesabı ikilik tabana başvurmadan yapılabilir.
+\end{yanilgi}
 
 % =====================================================
 \section*{Özet}

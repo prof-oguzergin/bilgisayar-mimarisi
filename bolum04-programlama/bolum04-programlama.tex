@@ -6,15 +6,9 @@
 
 \chapter{RISC-V ile Programlama}
 \label{chap:programlama}
-\bolumfoto[Hititler, 3700 yıl önce kil tabletlere çivi yazısıyla buyruklar kazıdı. Bugün programcılar da benzer bir iş yapar: buyruğu satır satır yazarak bilgisayara ne yapacağını anlatır.]{gorseller/bolum04-hattusa.jpg}{Hattuşa Aslan Kapısı -- Çorum}
+\bolumfoto[Hititler, 3700 yıl önce kil tabletlere çivi yazısıyla buyruklar kazıdı. Bugün programcılar da benzer bir iş yapar, buyrukları satır satır yazarak bilgisayara ne yapacağını anlatır.]{gorseller/bolum04-hattusa.jpg}{Hattuşa Aslan Kapısı -- Çorum}
 
-\begin{tcolorbox}[
-    colframe=sinyalyesil!60!black,
-    title={\textbf{Öğrenme Hedefleri}},
-    fonttitle=\bfseries,
-    rounded corners,
-    boxrule=0.8pt
-]
+\begin{tcolorbox}[seritli={sinyalyesil!60!black}, title={Öğrenme Hedefleri}]
 Bu bölümü tamamladığınızda aşağıdakileri yapabileceksiniz:
 \begin{itemize}[nosep, leftmargin=*]
     \item RISC-V çevirici dilinde baştan sona çalışan programlar yazmak.
@@ -29,7 +23,7 @@ Bu bölümü tamamladığınızda aşağıdakileri yapabileceksiniz:
 
 \section*{Giriş}
 
-Bir önceki bölümde RISC-V buyruk kümesini öğrendik: yazmaçları, aritmetik ve mantık buyruklarını, bellek erişim buyruklarını, dallanma ve atlama buyruklarını, fonksiyon çağrılarını ve yığıt yönetimini gördük. Ancak bu buyrukları tek tek tanımak, bunlarla gerçek bir program yazabilmek için yeterli değildir. Tıpkı bir dilin sözcüklerini bilmenin o dilde roman yazmaya yetmemesi gibi, buyrukları bilmek de programlamaya yetmez. Sözcüklerden cümle kurmayı, cümlelerden paragraf oluşturmayı öğrenmek gerekir.
+Bir önceki bölümde RISC-V buyruk kümesini öğrendik: yazmaçları, aritmetik ve mantık buyruklarını, bellek erişim buyruklarını, dallanma ve atlama buyruklarını, işlev çağrılarını ve yığıt yönetimini gördük. Ancak bu buyrukları tek tek tanımak, bunlarla gerçek bir program yazabilmek için yeterli değildir. Tıpkı bir dilin sözcüklerini bilmenin o dilde roman yazmaya yetmemesi gibi, buyrukları bilmek de programlamaya yetmez. Sözcüklerden cümle kurmayı, cümlelerden paragraf oluşturmayı öğrenmek gerekir.
 
 Bu bölümde, önceki bölümde öğrendiğimiz buyrukları kullanarak baştan sona çalışan programlar yazacağız. Amacımız yalnızca çevirici dil öğretmek değil, aynı zamanda bilgisayar mimarisini ``içeriden'' anlamaktır: bir C programının makine düzeyinde nasıl çalıştığını görmek, derleyicinin hangi kararları neden aldığını kavramak ve donanımın yazılımla nasıl etkileştiğini gözlemlemek. Bu bakış açısı, ileriki bölümlerde işlemci tasarımı, boru hattı ve bellek hiyerarşisi konularına geçtiğimizde güçlü bir temel oluşturacaktır.
 
@@ -46,12 +40,11 @@ Bölümün akışı kademeli bir zorluk sırası izler: önce en basit yazmaç v
 \subsection{Yazmaçlarla Aritmetik}
 \label{subsec:yazmaclarla-aritmetik}
 
-\begin{ornek}[4.1]
+\begin{ornek}
 \label{orn:iki-yazmac-topla}
 İki yazmaca sabit değerler yükleyip bunları toplayın. Sonucu ekrana yazdırın.
 
-\textbf{Çözüm:}
-
+\cozum
 \begin{lstlisting}[style=riscv]
 .text
 .globl main
@@ -70,7 +63,7 @@ main:
     ecall
 \end{lstlisting}
 
-Programın son dört satırında kullanılan \texttt{ecall} (\emph{environment call}) buyruğu, programın işletim sisteminden bir hizmet istemesini sağlar, tıpkı bir restoranda müşterinin garsona sipariş vermesi gibi. Hangi hizmetin isteneceği \texttt{a7} yazmacına yazılan numarayla belirlenir. \texttt{a7\,=\,1} ``\texttt{a0}'daki tam sayıyı ekrana yaz'' demektir. \texttt{a7\,=\,10} ise ``programı sonlandır'' anlamına gelir. İşletim sistemi bu numaraya bakarak doğru hizmeti çalıştırır; bu mekanizmaya \emph{sistem çağrısı} (\emph{system call})\index{sistem çağrısı}\index{system call|see{sistem çağrısı}} denir ve Bölüm~\ref{chap:giris-cikis}'da ayrıntılı olarak ele alınacaktır.
+Programın son dört satırında kullanılan \texttt{ecall} (\emph{environment call}) buyruğu, programın işletim sisteminden bir hizmet istemesini sağlar, tıpkı bir restoranda müşterinin garsona sipariş vermesi gibi. Hangi hizmetin isteneceği \texttt{a7} yazmacına yazılan numarayla belirlenir. \texttt{a7\,=\,1} ``\texttt{a0}'daki tam sayıyı ekrana yaz'' demektir. \texttt{a7\,=\,10} ise ``programı sonlandır'' anlamına gelir. İşletim sistemi bu numaraya bakarak doğru hizmeti çalıştırır; bu mekanizmaya \emph{sistem çağrısı} (\emph{system call})\index{sistem çağrısı}\index{system call|see{sistem çağrısı}} denir (Bölüm~\ref{sec:ecall}).
 
 Bu programdaki \texttt{li} ve \texttt{mv} buyrukları aslında sözde buyruktur (\emph{pseudo-instruction})\index{sözde buyruk}\index{pseudo-instruction|see{sözde buyruk}}. Çevirici bunları gerçek RISC-V buyrukları ile değiştirir (Bölüm~\ref{chap:buyruk-kumesi}'teki Tablo~\ref{tab:sozde-buyruklar}'yi hatırlayın). Aşağıdaki tablo bu dönüşümü somut bir program üzerinde gösterir:
 
@@ -115,20 +108,19 @@ Buyruk adlarının açılımları: \texttt{li} = \emph{load immediate} (anlık d
 \end{tabular}
 \end{center}
 
-Altı çizili değerler o adımda değişen yazmaçlardır. Tablodan görüldüğü gibi her buyruk yalnızca \emph{tek bir} hedef yazmacı değiştirir; bu, RISC mimarilerinin temel özelliğidir.
+Altı çizili değerler o adımda değişen yazmaçlardır. Tablodan görüldüğü gibi her buyruk yalnızca \emph{tek bir} sonuç yazmacını değiştirir; bu, RISC mimarilerinin temel özelliğidir.
 
-\emph{Başarım çözümlemesi:} Program 8 gerçek buyruktan oluşur. Tümü yazmaç işlemi veya sistem çağrısıdır; bellek erişimi yoktur. Her buyruk tek çevrimde tamamlansa toplam $8 \times 1 = 8$ çevrimdir ve BBÇ~$= 1{,}0$ olur. Bu, bir programın ulaşabileceği en iyi BBÇ değeridir: bellek erişimi olmayan, dallanma içermeyen düz bir kod akışı.
+\emph{Başarım çözümlemesi:} Program 8 gerçek buyruktan oluşur. Tümü yazmaç işlemi veya sistem çağrısıdır; bellek erişimi yoktur. Her buyruk tek çevrimde tamamlansa toplam $8 \times 1 = 8$ çevrimdir ve BBÇ~$= 1{,}0$ olur. Bellek erişimi olmayan, dallanma içermeyen düz bir kod akışı, buyrukları birer birer yürüten bir işlemcide ulaşılabilecek en iyi BBÇ değerini verir.
 \end{ornek}
 
 \subsection{Bellekten Okuma ve Yazma}
 \label{subsec:bellekten-okuma-yazma}
 
-\begin{ornek}[4.2]
+\begin{ornek}
 \label{orn:bellek-oku-yaz}
 Bellekteki bir değeri yazmaca yükleyin, üzerine bir sayı ekleyin ve sonucu belleğe geri yazın.
 
-\textbf{Çözüm:}
-
+\cozum
 \begin{lstlisting}[style=riscv]
 .data
 sayi:    .word  100           # bellekte saklanan değer
@@ -161,12 +153,12 @@ Bu örnekte dört yeni buyruk kullanılmaktadır: \texttt{la} (\emph{load addres
 \toprule
 \texttt{Sözde buyruk} & \texttt{Gerçek buyruk(lar)} & Açıklama \\
 \midrule
-\multirow{2}{*}{\texttt{la t0, sayi}} & \texttt{auipc t0, \%hi(sayi)} & Üst 20 bit: PC + üst adres \\
-                                       & \texttt{addi t0, t0, \%lo(sayi)} & Alt 12 bit: tam adres \\
+\multirow{2}{*}{\texttt{la t0, sayi}} & \texttt{auipc t0, \%pcrel\_hi(sayi)} & Üst 20 bit, PS'ye göreli \\
+                                       & \texttt{addi t0, t0, \%pcrel\_lo(1b)} & Alt 12 bit, tam adres \\
 \texttt{lw t1, 0(t0)} & \texttt{lw t1, 0(t0)} & Zaten gerçek buyruk \\
 \texttt{addi t1, t1, 50} & \texttt{addi t1, t1, 50} & Zaten gerçek buyruk \\
-\multirow{2}{*}{\texttt{la t2, sonuc}} & \texttt{auipc t2, \%hi(sonuc)} & Üst 20 bit \\
-                                        & \texttt{addi t2, t2, \%lo(sonuc)} & Alt 12 bit \\
+\multirow{2}{*}{\texttt{la t2, sonuc}} & \texttt{auipc t2, \%pcrel\_hi(sonuc)} & Üst 20 bit, PS'ye göreli \\
+                                        & \texttt{addi t2, t2, \%pcrel\_lo(2b)} & Alt 12 bit \\
 \texttt{sw t1, 0(t2)} & \texttt{sw t1, 0(t2)} & Zaten gerçek buyruk \\
 \texttt{mv a0, t1}  & \texttt{addi a0, t1, 0}  & $\texttt{t1} + 0$ \\
 \texttt{li a7, 1}   & \texttt{addi a7, x0, 1}  & Sistem çağrısı \\
@@ -192,7 +184,7 @@ Devingen (yürütülen toplam buyruk) & 12 & İşlemci \\
 \end{tabular}
 \end{center}
 
-Bu programda döngü olmadığı için durağan ve devingen sayı birbirine eşittir. Ancak başarım hesaplamalarında her zaman durağan veya devingen buyruk sayısını kullanmalıyız, programcının yazdığı sözde buyruk sayısını değil.
+Bu programda döngü olmadığı için durağan ve devingen sayı birbirine eşittir. Ancak başarım hesaplamalarında programcının yazdığı sözde buyruk sayısını değil, her zaman devingen buyruk sayısını kullanmalıyız.
 
 Yazmaç ve bellek değişim tablosu (\texttt{sayi} adresi \texttt{0x10000000}, \texttt{sonuc} adresi \texttt{0x10000004} varsayılmıştır):
 
@@ -213,12 +205,12 @@ Yazmaç ve bellek değişim tablosu (\texttt{sayi} adresi \texttt{0x10000000}, \
 \end{tabular}
 \end{center}
 
-Bu tabloda Örnek~4.1'den farklı olarak ``Bellek'' sütunu eklendi. 3.~adımda bellekten okuma, 7.~adımda belleğe yazma yapılır. RARS'ta ``Data Segment'' sekmesini izleyerek bu değişimleri doğrulayın.
+Bu tabloda Örnek~\ref{orn:iki-yazmac-topla}'den farklı olarak ``Bellek'' sütunu eklendi. 3.~adımda bellekten okuma, 7.~adımda belleğe yazma yapılır. RARS'ta ``Data Segment'' sekmesini izleyerek bu değişimleri doğrulayın.
 
 \emph{Başarım çözümlemesi:} İşlemci 12 gerçek buyruk yürütür (sözde buyruk sayısı 10 olsa da). Bunların 2'si bellek erişimi (\texttt{lw}, \texttt{sw}), 10'u yazmaç işlemidir. Yazmaç buyrukları 1, bellek buyrukları 2 çevrimle: $10 \times 1 + 2 \times 2 = 14$ çevrim, BBÇ~$= 14/12 \approx 1{,}17$. Sözde buyrukların gerçek buyruk sayısını artırabileceğine dikkat edin. Buyruk sayarken her zaman gerçek buyrukları saymalıyız. Bellek erişim gecikmelerinin önbellek\index{önbellek} hiyerarşisiyle nasıl azaltıldığını Bölüm~\ref{chap:bellek}'de ayrıntılı olarak ele alacağız.
 \end{ornek}
 
-Bellek erişim buyruklarının tümü taban-uzaklık (\emph{base + offset}) adresleme\index{taban-uzaklık adresleme}\index{adresleme!taban-uzaklık}\index{base + offset|see{taban-uzaklık adresleme}} kullanır. Örneğin \texttt{lw t1, 8(t0)} buyruğu, \texttt{t0} yazmacındaki taban adrese 8 baytlık sabit uzaklığı ekleyerek okunacak sözcüğün adresini bulur. Diziler için uzaklık, indisin eleman boyutuyla çarpımıdır; \texttt{.word} dizilerinde bu $4 \times i$'dir (Şekil~\ref{fig:taban-uzaklik}).
+Bellek erişim buyruklarının tümü taban-eklenti (\emph{base + offset}) adresleme\index{taban-eklenti adresleme}\index{adresleme!taban-eklenti}\index{base + offset|see{taban-eklenti adresleme}} kullanır. Örneğin \texttt{lw t1, 8(t0)} buyruğu, \texttt{t0} yazmacındaki taban adresle 8 baytlık sabit eklentiyi toplayarak okunacak sözcüğün adresini bulur. Diziler için eklenti, indisin eleman boyutuyla çarpımıdır; \texttt{.word} dizilerinde bu $4 \times i$'dir (Şekil~\ref{fig:taban-uzaklik}).
 
 \begin{figure}[htbp]
 \centering
@@ -237,12 +229,12 @@ Bellek erişim buyruklarının tümü taban-uzaklık (\emph{base + offset}) adre
 \node[adr] at (-0.12,2.48) {t0+8};
 \node[adr] at (-0.12,1.86) {t0+4};
 \node[adr] at (-0.12,1.24) {t0+0};
-\draw[okstil, semithick] (5.2,1.24) -- (2.5,1.24);
-\node[font=\scriptsize, anchor=west] at (5.25,1.24) {\texttt{t0}: taban adres};
+\draw[okstil, semithick] (3.6,1.24) -- (2.5,1.24);
+\node[font=\scriptsize, anchor=west] at (3.65,1.24) {\texttt{t0}: taban adres};
 \draw[<->, >=Stealth, semithick, sinyalyesil] (2.95,1.24) -- (2.95,2.48);
-\node[font=\scriptsize, text=sinyalyesil, anchor=west] at (3.0,1.86) {uzaklık 8 bayt};
-\draw[okstil, semithick, sinyalyesil] (5.2,2.48) -- (2.5,2.48);
-\node[font=\scriptsize, anchor=west] at (5.25,2.48) {\texttt{t1} $\leftarrow$ bu sözcük};
+\node[font=\scriptsize, text=sinyalyesil, anchor=west] at (3.0,1.86) {eklenti 8 bayt};
+\draw[okstil, semithick, sinyalyesil] (3.6,2.48) -- (2.5,2.48);
+\node[font=\scriptsize, anchor=west] at (3.65,2.48) {\texttt{t1} $\leftarrow$ bu sözcük};
 % ===== (b) dizi[i] = taban + 4*i =====
 \node[font=\footnotesize\bfseries, anchor=west] at (-1.7, 0.35) {(b) \texttt{dizi[i]} adresi $=$ taban $+\ 4 \times i$};
 \foreach \i/\val/\off in {0/{d[0]}/0, 1/{d[1]}/4, 2/{d[2]}/8, 3/{d[3]}/12, 4/{d[4]}/16} {
@@ -253,7 +245,7 @@ Bellek erişim buyruklarının tümü taban-uzaklık (\emph{base + offset}) adre
 \node[font=\scriptsize, anchor=north] at (-0.45,-1.62) {taban};
 \node[font=\scriptsize, anchor=west] at (5.95,-0.55) {ardışık sözcükler};
 \end{tikzpicture}
-\caption[Taban-uzaklık adresleme]{Taban-uzaklık (\emph{base + offset}) adresleme. (a) \texttt{lw t1, 8(t0)} buyruğu \texttt{t0}'daki taban adrese 8 bayt ekleyerek okunacak sözcüğü bulur. (b) Bir \texttt{.word} dizisinde \texttt{dizi[i]} elemanının adresi, taban adrese $4 \times i$ bayt eklenerek hesaplanır.}
+\caption[Taban-eklenti adresleme]{Taban-eklenti (\emph{base + offset}) adresleme. (a) \texttt{lw t1, 8(t0)} buyruğu \texttt{t0}'daki taban adrese 8 bayt ekleyerek okunacak sözcüğü bulur. (b) Bir \texttt{.word} dizisinde \texttt{dizi[i]} elemanının adresi, taban adrese $4 \times i$ bayt eklenerek hesaplanır.}
 \label{fig:taban-uzaklik}
 \end{figure}
 
@@ -271,12 +263,11 @@ Ardından \texttt{addi t0, t0, 0x678} ile alt 12 bit eklenerek tam adres oluştu
 \label{subsec:yigit-kullanimi}
 \index{yığıt}\index{stack|see{yığıt}}\index{yığıt işaretçisi}\index{stack pointer|see{yığıt işaretçisi}}
 
-\begin{ornek}[4.3]
+\begin{ornek}
 \label{orn:yigit-temel}
 Yığıtı (\emph{stack}) kullanarak bir yazmacın değerini geçici olarak saklayın ve geri yükleyin.
 
-\textbf{Çözüm:}
-
+\cozum
 \begin{lstlisting}[style=riscv]
 .text
 .globl main
@@ -357,11 +348,11 @@ Yığıt, belleğin yüksek adreslerinden düşük adreslere doğru büyür. Bu 
 
 Bu tablodaki kritik an 4.~ve 5.~adımlar arasıdır. \texttt{s0} geçici olarak 999 yapılmış olsa da yığıttaki eski değer (7) korunmaktadır. 5.~adımda \texttt{lw} bu değeri geri yükler. Yığıt işaretçisinin 2.~adımda düşüp 6.~adımda eski yerine döndüğüne de dikkat edin. Her \texttt{addi sp, sp, -N} için karşılık gelen bir \texttt{addi sp, sp, +N} bulunmalıdır; aksi takdirde yığıt taşması\index{yığıt taşması}\index{stack overflow|see{yığıt taşması}} oluşur.
 
-\emph{Başarım çözümlemesi:} Yazdırma buyrukları dahil program 11 buyruk yürütür; 2'si bellek erişimi (\texttt{sw}, \texttt{lw}), 9'u yazmaç işlemidir. Yazmaç buyrukları 1, bellek buyrukları 2 çevrimle: $9 \times 1 + 2 \times 2 = 13$ çevrim, BBÇ~$= 13/11 \approx 1{,}18$. Bir yazmacı saklamak ve geri yüklemek için 4 fazladan buyruk (2 \texttt{addi} + 1 \texttt{sw} + 1 \texttt{lw}) gerektiğine dikkat edin; fonksiyon çağrılarında birden çok yazmacın saklanması bu ek yükü katlayacaktır.
+\emph{Başarım çözümlemesi:} Yazdırma buyrukları dahil program 11 buyruk yürütür; 2'si bellek erişimi (\texttt{sw}, \texttt{lw}), 9'u yazmaç işlemidir. Yazmaç buyrukları 1, bellek buyrukları 2 çevrimle: $9 \times 1 + 2 \times 2 = 13$ çevrim, BBÇ~$= 13/11 \approx 1{,}18$. Bir yazmacı saklamak ve geri yüklemek için 4 fazladan buyruk (2 \texttt{addi} + 1 \texttt{sw} + 1 \texttt{lw}) gerektiğine dikkat edin; işlev çağrılarında birden çok yazmacın saklanması bu ek yükü katlayacaktır.
 \end{ornek}
 
 \begin{karsilastirma}[Yığıt İşlemleri: RISC-V, x86 ve ARM]
-RISC-V'te ayrı bir \texttt{push}/\texttt{pop} buyruğu yoktur. Yığıt işaretçisini ayarlayıp \texttt{sw}/\texttt{lw} ile saklamak programcının sorumluluğundadır. Diğer mimariler bu konuda farklı tercihler yapmıştır:
+RISC-V'te ayrı bir \texttt{push}/\texttt{pop} buyruğu yoktur. Yığıt işaretçisini ayarlayıp \texttt{sw}/\texttt{lw} ile saklamak programcının sorumluluğundadır. Öteki mimariler bu konuda farklı tercihler yapmıştır:
 
 \begin{center}
 \small
@@ -369,25 +360,24 @@ RISC-V'te ayrı bir \texttt{push}/\texttt{pop} buyruğu yoktur. Yığıt işaret
 \toprule
 İşlem & x86 & RISC-V \\
 \midrule
-Yığıta it & \texttt{push eax} \emph{(1 buyruk)} & \texttt{addi sp, sp, -4} \emph{(2 buyruk)} \\
+Tepeye koy & \texttt{push eax} \emph{(1 buyruk)} & \texttt{addi sp, sp, -4} \emph{(2 buyruk)} \\
  & & \texttt{sw s0, 0(sp)} \\
-Yığıttan çek & \texttt{pop eax} \emph{(1 buyruk)} & \texttt{lw s0, 0(sp)} \emph{(2 buyruk)} \\
+Tepeden al & \texttt{pop eax} \emph{(1 buyruk)} & \texttt{lw s0, 0(sp)} \emph{(2 buyruk)} \\
  & & \texttt{addi sp, sp, 4} \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-ARM mimarisinde de \texttt{push} ve \texttt{pop} buyrukları bulunur. Üstelik tek buyrukla birden çok yazmacı aynı anda saklayabilir (\texttt{push \{r4, r5, lr\}}).
+32 bitlik ARM mimarisinde de \texttt{push} ve \texttt{pop} buyrukları bulunur. Üstelik tek buyrukla birden çok yazmacı aynı anda saklayabilir (\texttt{push \{r4, r5, lr\}}). 64 bitlik AArch64'te ise \texttt{push} ve \texttt{pop} yoktur, yazmaçlar \texttt{stp} ve \texttt{ldp} buyruklarıyla ikişer ikişer saklanır.
 
 Peki RISC-V neden özel yığıt buyrukları sunmaz? Çünkü \texttt{push}/\texttt{pop}, yalnızca \texttt{addi}~+~\texttt{sw}/\texttt{lw} birleşiminin kısaltmasıdır. Ayrı bir buyruk olarak eklenmesi işlem kodu alanını tüketir ve çözücü donanımını karmaşıklaştırır. RISC-V ``basit olanı doğru yap'' felsefesine sadık kalarak bu görevi yazılıma bırakır. Bununla birlikte, RISC-V'in yeni \emph{Zcmp} uzantısı \texttt{cm.push} ve \texttt{cm.pop} gerçek buyruklarını ekleyerek bu boşluğu gömülü sistemler için doldurmaktadır (bunlar sözde buyruk değil, çevirici tarafından tek bir makine buyruğuna kodlanan gerçek buyruklardır).
 \end{karsilastirma}
 
-\begin{ornek}[4.4]
+\begin{ornek}
 \label{orn:yigit-toplama}
-Kullanıcıdan iki sayı alın, her birini yığıta itin (\emph{push}), ardından yığıttan çıkararak (\emph{pop}) toplayın ve sonucu yazdırın.
+Kullanıcıdan iki sayı alın, her birini yığıtın tepesine koyun (\emph{push}), ardından tepeden alarak (\emph{pop}) toplayın ve sonucu yazdırın.
 
-\textbf{Çözüm:}
-
+\cozum
 \begin{lstlisting}[style=riscv]
 .data
 mesaj1:  .string "Birinci sayı: "
@@ -404,7 +394,7 @@ main:
     ecall
     mv   t0, a0               # t0 = birinci sayı
 
-    # Birinci sayıyı yığıta it
+    # Birinci sayıyı yığıtın tepesine koy
     addi sp, sp, -4
     sw   t0, 0(sp)
 
@@ -416,11 +406,11 @@ main:
     ecall
     mv   t1, a0               # t1 = ikinci sayı
 
-    # İkinci sayıyı yığıta it
+    # İkinci sayıyı yığıtın tepesine koy
     addi sp, sp, -4
     sw   t1, 0(sp)
 
-    # Yığıttan iki değeri çıkar ve topla
+    # İki değeri tepeden al ve topla
     lw   t1, 0(sp)            # t1 = ikinci sayı (son giren)
     addi sp, sp, 4
     lw   t0, 0(sp)            # t0 = birinci sayı
@@ -434,12 +424,12 @@ main:
     ecall
 \end{lstlisting}
 
-Yığıt, son giren ilk çıkar (LIFO, \emph{Last In, First Out})\index{son giren ilk çıkar (LIFO)}\index{LIFO|see{son giren ilk çıkar (LIFO)}} düzeninde çalışır. İlk itilen değer altta, son itilen değer üstte kalır. RARS'ta bu programı adım adım yürütürken, yığıt alanında iki değerin nasıl biriktiğini ve sonra nasıl geri alındığını gözlemleyin. Bu örüntü (değer sakla, başka işler yap, geri yükle) çevirici dil programlamanın temel yapı taşıdır ve fonksiyon çağrılarında yaygın biçimde kullanılır.
+Yığıt, son giren ilk çıkar (LIFO, \emph{Last In, First Out})\index{son giren ilk çıkar (LIFO)}\index{LIFO|see{son giren ilk çıkar (LIFO)}} düzeninde çalışır. İlk konan değer altta, son konan değer üstte kalır. RARS'ta bu programı adım adım yürütürken, yığıt alanında iki değerin nasıl biriktiğini ve sonra nasıl geri alındığını gözlemleyin. Bu örüntü (değer sakla, başka işler yap, geri yükle) çevirici dil programlamanın temel yapı taşıdır ve işlev çağrılarında yaygın biçimde kullanılır.
 
-\emph{Başarım çözümlemesi:} Programcının yazdığı sözde buyrukları sayalım: \texttt{la} $\times 2$, \texttt{li} $\times 6$, \texttt{mv} $\times 2$, \texttt{addi} $\times 4$, \texttt{sw} $\times 2$, \texttt{lw} $\times 2$, \texttt{add} $\times 1$, \texttt{ecall} $\times 6$: toplam 25 sözde buyruk. Ancak her \texttt{la} iki gerçek buyruğa (\texttt{auipc}~+~\texttt{addi}) açıldığı için işlemci 27 gerçek buyruk yürütür (Örnek~4.2'deki kuralı hatırlayın: başarım hesabında gerçek buyrukları sayarız). Bunların 4'ü bellek erişimi (\texttt{sw} $\times 2$, \texttt{lw} $\times 2$), 23'ü yazmaç veya sistem çağrısıdır. Yazmaç buyrukları 1, bellek buyrukları 2 çevrimle: $23 \times 1 + 4 \times 2 = 31$ çevrim, BBÇ~$= 31/27 \approx 1{,}15$. Dört örnekteki BBÇ değerlerini yan yana koyalım: 1{,}00 $\rightarrow$ 1{,}17 $\rightarrow$ 1{,}18 $\rightarrow$ 1{,}15. Bellek erişim oranı düştükçe BBÇ 1{,}0'a yaklaşır. Bu programda buyruk sayısı artmasına karşın bellek erişim oranı (\%15) düşük kaldığından BBÇ nispeten iyidir. Bölüm~\ref{chap:basarim}'deki yürütme süresi formülünü hatırlayın: $T = N \times \text{BBÇ} \times T_{\text{çevrim}}$; BBÇ'yi düşürmek başarımı doğrudan artırır.
+\emph{Başarım çözümlemesi:} Programcının yazdığı sözde buyrukları sayalım: \texttt{la} $\times 2$, \texttt{li} $\times 6$, \texttt{mv} $\times 2$, \texttt{addi} $\times 4$, \texttt{sw} $\times 2$, \texttt{lw} $\times 2$, \texttt{add} $\times 1$, \texttt{ecall} $\times 6$: toplam 25 sözde buyruk. Ancak her \texttt{la} iki gerçek buyruğa (\texttt{auipc}~+~\texttt{addi}) açıldığı için işlemci 27 gerçek buyruk yürütür (Örnek~\ref{orn:bellek-oku-yaz}'deki kuralı hatırlayın: başarım hesabında gerçek buyrukları sayarız). Bunların 4'ü bellek erişimi (\texttt{sw} $\times 2$, \texttt{lw} $\times 2$), 23'ü yazmaç veya sistem çağrısıdır. Yazmaç buyrukları 1, bellek buyrukları 2 çevrimle: $23 \times 1 + 4 \times 2 = 31$ çevrim, BBÇ~$= 31/27 \approx 1{,}15$. Dört örnekteki BBÇ değerlerini yan yana koyalım: 1{,}00 $\rightarrow$ 1{,}17 $\rightarrow$ 1{,}18 $\rightarrow$ 1{,}15. Bellek erişim oranı düştükçe BBÇ 1{,}0'a yaklaşır. Bu programda buyruk sayısı artmasına karşın bellek erişim oranı (\%15) düşük kaldığından BBÇ nispeten iyidir. Bölüm~\ref{chap:basarim}'deki yürütme süresi formülünü hatırlayın: $T = N \times \text{BBÇ} \times T_{\text{çevrim}}$; BBÇ'yi düşürmek başarımı doğrudan artırır.
 \end{ornek}
 
-Yığıtın en yaygın kullanım nedeni, fonksiyon çağrıları arasında yazmaç değerlerini korumaktır. RISC-V çağrı sözleşmesi\index{çağrı sözleşmesi}\index{calling convention|see{çağrı sözleşmesi}} yazmaçları iki gruba ayırır: \emph{çağıran saklar} (\emph{caller-saved})\index{çağıran saklar}\index{caller-saved|see{çağıran saklar}} ve \emph{çağrılan saklar} (\emph{callee-saved})\index{çağrılan saklar}\index{callee-saved|see{çağrılan saklar}}. Geçici yazmaçları (\texttt{t0}--\texttt{t6}) ve argüman yazmaçlarını (\texttt{a0}--\texttt{a7}) bir çağrı bozabilir; değerini korumak isteyen çağıran onları saklar. Saklanan yazmaçları (\texttt{s0}--\texttt{s11}) ise çağrılan fonksiyon bozacaksa önce yığıta kaydeder (Şekil~\ref{fig:yazmac-koruma}). Bu iş bölümü, gereksiz yığıt erişimini en aza indirir.
+Yığıtın en yaygın kullanım nedeni, işlev çağrıları arasında yazmaç değerlerini korumaktır. RISC-V çağrı sözleşmesi\index{çağrı sözleşmesi}\index{calling convention|see{çağrı sözleşmesi}} yazmaçları iki gruba ayırır: \emph{çağıran saklar} (\emph{caller-saved})\index{çağıran saklar}\index{caller-saved|see{çağıran saklar}} ve \emph{çağrılan saklar} (\emph{callee-saved})\index{çağrılan saklar}\index{callee-saved|see{çağrılan saklar}}. Geçici yazmaçları (\texttt{t0}--\texttt{t6}) ve argüman yazmaçlarını (\texttt{a0}--\texttt{a7}) bir çağrı bozabilir; değerini korumak isteyen çağıran onları saklar. Saklanan yazmaçları (\texttt{s0}--\texttt{s11}) ise çağrılan işlev bozacaksa önce yığıta kaydeder (Şekil~\ref{fig:yazmac-koruma}). Bu iş bölümü, gereksiz yığıt erişimini en aza indirir.
 
 \begin{figure}[htbp]
 \centering
@@ -447,27 +437,27 @@ Yığıtın en yaygın kullanım nedeni, fonksiyon çağrıları arasında yazma
     grp/.style={draw, rounded corners=3pt, minimum width=4.0cm, minimum height=0.8cm, font=\footnotesize, align=center}
 ]
 % bolge arka planlari (once cizilir)
-\fill[blokkirmizi-acik, rounded corners=5pt] (-2.2,1.4) rectangle (2.2,3.5);
-\fill[blokmavi-acik, rounded corners=5pt]    (3.1,1.4) rectangle (7.5,3.5);
-\draw[dashed, rounded corners=5pt] (-2.2,1.4) rectangle (2.2,3.5);
-\draw[dashed, rounded corners=5pt] (3.1,1.4) rectangle (7.5,3.5);
+\fill[blokkirmizi-acik, rounded corners=5pt] (-2.2,0.55) rectangle (2.2,3.5);
+\fill[blokmavi-acik, rounded corners=5pt]    (3.1,0.55) rectangle (7.5,3.5);
+\draw[dashed, rounded corners=5pt] (-2.2,0.55) rectangle (2.2,3.5);
+\draw[dashed, rounded corners=5pt] (3.1,0.55) rectangle (7.5,3.5);
 % Cagiran saklar (caller-saved)
 \node[font=\footnotesize\bfseries] at (0,3.85) {Çağıranın sakladıkları};
 \node[grp, fill=blokkirmizi] at (0,2.95) {\texttt{t0}--\texttt{t6}\ \ geçici yazmaçlar};
-\node[grp, fill=blokkirmizi] at (0,1.95) {\texttt{a0}--\texttt{a7}\ \ argüman / dönüş};
-\node[font=\scriptsize, text=gray, align=center] at (0,0.85) {Çağrı bunları bozabilir;\\ gereken değeri çağıran korur};
+\node[grp, fill=blokkirmizi] at (0,2.00) {\texttt{a0}--\texttt{a7}\ \ argüman / dönüş};
+\node[grp, fill=bloksari]    at (0,1.05) {\texttt{ra}\ \ dönüş adresi};
+\node[font=\scriptsize, text=gray, align=center] at (0,-0.15) {Çağrı bunları bozabilir;\\ gereken değeri çağıran korur};
 % Cagrilan saklar (callee-saved)
 \node[font=\footnotesize\bfseries] at (5.3,3.85) {Çağrılanın sakladıkları};
-\node[grp, fill=blokmavi]  at (5.3,2.95) {\texttt{s0}--\texttt{s11}\ \ saklanan yazmaçlar};
-\node[grp, fill=bloksari]  at (5.3,1.95) {\texttt{ra}\ \ dönüş adresi};
-\node[font=\scriptsize, text=gray, align=center] at (5.3,0.85) {Fonksiyon bozacaksa\\ önce yığıta kaydeder};
+\node[grp, fill=blokmavi]  at (5.3,2.00) {\texttt{s0}--\texttt{s11}\ \ saklanan yazmaçlar};
+\node[font=\scriptsize, text=gray, align=center] at (5.3,-0.15) {İşlev bozacaksa\\ önce yığıta kaydeder};
 \end{tikzpicture}
-\caption[Çağrı sözleşmesinde yazmaç koruma sorumluluğu]{RISC-V çağrı sözleşmesinde yazmaç koruma sorumluluğu. Geçici ve argüman yazmaçları çağıranın, saklanan yazmaçlar ise çağrılanın sorumluluğundadır. Dönüş adresi \texttt{ra}, yaprak olmayan (başka fonksiyon çağıran) bir fonksiyonda yığıtta saklanmalıdır.}
+\caption[Çağrı sözleşmesinde yazmaç koruma sorumluluğu]{RISC-V çağrı sözleşmesinde yazmaç koruma sorumluluğu. Geçici ve argüman yazmaçları çağıranın, saklanan yazmaçlar ise çağrılanın sorumluluğundadır. Dönüş adresi \texttt{ra} da bir çağrı sırasında korunmayan yazmaçlardandır; başka işlev çağıran bir işlev, kendi \texttt{ra} değerini \texttt{jal} ezmeden önce yığıta kaydetmelidir.}
 \label{fig:yazmac-koruma}
 \end{figure}
 
 \begin{terimnotu}
-\textbf{çağrı sözleşmesi} (\emph{calling convention})\,: Bir fonksiyon çağrısında hangi yazmaçların argümanları taşıyacağını, dönüş değerinin nerede bulunacağını ve bir yazmacın değerini çağıranın mı yoksa çağrılanın mı koruyacağını belirleyen kurallar bütünüdür. ``Sözleşme'' benzetmesi, çağıran ve çağrılan kodun önceden anlaştığı ve her ikisinin de uymak zorunda olduğu bağlayıcı bir uzlaşıyı anlatır. Bir taraf kuralı çiğnerse program bozulur. Bu kurallar, işlemci için ikili uygulama arabiriminin (\emph{Application Binary Interface}, ABI) bir parçasıdır ve ayrı ayrı derlenmiş kod parçalarının sorunsuz birlikte çalışmasını sağlar.
+\textbf{çağrı sözleşmesi} (\emph{calling convention})\,: Bir işlev çağrısında hangi yazmaçların argümanları taşıyacağını, dönüş değerinin nerede bulunacağını ve bir yazmacın değerini çağıranın mı yoksa çağrılanın mı koruyacağını belirleyen kurallar bütünüdür. ``Sözleşme'' benzetmesi, çağıran ve çağrılan kodun önceden anlaştığı ve her ikisinin de uymak zorunda olduğu bağlayıcı bir uzlaşıyı anlatır. Bir taraf kuralı çiğnerse program bozulur. Bu kurallar, işlemci için ikili uygulama arabiriminin (\emph{Application Binary Interface}, ABI) bir parçasıdır ve ayrı ayrı derlenmiş kod parçalarının sorunsuz birlikte çalışmasını sağlar.
 \end{terimnotu}
 
 \subsection{Döngüler}
@@ -476,12 +466,11 @@ Yığıtın en yaygın kullanım nedeni, fonksiyon çağrıları arasında yazma
 
 Önceki örneklerde tüm buyruklar yalnızca bir kez yürütülüyordu. Bu nedenle durağan ve devingen buyruk sayıları birbirine eşitti. Döngü kullandığımızda bu durum değişir. Aynı buyruklar defalarca yürütülür ve devingen buyruk sayısı durağan sayıdan çok daha büyük olabilir.
 
-\begin{ornek}[4.5]
+\begin{ornek}
 \label{orn:dongu-toplam}
 1'den 10'a kadar tam sayıların toplamını ($1 + 2 + \ldots + 10 = 55$) bir döngüyle hesaplayın.
 
-\textbf{Çözüm:}
-
+\cozum
 \begin{lstlisting}[style=riscv]
 .text
 .globl main
@@ -550,36 +539,36 @@ Devingen (yürütülen toplam) & 38 & $3 + 3 \times 10 + 5 = 38$ \\
 
 Devingen sayının hesabı: 3 başlangıç buyruğu (\texttt{li} $\times 3$) + döngü gövdesindeki 3 buyruk $\times$ 10 yineleme + 5 son buyruk (\texttt{mv}, \texttt{li} $\times 2$, \texttt{ecall} $\times 2$). Döngü gövdesindeki 3 buyruktan hiçbiri bellek erişimi değildir (\texttt{ble} bir dallanma buyruğudur, bellek erişimi değil).
 
-\emph{Başarım çözümlemesi:} 38 devingen buyruktan hiçbiri bellek erişimi değildir (\texttt{lw}/\texttt{sw} yok). Tümü yazmaç işlemi veya dallanmadır. Her buyruk tek çevrimde tamamlansa BBÇ~$= 1{,}0$ olur. Dallanma buyrukları bazı durumlarda ek çevrimlere neden olabilir. Bu konuyu Bölüm~\ref{chap:boruhatti}'de ayrıntılı olarak ele alacağız. Şimdilik her buyruğun tek çevrimde tamamlandığını varsayarsak $38 \times 1 = 38$ çevrim ve BBÇ~$= 1{,}0$ elde ederiz. Önceki örneklerle karşılaştırın. Bellek erişimi olan programlarda BBÇ~$\sim$1{,}2'ye çıkıyordu; bu programda bellek erişimi olmadığından BBÇ en iyi değerinde kalmaktadır.
+\emph{Başarım çözümlemesi:} 38 devingen buyruktan hiçbiri bellek erişimi değildir (\texttt{lw}/\texttt{sw} yok). Tümü yazmaç işlemi veya dallanmadır. Her buyruk tek çevrimde tamamlansa BBÇ~$= 1{,}0$ olur. Dallanma buyrukları bazı durumlarda ek çevrimlere neden olabilir. Bu konuyu Bölüm~\ref{chap:boruhatti}'de ayrıntılı olarak ele alacağız. Şimdilik her buyruğun tek çevrimde tamamlandığını varsayarsak $38 \times 1 = 38$ çevrim ve BBÇ~$= 1{,}0$ elde ederiz. Önceki örneklerle karşılaştırın. Bellek erişimi olan programlarda BBÇ~$\sim$1{,}2'ye çıkıyordu; bu programda bellek erişimi olmadığından BBÇ 1{,}0'da kalmaktadır.
 \end{ornek}
 
-Bu döngünün denetim akışı, bir C \texttt{for} döngüsünün çevirici dildeki karşılığını doğrudan yansıtır (Şekil~\ref{fig:dongu-akis}): başlangıç değerleri kurulur, her turda önce koşul sınanır, koşul doğruysa gövde ile artırım yürütülür ve \texttt{ble} buyruğu koşula geri dallanır; koşul yanlış olunca döngüden çıkılır.
+Bu döngünün denetim akışı Şekil~\ref{fig:dongu-akis}'te verilmiştir. Başlangıç değerleri kurulduktan sonra gövde ile artırım bir kez yürütülür, koşul en sonda sınanır ve sağlanıyorsa \texttt{ble} buyruğu gövdenin başına geri dallanır. Bu, sınamayı sona bırakan bir döngüdür; gövde her durumda en az bir kez çalışır. Burada bu güvenlidir, çünkü başlangıçta \texttt{i}~=~1 ve koşulun ilk turda sağlanacağı derleme sırasında bilinir. Derleyicilerin bir C \texttt{for} döngüsü için ürettiği kod ise genellikle döngünün başına bir giriş sınaması da koyar, çünkü tur sayısının sıfır olabileceği durumu hesaba katması gerekir.
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
-\node[akisbaslangic] (bas)   at (0,4.2) {Başlangıç: \texttt{toplam=0, i=1}};
-\node[akiskarar]     (kosul) at (0,2.9) {\texttt{i <= 10 ?}};
-\node[akisislem]     (govde) at (0,1.6) {\texttt{add t0, t0, t1}};
-\node[akisislem]     (artir) at (0,0.5) {\texttt{addi t1, t1, 1}};
-\node[akisbaslangic, fill=blokyesil] (cikis) at (4.4,2.9) {Çıkış: sonucu yazdır};
-\draw[akisok] (bas) -- (kosul);
-\draw[akisok] (kosul) -- (govde) node[midway, right, font=\scriptsize] {evet (dallan)};
+\node[akisbaslangic] (bas)   at (0,4.3) {Başlangıç: \texttt{toplam=0, i=1}};
+\node[akisislem]     (govde) at (0,3.0) {\texttt{add t0, t0, t1}};
+\node[akisislem]     (artir) at (0,1.9) {\texttt{addi t1, t1, 1}};
+\node[akiskarar]     (kosul) at (0,0.5) {\texttt{i <= 10 ?}};
+\node[akisbaslangic, fill=blokyesil] (cikis) at (3.9,0.5) {Çıkış: sonucu yazdır};
+\draw[akisok] (bas) -- (govde);
 \draw[akisok] (govde) -- (artir);
-\draw[akisdonus, sinyalkirmizi] (artir.west) -| (-2.7,0.5) |- (kosul.west);
-\node[font=\scriptsize, text=sinyalkirmizi, anchor=east] at (-2.7,1.9) {\texttt{ble} ile geri};
-\draw[akisok, sinyalyesil] (kosul) -- (cikis) node[midway, above, font=\scriptsize] {hayır};
+\draw[akisok] (artir) -- (kosul);
+\draw[akisdonus, sinyalkirmizi] (kosul.west) -| (-2.0,0.5) |- (govde.west);
+\node[font=\scriptsize, text=sinyalkirmizi, anchor=east] at (-2.0,1.75) {Evet: \texttt{ble} ile geri};
+\draw[akisok, sinyalyesil] (kosul) -- (cikis) node[midway, above, font=\scriptsize] {Hayır};
+\node[font=\scriptsize, anchor=west, align=left] at (1.15,2.45) {\emph{döngü}\\\emph{gövdesi}};
 \end{tikzpicture}
-\caption[C \texttt{for} döngüsünün denetim akışı]{1'den 10'a toplam örneğinin denetim akış çizgesi. Koşul doğruyken (evet) gövde ve artırım yürütülür, ardından \texttt{ble} buyruğu koşula geri dallanır (kırmızı ok). Koşul yanlış olunca (hayır) döngüden çıkılır (yeşil ok).}
+\caption[Örnek~\ref{orn:dongu-toplam}'teki döngünün denetim akışı]{1'den 10'a toplam örneğinin denetim akış çizgesi. Gövde ve artırım yürütüldükten \emph{sonra} koşul sınanır; \texttt{ble} koşul sağlandığı sürece gövdenin başına geri dallanır (kırmızı ok). Koşul sağlanmayınca döngüden çıkılır (yeşil ok). Sınama sonda olduğu için gövde en az bir kez çalışır.}
 \label{fig:dongu-akis}
 \end{figure}
 
-\begin{ornek}[4.6]
+\begin{ornek}
 \label{orn:altyordam-cagirma}
 Verilen iki sayının toplamını hesaplayan bir \emph{altyordam} (\emph{subroutine}) yazın. Ana program bu altyordamı çağırsın ve sonucu ekrana yazdırsın.
 
-\textbf{Çözüm:}
-
+\cozum
 \begin{lstlisting}[style=riscv]
 .text
 .globl main
@@ -602,7 +591,7 @@ topla:
 
 \texttt{jal} (\emph{jump and link}, atla ve bağla)\index{jal buyruğu}\index{altyordam}\index{subroutine|see{altyordam}} buyruğu iki iş yapar: (1)~bir sonraki buyruğun adresini \texttt{ra} (\emph{return address}, dönüş adresi)\index{dönüş adresi}\index{return address|see{dönüş adresi}} yazmacına kaydeder; (2)~\texttt{topla} etiketine atlar. \texttt{ret} ise \texttt{ra}'daki adrese geri döner (Şekil~\ref{fig:altyordam-akis})\index{sözde buyruk!ret}. Bu mekanizma sayesinde bir altyordam birden çok yerden çağrılabilir ve her seferinde doğru yere geri döner.
 
-\texttt{topla} altyordamı \emph{yaprak fonksiyondur} (\emph{leaf function})\index{yaprak fonksiyon}\index{leaf function|see{yaprak fonksiyon}}: başka fonksiyon çağırmaz. Bu nedenle \texttt{ra}'yı yığıtta saklamasına gerek yoktur, çünkü kendi \texttt{ra} değerini bozacak bir \texttt{jal} çağrısı yapmaz. Yaprak olmayan fonksiyonlarda (bir fonksiyonun başka bir fonksiyonu çağırdığı durumda) \texttt{ra} yığıtta saklanmalıdır. Bunu Örnek~4.14'teki özyinelemeli Fibonacci fonksiyonunda göreceğiz.
+\texttt{topla} altyordamı \emph{çağrı yapmayan bir işlevdir}\index{çağrı yapmayan işlev}\index{leaf function|see{çağrı yapmayan işlev}}\index{yaprak işlev|see{çağrı yapmayan işlev}}, başka hiçbir işlevi çağırmaz. İngilizcede buna, çağrı ağacının ucunda kaldığı için \emph{leaf function} (yaprak işlev) denir. Böyle bir işlevin \texttt{ra}'yı yığıtta saklamasına gerek yoktur, çünkü kendi \texttt{ra} değerini bozacak bir \texttt{jal} çağrısı yapmaz. Çağrı yapan işlevlerde \texttt{ra} yığıtta saklanmalıdır. Bunu Örnek~\ref{orn:fibonacci}'teki özyinelemeli Fibonacci işlevinde göreceğiz.
 
 Yazmaç izleme tablosu:
 
@@ -610,7 +599,7 @@ Yazmaç izleme tablosu:
 \small
 \begin{tabular}{clcccc}
 \toprule
-\texttt{\#} & Buyruk & \texttt{a0} & \texttt{a1} & \texttt{ra} & PC \\
+\texttt{\#} & Buyruk & \texttt{a0} & \texttt{a1} & \texttt{ra} & PS \\
 \midrule
   & \emph{(başlangıç)} & 0 & 0 & 0 & \texttt{main} \\
 1 & \texttt{addi a0, x0, 30} & \underline{30} & 0 & 0 & \texttt{main+4} \\
@@ -643,16 +632,16 @@ Yazmaç izleme tablosu:
 \node[box=blue!8] (ecall) at (0,0.7) {ecall};
 
 % Subroutine
-\node[box=green!12] (add) at (5,2.45) {add a0, a0, a1};
-\node[box=green!12] (ret) at (5,1.75) {ret};
+\node[box=green!12] (add) at (5.4,2.45) {add a0, a0, a1};
+\node[box=green!12] (ret) at (5.4,1.75) {ret};
 
 % Labels
 \node[font=\small, anchor=south] at (0,4.0) {\emph{main}};
-\node[font=\small, anchor=south] at (5,2.9) {\emph{topla}};
+\node[font=\small, anchor=south] at (5.4,2.9) {\emph{topla}};
 
 % Arrows
 \draw[arrow, red!60!black] (jal.east) -- (add.west) node[midway, above, font=\scriptsize] {jal: ra $\leftarrow$ main+12};
-\draw[arrow, blue!60!black] (ret.west) -- (li3.east) node[midway, below, font=\scriptsize] {ret: PC $\leftarrow$ ra};
+\draw[arrow, blue!60!black] (ret.west) -- (li3.east) node[midway, below, font=\scriptsize] {ret: PS $\leftarrow$ ra};
 
 % Sequential arrows
 \draw[arrow, gray!50] (li1) -- (li2);
@@ -660,17 +649,17 @@ Yazmaç izleme tablosu:
 \draw[arrow, gray!50] (li3) -- (ecall);
 \draw[arrow, gray!50] (add) -- (ret);
 \end{tikzpicture}
-\caption[Altyordam çağrısında denetim akışı]{Altyordam çağrısında denetim akışı. \texttt{jal} buyruğu PC'yi altyordama yönlendirirken \texttt{ra}'ya dönüş adresini yazar; \texttt{ret} ise \texttt{ra}'daki adrese geri döner.}
+\caption[Altyordam çağrısında denetim akışı]{Altyordam çağrısında denetim akışı. \texttt{jal} buyruğu PS'yi altyordama yönlendirirken \texttt{ra}'ya dönüş adresini yazar; \texttt{ret} ise \texttt{ra}'daki adrese geri döner.}
 \label{fig:altyordam-akis}
 \end{figure}
 
-Tablodaki kritik satırlar 3.~ve 5.~adımlardır. \texttt{jal} PC'yi \texttt{topla}'ya yönlendirirken \texttt{ra}'ya dönüş adresini yazar; \texttt{ret} ise PC'yi \texttt{ra}'daki adrese geri getirir. PC sütunundaki gidiş-dönüş hareketini izlemek, altyordam mekanizmasını kavramanın en somut yoludur.
+Tablodaki kritik satırlar 3.~ve 5.~adımlardır. \texttt{jal} PS'yi \texttt{topla}'ya yönlendirirken \texttt{ra}'ya dönüş adresini yazar; \texttt{ret} ise PS'yi \texttt{ra}'daki adrese geri getirir. PS sütunundaki gidiş-dönüş hareketini izlemek, altyordam mekanizmasını kavramanın en somut yoludur.
 
-\emph{Başarım çözümlemesi:} Program 9 buyruk yürütür (sözde buyruklar açıldığında). Tümü yazmaç işlemidir. Bellek erişimi yoktur. \texttt{jal} ve \texttt{ret} buyrukları da birer çevrimde tamamlanır; altyordam çağırmanın kendisi ek maliyet getirmez. Asıl maliyet, yaprak olmayan fonksiyonlarda \texttt{ra}'yı ve saklanan yazmaçları yığıtta koruma zorunluluğundan doğar. Örnek~4.3'te gördüğümüz gibi her \texttt{sw}/\texttt{lw} çifti BBÇ'yi artırır.
+\emph{Başarım çözümlemesi:} Program 9 buyruk yürütür (sözde buyruklar açıldığında). Tümü yazmaç işlemidir. Bellek erişimi yoktur. \texttt{jal} ve \texttt{ret} buyrukları da birer çevrimde tamamlanır; altyordam çağırmanın kendi maliyeti bu iki buyruktur. Asıl maliyet, çağrı yapan işlevlerde \texttt{ra}'yı ve saklanan yazmaçları yığıtta koruma zorunluluğundan doğar. Örnek~\ref{orn:yigit-temel}'te gördüğümüz gibi her \texttt{sw}/\texttt{lw} çifti BBÇ'yi artırır.
 \end{ornek}
 
 \begin{bilginot}[RARS'ta Adım Adım Yürütme]
-Yukarıdaki örnekleri anlamanın en etkili yolu, RARS benzeticisinde adım adım (\emph{single step}) çalıştırmaktır. Her buyruktan sonra üç şeyi denetleyin: (1)~hangi yazmaçların değeri değişti, (2)~bellek içeriği nasıl etkilendi ve (3)~program sayacı (PC) hangi buyruğa ilerledi. Dallanma buyrukları çalıştığında PC'nin sıradaki buyruğa değil, etiketin gösterdiği adrese atladığını gözlemlemek, denetim akışını kavramanın en somut yoludur.
+Yukarıdaki örnekleri anlamanın en etkili yolu, RARS benzeticisinde adım adım (\emph{single step}) çalıştırmaktır. Her buyruktan sonra üç şeyi denetleyin: (1)~hangi yazmaçların değeri değişti, (2)~bellek içeriği nasıl etkilendi ve (3)~program sayacı (PS) hangi buyruğa ilerledi. Dallanma buyrukları çalıştığında PS'nin sıradaki buyruğa değil, etiketin gösterdiği adrese atladığını gözlemlemek, denetim akışını kavramanın en somut yoludur.
 \end{bilginot}
 
 \begin{bilginot}[Programlama ve Başarım İlişkisi]
@@ -686,7 +675,7 @@ Bir programı hızlandırmanın üç yolu bu formülde gizlidir: buyruk sayısı
 
 \textbf{döngü açma} (\emph{loop unrolling})\,: Döngü gövdesini birden çok kez tekrarlayarak dallanma buyrukları sayısını azaltan bir eniyileme tekniğidir. ``Açma'' sözcüğü, katlanmış (döngülenmiş) kodun düz bir çizgiye açılmasını ifade eder.
 
-\textbf{özyineleme} (\emph{recursion})\,: \emph{Öz} (self) ve \emph{yineleme} (iteration) sözcüklerinin birleşimi. Bir fonksiyonun kendisini çağırması anlamına gelir. Latince \emph{recurrere} (geri koşmak) kökünden gelen İngilizce terimin Türkçe karşılığıdır.
+\textbf{özyineleme} (\emph{recursion})\,: \emph{Öz} (self) ve \emph{yineleme} (iteration) sözcüklerinin birleşimi. Bir işlevin kendisini çağırması anlamına gelir. Latince \emph{recurrere} (geri koşmak) kökünden gelen İngilizce terimin Türkçe karşılığıdır.
 \end{terimnotu}
 
 
@@ -719,7 +708,7 @@ main:
 \end{lstlisting}
 
 \index{veri bölümü}\index{metin bölümü}
-Bu programı adım adım inceleyelim. Program iki ana bölümden oluşur: \texttt{.data} ve \texttt{.text}. Veri bölümünde (\texttt{.data}) üç değişken tanımlanmıştır: \texttt{ileti} adlı bir karakter dizisi, \texttt{sayi} adlı 32 bitlik bir tam sayı ve \texttt{dizi} adlı beş elemanlı bir dizi. Bu değişkenler belleğin veri kesiminde (\emph{data segment})\index{kesim (segment)}\index{segment|see{kesim (segment)}}\index{veri kesimi} yer alır. Programın bellek düzeni Şekil~\ref{fig:bellek-duzeni}'te gösterilmiştir.
+Bu programı adım adım inceleyelim. Program iki ana bölümden oluşur: \texttt{.data} ve \texttt{.text}. Veri bölümünde (\texttt{.data}) üç değişken tanımlanmıştır: \texttt{ileti} adlı bir karakter dizisi, \texttt{sayi} adlı 32 bitlik bir tam sayı ve \texttt{dizi} adlı beş elemanlı bir dizi. Bu değişkenler belleğin veri kesiminde (\emph{data segment})\index{kesim (segment)}\index{segment|see{kesim (segment)}}\index{veri kesimi} yer alır. Programın bellek düzeni Şekil~\ref{fig:bellek-duzeni}'da gösterilmiştir.
 
 Metin bölümünde (\texttt{.text}) programın buyrukları bulunur. \texttt{.globl main} yönergesi, \texttt{main} etiketinin bağlayıcı (\emph{linker})\index{bağlayıcı}\index{linker|see{bağlayıcı}} tarafından görülebilmesini sağlar; bu, programın giriş noktasıdır. İlk buyruk \texttt{la a0, ileti} ile karakter dizisinin bellek adresi \texttt{a0} yazmacına yüklenir. Ardından \texttt{li a7, 4} ile sistem çağrısı numarası belirlenir ve \texttt{ecall} buyruğuyla işletim sistemi çağrılarak karakter dizisi ekrana yazdırılır. Son iki satırda \texttt{a7} yazmacına 10 değeri yüklenerek programdan çıkış yapılır.
 
@@ -755,7 +744,7 @@ Veri bölümünde kullanılan yönergeler Tablo~\ref{tab:veri-yonergeleri}'de li
 % Memory segments (top = high address)
 \node[segment, fill=red!10] (stack) at (0,5.4) {Yığıt (\emph{stack})\\{\scriptsize büyüme: $\downarrow$}};
 \node[segment, fill=gray!10, minimum height=0.8cm] (free) at (0,4.0) {\scriptsize (boş alan)};
-\node[segment, fill=yellow!15] (heap) at (0,3.0) {Öbek (\emph{heap})\\{\scriptsize büyüme: $\uparrow$}};
+\node[segment, fill=yellow!15] (heap) at (0,3.0) {Yığın (\emph{heap})\\{\scriptsize büyüme: $\uparrow$}};
 \node[segment, fill=green!10] (data) at (0,1.8) {\texttt{.data}: Veriler\\{\scriptsize ileti, sayi, dizi, \ldots}};
 \node[segment, fill=blue!10] (text) at (0,0.6) {\texttt{.text}: Buyruklar\\{\scriptsize main:, topla:, \ldots}};
 \node[segment, fill=gray!20, minimum height=0.6cm] (res) at (0,-0.3) {\scriptsize Ayrılmış};
@@ -771,7 +760,7 @@ Veri bölümünde kullanılan yönergeler Tablo~\ref{tab:veri-yonergeleri}'de li
 \draw[->, thick, red!60!black] (3.5,1.8) -- (2.5,1.8) node[pos=0, right, font=\small] {gp};
 \draw[->, thick, gray] (3.5,0.6) -- (2.5,0.6) node[pos=0, right, font=\small] {pc};
 \end{tikzpicture}
-\caption[RISC-V programının bellek düzeni]{RISC-V programının bellek düzeni. Yığıt yüksek adreslerden aşağıya doğru büyürken öbek düşük adreslerden yukarıya doğru büyür.}
+\caption[RISC-V programının bellek düzeni]{RISC-V programının bellek düzeni. Yığıt yüksek adreslerden aşağıya doğru büyürken yığın düşük adreslerden yukarıya doğru büyür.}
 \label{fig:bellek-duzeni}
 \end{figure}
 
@@ -799,11 +788,12 @@ Temel yazmaç ve bellek işlemlerini öğrendikten sonra, şimdi bu becerileri g
 
 Doğrusal arama, bir dizideki elemanları baştan sona tek tek denetleyerek aranan değeri bulmaya çalışır. Basit ama öğretici bir örnektir. Döngü, bellek erişimi, karşılaştırma ve dallanma buyruklarının hepsini bir arada kullanır.
 
-\begin{ornek}[4.7]
+\begin{ornek}
 \label{orn:dogrusal-arama}
 Bellekteki bir tam sayı dizisinde verilen bir değeri arayan ve bulursa dizin numarasını, bulamazsa $-1$ döndüren bir RISC-V programı yazın.
 
-\textbf{Çözüm:} Önce bu algoritmayı C dilinde ifade edelim, ardından RISC-V çevirici diline dönüştürelim:
+\cozum
+Önce bu algoritmayı C dilinde ifade edelim, ardından RISC-V çevirici diline dönüştürelim:
 
 \begin{lstlisting}[language=C, style=alistirma-kod]
 int dogrusal_ara(int dizi[], int boyut, int aranan) {
@@ -815,7 +805,7 @@ int dogrusal_ara(int dizi[], int boyut, int aranan) {
 }
 \end{lstlisting}
 
-Şimdi bu fonksiyonu RISC-V çevirici dilinde yazalım. Çağrı düzenine uygun olarak \texttt{a0} = dizi adresi, \texttt{a1} = boyut, \texttt{a2} = aranan değer, dönüş değeri \texttt{a0}'da olacaktır:
+Şimdi bu işlevi RISC-V çevirici dilinde yazalım. Çağrı sözleşmesine uygun olarak \texttt{a0} = dizi adresi, \texttt{a1} = boyut, \texttt{a2} = aranan değer, dönüş değeri \texttt{a0}'da olacaktır:
 
 \begin{lstlisting}[style=riscv]
 # a0=dizi adresi, a1=boyut, a2=aranan
@@ -824,7 +814,7 @@ dogrusal_ara:
     li   t0, 0                # t0 = i = 0
 dongu:
     bge  t0, a1, bulunamadi   # i >= boyut ise çık
-    slli t1, t0, 2            # t1 = i * 4 (bayt uzaklığı)
+    slli t1, t0, 2            # t1 = i * 4 (bayt eklentisi)
     add  t1, a0, t1           # t1 = dizi + i*4
     lw   t2, 0(t1)            # t2 = dizi[i]
     beq  t2, a2, bulundu      # dizi[i] == aranan ise atla
@@ -838,9 +828,9 @@ bulunamadi:
     ret
 \end{lstlisting}
 
-Bu programda \texttt{slli t1, t0, 2} buyruğu dizin numarasını bayt uzaklığına çevirir. Her \texttt{.word} 4 bayt olduğu için dizin $i$, bellekte $i \times 4$ bayt ileridedir.
+Bu programda \texttt{slli t1, t0, 2} buyruğu dizin numarasını bayt eklentisine çevirir. Her \texttt{.word} 4 bayt olduğu için dizin $i$, bellekte $i \times 4$ bayt ileridedir.
 
-\emph{Başarım çözümlemesi:} Döngü gövdesi 7 buyruktan oluşur (\texttt{bge}, \texttt{slli}, \texttt{add}, \texttt{lw}, \texttt{beq}, \texttt{addi}, \texttt{j}). Bunların 1'i bellek erişimi (\texttt{lw}), 2'si dallanma buyruğudur. $n$ elemanlı bir dizide aranan değer bulunamazsa döngü $n$ kez yinelenir: giriş ve çıkış buyruklarıyla birlikte toplam $7n + 4$ buyruk (Örnek~\ref{orn:buyruk-sayimi}'deki türetmeyle aynı). Yazmaç ve dallanma buyrukları 1, bellek buyrukları 2 çevrimle bir yineleme $6 \times 1 + 1 \times 2 = 8$ çevrim alır. $n = 100$ için: toplam $\sim$704 buyruk, $\sim$804 çevrim, BBÇ~$\approx 1{,}14$. Bellek erişiminin döngü başına yalnızca 1 kez yapılması BBÇ'yi düşük tutar, ancak arama başarısız olursa $n$'e orantılı buyruk yürütülür. Bölüm~\ref{chap:basarim}'deki asimptotik karmaşıklık kavramını hatırlayın. Bu algoritma $O(n)$ zamanda çalışır.
+\emph{Başarım çözümlemesi:} Döngü gövdesi 7 buyruktan oluşur (\texttt{bge}, \texttt{slli}, \texttt{add}, \texttt{lw}, \texttt{beq}, \texttt{addi}, \texttt{j}). Bunların 1'i bellek erişimi (\texttt{lw}), 2'si dallanma buyruğudur. $n$ elemanlı bir dizide aranan değer bulunamazsa döngü $n$ kez yinelenir; giriş ve çıkış buyruklarıyla birlikte toplam $7n + 4$ buyruk yürütülür (Örnek~\ref{orn:buyruk-sayimi}'deki türetmeyle aynı). Yazmaç ve dallanma buyrukları 1, bellek buyrukları 2 çevrimle bir yineleme $6 \times 1 + 1 \times 2 = 8$ çevrim alır. $n = 100$ için: toplam $\sim$704 buyruk, $\sim$804 çevrim, BBÇ~$\approx 1{,}14$. Bellek erişiminin döngü başına yalnızca 1 kez yapılması BBÇ'yi düşük tutar, ancak arama başarısız olursa $n$'e orantılı buyruk yürütülür. Bu algoritma $O(n)$ zamanda çalışır.
 \end{ornek}
 
 
@@ -852,11 +842,12 @@ Doğrusal arama, bir dizide tek geçişle eleman bulmayı gösterdi. Peki ya diz
 
 Kabarcık sıralama, ardışık elemanları karşılaştırarak gerektiğinde yer değiştiren yalın bir sıralama algoritmasıdır. Başarımı $O(n^2)$ olsa da çevirici dilde yazması kolaydır ve bellek erişim kalıplarını anlamak için iyi bir örnektir.
 
-\begin{ornek}[4.8]
+\begin{ornek}
 \label{orn:kabarcik-siralama}
 Bellekteki bir tam sayı dizisini küçükten büyüğe sıralayan bir RISC-V kabarcık sıralama programı yazın.
 
-\textbf{Çözüm:} C dilindeki karşılığı:
+\cozum
+C dilindeki karşılığı:
 
 \begin{lstlisting}[language=C, style=alistirma-kod]
 void kabarcik_sirala(int dizi[], int boyut) {
@@ -875,7 +866,7 @@ RISC-V çevirici dili karşılığı (\texttt{a0} = dizi adresi, \texttt{a1} = b
 \begin{lstlisting}[style=riscv]
 # kabarcik\_sirala: a0=dizi adresi, a1=boyut
 kabarcik_sirala:
-    addi sp, sp, -16          # yığıtta yer aç (yaprak: ra saklanmaz)
+    addi sp, sp, -16          # yığıtta yer aç (çağrı yapmaz: ra saklanmaz)
     sw   s0, 12(sp)           # s0'ı sakla
     sw   s1, 8(sp)            # s1'i sakla
     sw   s2, 4(sp)            # s2'yi sakla
@@ -895,10 +886,10 @@ ic_dongu:
     add  t5, s0, t5           # t5 = \&dizi[j]
     lw   s2, 0(t5)            # s2 = dizi[j]
     lw   s3, 4(t5)            # s3 = dizi[j+1]
-    ble  s2, s3, degistirme   # dizi[j] <= dizi[j+1] ise atla
+    ble  s2, s3, takas_yok    # dizi[j] <= dizi[j+1] ise takası atla
     sw   s3, 0(t5)            # dizi[j] = dizi[j+1]
     sw   s2, 4(t5)            # dizi[j+1] = dizi[j]
-degistirme:
+takas_yok:
     addi t1, t1, 1            # j++
     j    ic_dongu
 dis_devam:
@@ -915,8 +906,8 @@ son:
 
 Bu programda dikkat çekilmesi gereken noktalar:
 \begin{itemize}
-\item \texttt{kabarcik\_sirala} bir yaprak fonksiyondur, başka fonksiyon çağırmaz. Bu yüzden \texttt{ra}'yı saklamaz. Yalnızca kullandığı saklanan yazmaçlar (\texttt{s0}--\texttt{s3}) fonksiyon giriş kodunda (\emph{prologue}) yığıta kaydedilir, çıkış kodunda (\emph{epilogue}) geri yüklenir. Bu, Bölüm~\ref{chap:buyruk-kumesi}'te gördüğümüz çağrı düzeninin doğrudan uygulamasıdır.
-\item Dizi erişiminde \texttt{slli} ile dizin bayt uzaklığına çevrilir, ardından \texttt{lw}/\texttt{sw} ile bellek okunur/yazılır.
+\item \texttt{kabarcik\_sirala} çağrı yapmayan bir işlevdir. Bu yüzden \texttt{ra}'yı saklamaz. Yalnızca kullandığı saklanan yazmaçlar (\texttt{s0}--\texttt{s3}) işlev giriş kodunda (\emph{prologue}) yığıta kaydedilir, çıkış kodunda (\emph{epilogue}) geri yüklenir. Bu, Bölüm~\ref{chap:buyruk-kumesi}'te gördüğümüz çağrı sözleşmesinin doğrudan uygulamasıdır.
+\item Dizi erişiminde \texttt{slli} ile dizin bayt eklentisine çevrilir, ardından \texttt{lw}/\texttt{sw} ile bellek okunur/yazılır.
 \item İç döngüde iki ardışık eleman (\texttt{0(t5)} ve \texttt{4(t5)}) \texttt{s2} ve \texttt{s3} yazmaçlarına okunarak karşılaştırılır. Her iki değer zaten yazmaçlarda tutulduğundan yer değiştirme, üçüncü bir geçici değişken gerektirmeden çapraz yazma ile (\texttt{s3} $\rightarrow$ \texttt{0(t5)}, \texttt{s2} $\rightarrow$ \texttt{4(t5)}) yapılır.
 \end{itemize}
 
@@ -956,20 +947,19 @@ Tek bir dış döngü geçişinin nasıl ilerlediğini küçük bir dizi üzerin
 \end{figure}
 
 
-Dizi üzerinde arama ve sıralama yaparken \texttt{lw}/\texttt{sw} ile 4 baytlık sözcükler üzerinde çalıştık. Ancak metin işleme, bayt bayt erişim gerektirir, çünkü her ASCII karakter 1 bayttır ve diziler sıfır (\texttt{0x00}) ile sonlandırılır. Şimdi \texttt{lb}/\texttt{sb} buyrukları ile karakter dizisi işleme fonksiyonları yazacağız.
+Dizi üzerinde arama ve sıralama yaparken \texttt{lw}/\texttt{sw} ile 4 baytlık sözcükler üzerinde çalıştık. Ancak metin işleme, bayt bayt erişim gerektirir, çünkü her ASCII karakter 1 bayttır ve diziler sıfır (\texttt{0x00}) ile sonlandırılır. Şimdi \texttt{lb}/\texttt{sb} buyrukları ile karakter dizisi işleme işlevleri yazacağız.
 
 \subsection{Karakter Dizisi İşleme}
 \label{subsec:karakter-dizisi}
 \index{karakter dizisi}\index{dizgi|see{karakter dizisi}}\index{string|see{karakter dizisi}}
 
-Karakter dizileri (\emph{string}), kısaca \emph{dizgi} de denir. Bellekte ardışık baytlar olarak saklanır ve sıfır (\texttt{0x00}) ile sonlandırılır. Bu tür verilere erişim, \texttt{lb} (\emph{load byte}, bayt yükle) ve \texttt{sb} (\emph{store byte}, bayt sakla) buyruklarıyla yapılır.
+Karakter dizilerine (\emph{string}) kısaca \emph{dizgi} de denir. Dizgiler bellekte ardışık baytlar olarak saklanır ve sıfır (\texttt{0x00}) ile sonlandırılır. Bu tür verilere erişim, \texttt{lb} (\emph{load byte}, bayt yükle) ve \texttt{sb} (\emph{store byte}, bayt sakla) buyruklarıyla yapılır.
 
-\begin{ornek}[4.9]
+\begin{ornek}
 \label{orn:strlen}
-Bir karakter dizisinin uzunluğunu hesaplayan \texttt{strlen} fonksiyonunu RISC-V çevirici dilinde yazın.
+Bir karakter dizisinin uzunluğunu hesaplayan \texttt{strlen} işlevini RISC-V çevirici dilinde yazın.
 
-\textbf{Çözüm:}
-
+\cozum
 \begin{lstlisting}[style=riscv]
 # strlen: a0 = karakter dizisi adresi
 # Dönüş: a0 = uzunluk
@@ -990,7 +980,7 @@ strlen_son:
 Burada \texttt{lb} buyruğu 1 baytlık veri yükler (işaretle genişleterek)\index{bayt yükleme (lb)}. \texttt{lbu} ise işaretsiz genişletme yapar. ASCII\index{ASCII} karakterler 0--127 aralığında olduğu için her ikisi de aynı sonucu verir.
 \end{ornek}
 
-Bir karakter dizisinin bellekteki düzeni, \texttt{strlen} gibi fonksiyonların neden bayt bayt taradığını açıklar (Şekil~\ref{fig:dizgi-bellek}). Her karakter ardışık bir baytta saklanır ve dizi bir sonlandırıcı sıfırla (\texttt{0x00})\index{sonlandırıcı sıfır}\index{null terminator|see{sonlandırıcı sıfır}} biter. \texttt{lb} buyruğu bu baytları sırayla okur; okunan bayt sıfır olduğunda tarama durur.
+Bir karakter dizisinin bellekteki düzeni, \texttt{strlen} gibi işlevlerin neden bayt bayt taradığını açıklar (Şekil~\ref{fig:dizgi-bellek}). Her karakter ardışık bir baytta saklanır ve dizi bir sonlandırıcı sıfırla (\texttt{0x00})\index{sonlandırıcı sıfır}\index{null terminator|see{sonlandırıcı sıfır}} biter. \texttt{lb} buyruğu bu baytları sırayla okur; okunan bayt sıfır olduğunda tarama durur.
 
 \begin{figure}[htbp]
 \centering
@@ -1019,12 +1009,11 @@ Bir karakter dizisinin bellekteki düzeni, \texttt{strlen} gibi fonksiyonların 
 \label{fig:dizgi-bellek}
 \end{figure}
 
-\begin{ornek}[4.10]
+\begin{ornek}
 \label{orn:strcpy}
-Bir karakter dizisini başka bir bellek alanına kopyalayan \texttt{strcpy} fonksiyonunu yazın.
+Bir karakter dizisini başka bir bellek alanına kopyalayan \texttt{strcpy} işlevini yazın.
 
-\textbf{Çözüm:}
-
+\cozum
 \begin{lstlisting}[style=riscv]
 # strcpy: a0 = hedef adres, a1 = kaynak adres
 strcpy:
@@ -1041,14 +1030,15 @@ strcpy_son:
     ret                        # a0 hâlâ hedef adresi gösterir
 \end{lstlisting}
 
-Dikkat edilmesi gereken nokta: sıfır karakteri de hedefe kopyalanır; bu, hedef dizinin düzgün biçimde sonlandırılmasını sağlar. Kopyalama sonrasında \texttt{a0} hâlâ hedef dizinin başlangıç adresini gösterir; bu, C standardındaki \texttt{strcpy} davranışıyla uyumludur.
+Burada dikkat edilmesi gereken nokta, sıfır karakterinin de hedefe kopyalanmasıdır. Bu sayede hedef dizi düzgün biçimde sonlanır. Kopyalama sonrasında \texttt{a0} hâlâ hedef dizinin başlangıç adresini gösterir; bu, C standardındaki \texttt{strcpy} davranışıyla uyumludur.
 \end{ornek}
 
-\begin{ornek}[4.11]
+\begin{ornek}
 \label{orn:palindrom}
 Palindrom (çevirmece), soldan sağa ve sağdan sola aynı okunan dizgidir. Bir karakter dizisinin palindrom olup olmadığını belirleyen bir program yazın. Boşluk karakterlerini yok sayın. Giriş dizisi: \texttt{"ey edip adanada pide ye"}.
 
-\textbf{Çözüm:} Algoritma iki işaretçi kullanır: biri dizinin başından ilerler, diğeri sonundan geriler. Her adımda boşluklar atlanır ve karşılık gelen karakterler karşılaştırılır. İşaretçiler ortada buluşursa dizi palindromdur.
+\cozum
+Algoritma iki işaretçi kullanır: biri dizinin başından ilerler, öteki sonundan geriler. Her adımda boşluklar atlanır ve karşılık gelen karakterler karşılaştırılır. İşaretçiler ortada buluşursa dizi palindromdur.
 
 \begin{lstlisting}[style=riscv]
 .data
@@ -1097,7 +1087,7 @@ sol_bosluk:
     li   t3, 32               # boşluk = ASCII 32
     bne  t2, t3, sag_bosluk
     addi t0, t0, 1
-    j    sol_bosluk
+    j    karsilastir          # sınırı yeniden denetle
 
     # Sağdan boşlukları atla
 sag_bosluk:
@@ -1105,7 +1095,7 @@ sag_bosluk:
     li   t4, 32
     bne  t3, t4, harf_karsilastir
     addi t1, t1, -1
-    j    sag_bosluk
+    j    karsilastir          # sınırı yeniden denetle
 
 harf_karsilastir:
     lb   t2, 0(t0)            # sol karakter
@@ -1125,17 +1115,17 @@ hayir_palindrom:
 
 Bu program, önceki örneklerde öğrendiğimiz kavramları bir araya getirir:
 \begin{itemize}
-\item \texttt{lb} (\emph{load byte}, bayt yükle) ile karakter karakter okuma (Örnek~4.9'daki \texttt{strlen} gibi).
+\item \texttt{lb} (\emph{load byte}, bayt yükle) ile karakter karakter okuma (Örnek~\ref{orn:strlen}'daki \texttt{strlen} gibi).
 \item İki işaretçi kullanarak dizi tarama (doğrusal aramanın iki yönlü versiyonu).
 \item Boşluk atlama döngüleri (iç içe döngü yapısı).
-\item \texttt{jal}/\texttt{ret} ile altyordam çağırma (Örnek~4.6).
+\item \texttt{jal}/\texttt{ret} ile altyordam çağırma (Örnek~\ref{orn:altyordam-cagirma}).
 \end{itemize}
 
-\emph{Başarım çözümlemesi:} ``ey edip adanada pide ye'' dizgisi 23 karakter içerir (boşluklar dahil). Önce dizgi sonunu bulan döngü, sonlandırıcı sıfır dahil 24 \texttt{lb} yürütür (her karakter için \texttt{lb}, \texttt{beqz}, \texttt{addi}, \texttt{j}). Ardından palindrom karşılaştırmasında her adımda sol/sağ karakter okuması ve boşluk atlama döngüleri çalışır. Kodu adım adım izlediğimizde \texttt{palindrom\_mu} toplam $\sim$237 devingen buyruk yürütür ve bunların $\sim$64'ü bellek erişimidir (\texttt{lb}). Bu, bellek erişim oranının \%27'ye ulaştığı anlamına gelir. Önceki örneklerimizde bu oran en fazla \%16 idi. Her \texttt{lb} 2 çevrim, geri kalan buyruklar 1 çevrim alırsa BBÇ~$\approx (173 \times 1 + 64 \times 2) / 237 \approx 1{,}27$ olur. Karakter dizisi işleme, doğası gereği yoğun bellek erişimi gerektirir; bu nedenle önbellek başarımı (Bölüm~\ref{chap:bellek}) bu tür programlar için kritik öneme sahiptir.
+\emph{Başarım çözümlemesi:} ``ey edip adanada pide ye'' dizgisi 23 karakter içerir (boşluklar dahil). Önce dizgi sonunu bulan döngü, sonlandırıcı sıfır dahil 24 \texttt{lb} yürütür (her karakter için \texttt{lb}, \texttt{beqz}, \texttt{addi}, \texttt{j}). Ardından palindrom karşılaştırmasında her adımda sol/sağ karakter okuması ve boşluk atlama döngüleri çalışır. Kodu adım adım izlediğimizde \texttt{palindrom\_mu} toplam 247 devingen buyruk yürütür ve bunların 66'sı bellek erişimidir (\texttt{lb}). Bu, bellek erişim oranının \%27'ye ulaştığı anlamına gelir. Her \texttt{lb} 2 çevrim, geri kalan buyruklar 1 çevrim alırsa BBÇ~$= (181 \times 1 + 66 \times 2) / 247 \approx 1{,}27$ olur. Karakter dizisi işleme, doğası gereği yoğun bellek erişimi gerektirir; bu nedenle önbellek başarımı (Bölüm~\ref{chap:bellek}) bu tür programlar için kritik öneme sahiptir.
 \end{ornek}
 
 
-Şimdiye kadar diziler ve karakter dizileri ile çalıştık. Her ikisinde de elemanlar aynı türdendir. Ancak gerçek programlarda farklı türdeki verileri bir arada tutmak gerekir: bir öğrencinin adı (karakter dizisi), numarası (tam sayı) ve notu (kayan nokta) gibi. C dilindeki yapılar (\texttt{struct}) bu ihtiyacı karşılar; çevirici dilde ise bu, bellekteki uzaklıkları elle hesaplamak anlamına gelir.
+Şimdiye kadar diziler ve karakter dizileri ile çalıştık. Her ikisinde de elemanlar aynı türdendir. Ancak gerçek programlarda farklı türdeki verileri bir arada tutmak gerekir: bir öğrencinin adı (karakter dizisi), numarası (tam sayı) ve notu (kayan nokta) gibi. C dilindeki yapılar (\texttt{struct}) bu gereksinimi karşılar; çevirici dilde ise bu, bellekteki eklentileri elle hesaplamak anlamına gelir.
 
 \subsection{Yapılar ve Bellek Düzeni}
 \label{subsec:yapilar}
@@ -1143,19 +1133,20 @@ Bu program, önceki örneklerde öğrendiğimiz kavramları bir araya getirir:
 
 C dilindeki yapılar (\texttt{struct}), farklı türdeki verileri bir arada tutan bileşik veri türleridir. Çevirici dilde yapılarla çalışmak, bellekteki veri düzenini ve hizalama\index{hizalama}\index{alignment|see{hizalama}} kurallarını anlamayı gerektirir.
 
-\begin{ornek}[4.12]
+\begin{ornek}
 \label{orn:struct}
 Aşağıdaki C yapısının bellekteki düzenini gösterin ve alanlarına erişen RISC-V kodu yazın:
 
 \begin{lstlisting}[language=C, style=alistirma-kod]
 struct Ogrenci {
-    int numara;       // 4 bayt, uzaklık 0
-    int not_ort;      // 4 bayt, uzaklık 4
-    char sinif;       // 1 bayt, uzaklık 8
+    int numara;       // 4 bayt, eklenti 0
+    int not_ort;      // 4 bayt, eklenti 4
+    char sinif;       // 1 bayt, eklenti 8
 };
 \end{lstlisting}
 
-\textbf{Çözüm:} Bu yapı bellekte ardışık olarak yerleştirilir. Derleyici hizalama dolgusu ekleyebilir, ancak burada alanlar zaten doğal sınırlarına hizalıdır:
+\cozum
+Bu yapı bellekte ardışık olarak yerleştirilir. Alanlar doğal sınırlarına hizalıdır. Derleyici yapının toplam boyutunu 4'ün katına tamamlamak için sona 3 baytlık dolgu ekler:
 
 \begin{center}
 \small
@@ -1184,7 +1175,7 @@ li   t3, 85
 sw   t3, 4(a0)           # ogrenci.not\_ort = 85
 \end{lstlisting}
 
-Yapı alanlarına erişimde anahtar nokta, her alanın yapı başlangıcından itibaren sabit bir uzaklıkta (\emph{offset}) bulunmasıdır. Derleyici bu uzaklıkları derleme zamanında hesaplar. Alanların bellekteki yerleşimi ve hizalama dolgusu\index{dolgu (padding)}\index{padding|see{dolgu (padding)}} Şekil~\ref{fig:yapi-yerlesim}'de görülmektedir.
+Yapı alanlarına erişimde anahtar nokta, her alanın yapı başlangıcına göre sabit bir eklentisinin (\emph{offset}) olmasıdır. Derleyici bu eklentileri derleme zamanında hesaplar. Alanların bellekteki yerleşimi ve hizalama dolgusu\index{dolgu (padding)}\index{padding|see{dolgu (padding)}} Şekil~\ref{fig:yapi-yerlesim}'da görülmektedir.
 \end{ornek}
 
 \begin{figure}[htbp]
@@ -1222,11 +1213,12 @@ Yapı alanlarına erişimde anahtar nokta, her alanın yapı başlangıcından i
 
 Bağlı listeler, her düğümün bir veri ve bir sonraki düğümün adresini tutan işaretçi içerdiği dinamik veri yapılarıdır. Çevirici dilde bağlı liste üzerinde gezinmek, işaretçi aritmetiğini anlamak için değerli bir alıştırmadır.
 
-\begin{ornek}[4.13]
+\begin{ornek}
 \label{orn:bagli-liste}
-Her düğümü \texttt{\{int deger, dugum* sonraki\}} biçiminde olan bir bağlı listedeki elemanların toplamını hesaplayan fonksiyonu RISC-V çevirici dilinde yazın.
+Her düğümü \texttt{\{int deger, dugum* sonraki\}} biçiminde olan bir bağlı listedeki elemanların toplamını hesaplayan işlevi RISC-V çevirici dilinde yazın.
 
-\textbf{Çözüm:} Her düğüm 8 bayttır: ilk 4 bayt \texttt{deger}, sonraki 4 bayt \texttt{sonraki} işaretçisi. Son düğümün \texttt{sonraki} alanı 0'dır (\texttt{NULL}).
+\cozum
+Her düğüm 8 bayttır: ilk 4 bayt \texttt{deger}, sonraki 4 bayt \texttt{sonraki} işaretçisi. Son düğümün \texttt{sonraki} alanı 0'dır (\texttt{NULL}).
 
 \begin{lstlisting}[style=riscv]
 # liste\_toplam: a0 = ilk düğümün adresi
@@ -1244,7 +1236,7 @@ liste_son:
     ret
 \end{lstlisting}
 
-Bu programda her yinelemede iki \texttt{lw} buyruğu kullanılır: biri düğümün değerini okur, diğeri bir sonraki düğümün adresini okur. \texttt{lw a0, 4(a0)} satırı, işaretçinin kendisini günceller; bu, C'deki \texttt{p = p->sonraki} ifadesinin doğrudan karşılığıdır. Düğümlerin bellekteki görünümü Şekil~\ref{fig:bagli-liste}'te gösterilmiştir.
+Bu programda her yinelemede iki \texttt{lw} buyruğu kullanılır: biri düğümün değerini okur, öteki bir sonraki düğümün adresini okur. \texttt{lw a0, 4(a0)} satırı, işaretçinin kendisini günceller; bu, C'deki \texttt{p = p->sonraki} ifadesinin doğrudan karşılığıdır. Düğümlerin bellekteki görünümü Şekil~\ref{fig:bagli-liste}'da gösterilmiştir.
 \end{ornek}
 
 \begin{figure}[H]
@@ -1290,8 +1282,8 @@ Bu programda her yinelemede iki \texttt{lw} buyruğu kullanılır: biri düğüm
 \label{fig:bagli-liste}
 \end{figure}
 
-\begin{bilginot}[Öbek ve Yığıt: İki Farklı Kavram]
-Türkçede ``yığın'' sözcüğü hem \emph{heap} (dinamik bellek havuzu) hem de \emph{stack} (yığıt) için kullanılabildiğinden karışıklığa yol açar. Bu kitapta bu karışıklığı önlemek için \emph{stack} karşılığı olarak ``yığıt'', \emph{heap} karşılığı olarak ``öbek'' kullanılmaktadır (Şekil~\ref{fig:bellek-duzeni}'teki bellek düzeninde de öbek bu adla gösterilmiştir). Bağlı liste düğümleri uygulamada genellikle öbek (\emph{heap}) üzerinde dinamik olarak oluşturulur.
+\begin{bilginot}[Yığın ve Yığıt: İki Farklı Kavram]
+Yığın ile yığıt birbirine benzeyen iki sözcüktür, ancak iki ayrı bellek alanını adlandırır. Bu kitapta \emph{stack} karşılığı olarak ``yığıt'', \emph{heap} karşılığı olarak ``yığın'' kullanılmaktadır (Şekil~\ref{fig:bellek-duzeni}'daki bellek düzeninde de bu adlarla gösterilmiştir). Bağlı liste düğümleri uygulamada genellikle yığın (\emph{heap}) üzerinde dinamik olarak oluşturulur.
 \end{bilginot}
 
 
@@ -1299,13 +1291,14 @@ Türkçede ``yığın'' sözcüğü hem \emph{heap} (dinamik bellek havuzu) hem 
 \label{subsec:ozyineleme}
 \index{özyineleme}\index{recursion|see{özyineleme}}
 
-Önceki örneklerdeki tüm fonksiyonlar yinelemeli (\emph{iterative}) idi. Döngüler kullanarak çalışıyorlardı. Ancak bazı problemler, fonksiyonun kendisini çağırmasıyla daha doğal biçimde ifade edilebilir. Bu tekniğe \emph{özyineleme} (\emph{recursion}) denir. Bölüm~\ref{chap:buyruk-kumesi}'te yığıt çerçevesinin nasıl oluşturulduğunu gördük. Özyinelemede her çağrı yeni bir yığıt çerçevesi\index{yığıt çerçevesi}\index{stack frame|see{yığıt çerçevesi}} oluşturur. Bu nedenle özyinelemeli fonksiyonlar, yığıt yönetimini anlamak için ideal bir çalışma alanıdır.
+Önceki örneklerdeki tüm işlevler yinelemeli (\emph{iterative}) idi. Döngüler kullanarak çalışıyorlardı. Ancak bazı problemler, işlevin kendisini çağırmasıyla daha doğal biçimde ifade edilebilir. Bu tekniğe \emph{özyineleme} (\emph{recursion}) denir. Bölüm~\ref{chap:buyruk-kumesi}'te yığıt çerçevesinin nasıl oluşturulduğunu gördük. Özyinelemede her çağrı yeni bir yığıt çerçevesi\index{yığıt çerçevesi}\index{stack frame|see{yığıt çerçevesi}} oluşturur. Bu nedenle özyinelemeli işlevler, yığıt yönetimini anlamak için ideal bir çalışma alanıdır.
 
-\begin{ornek}[4.14]
+\begin{ornek}
 \label{orn:fibonacci}
-$n$'inci Fibonacci\index{Fibonacci} sayısını özyinelemeli olarak hesaplayan bir RISC-V fonksiyonu yazın. $F(0) = 0$, $F(1) = 1$, $F(n) = F(n-1) + F(n-2)$.
+$n$'inci Fibonacci\index{Fibonacci} sayısını özyinelemeli olarak hesaplayan bir RISC-V işlevi yazın. $F(0) = 0$, $F(1) = 1$, $F(n) = F(n-1) + F(n-2)$.
 
-\textbf{Çözüm:} Önce C dilindeki karşılığı:
+\cozum
+Önce C dilindeki karşılığı:
 
 \begin{lstlisting}[language=C, style=alistirma-kod]
 int fibonacci(int n) {
@@ -1325,7 +1318,7 @@ fibonacci:
     ble  a0, t0, fib_taban
 
     # Yığıt çerçevesi: ra, s0, s1 sakla
-    addi sp, sp, -12
+    addi sp, sp, -16
     sw   ra, 8(sp)
     sw   s0, 4(sp)
     sw   s1, 0(sp)
@@ -1343,7 +1336,7 @@ fibonacci:
     lw   s1, 0(sp)
     lw   s0, 4(sp)
     lw   ra, 8(sp)
-    addi sp, sp, 12
+    addi sp, sp, 16
     ret
 
 fib_taban:
@@ -1352,13 +1345,13 @@ fib_taban:
 
 Bu programda dikkat edilmesi gereken noktalar:
 \begin{itemize}
-\item Her özyinelemeli çağrı öncesinde \texttt{ra}, \texttt{s0} ve \texttt{s1} yığıtta saklanır. Saklanan yazmaçlar (\texttt{s0}--\texttt{s11}) çağrılan tarafın sorumluluğundadır. Fonksiyon bu yazmaçları bozmamalıdır.
+\item Her özyinelemeli çağrı öncesinde \texttt{ra}, \texttt{s0} ve \texttt{s1} yığıtta saklanır. Saklanan yazmaçlar (\texttt{s0}--\texttt{s11}) çağrılan tarafın sorumluluğundadır. İşlev bu yazmaçları bozmamalıdır.
 \item İlk \texttt{jal fibonacci} çağrısı \texttt{a0}'daki sonucu döndürür. Bu sonuç \texttt{s1}'e kopyalanır çünkü ikinci çağrı \texttt{a0}'yı değiştirecektir.
 \item Taban durumunda yığıt çerçevesi oluşturulmaz; bu, gereksiz bellek erişimini önler.
-\item $n = 5$ için bu fonksiyon kendini 15 kez çağırır ve yığıtta en fazla 4 çerçeve (48 bayt) birikir. Taban durumu çerçeve açmadığından derinlik $n-1$'de kalır (Şekil~\ref{fig:fibonacci-agac}). $n$ büyüdükçe çağrı sayısı üstel olarak artar; bu nedenle büyük $n$ değerleri için yinelemeli sürüm tercih edilmelidir.
+\item $n = 5$ için bu işlev kendini 15 kez çağırır ve yığıtta en fazla 4 çerçeve (64 bayt) birikir. Taban durumu çerçeve açmadığından derinlik $n-1$'de kalır (Şekil~\ref{fig:fibonacci-agac}). $n$ büyüdükçe çağrı sayısı üstel olarak artar; bu nedenle büyük $n$ değerleri için yinelemeli sürüm tercih edilmelidir.
 \end{itemize}
 
-\emph{Başarım çözümlemesi:} Yaprak olmayan (özyinelemeli) her çağrıda 18 buyruk yürütülür: 2 taban denetimi (\texttt{li}, \texttt{ble}), 4 yığıta yazma (\texttt{addi} + \texttt{sw} $\times 3$), 4 yığıttan okuma (\texttt{lw} $\times 3$ + \texttt{addi}), 2 fonksiyon çağrısı (\texttt{jal} $\times 2$) ve 6 yazmaç işlemi (\texttt{mv} $\times 2$, \texttt{addi} $\times 2$, \texttt{add}, \texttt{ret}). Taban durumundaki çağrılar ise yalnızca 3 buyruk (\texttt{li}, \texttt{ble}, \texttt{ret}) yürütür. $n = 5$ için 15 çağrının 7'si özyinelemeli, 8'i tabandır: toplam $7 \times 18 + 8 \times 3 = 150$ buyruk. Bunların 42'si bellek erişimidir (özyinelemeli çağrı başına 3 \texttt{sw} + 3 \texttt{lw}); bellek buyrukları 2 çevrim alırsa toplam $108 \times 1 + 42 \times 2 = 192$ çevrim, BBÇ $\approx 1{,}28$. Asıl sorun BBÇ değil, çağrı sayısının üstel artışıdır: çağrı sayısı $2F(n{+}1){-}1$ ile büyür, $n = 10$ için 177 çağrı $\approx 1851$ buyruk, $n = 20$ için 21.891 çağrı $\approx 230.000$ buyruk. Yinelemeli sürüm ise $n = 20$ için yalnızca $\sim$120 buyrukla aynı sonucu verir; algoritma seçimi, BBÇ'den çok daha büyük bir başarım etkisi yaratır. Her çağrının yığıtta nasıl birikim oluşturduğu Şekil~\ref{fig:fibonacci-yigit-buyumesi}'da gösterilmiştir.
+\emph{Başarım çözümlemesi:} Taban durumu dışındaki (özyinelemeli) her çağrıda 18 buyruk yürütülür: 2 taban denetimi (\texttt{li}, \texttt{ble}), 4 yığıta yazma (\texttt{addi} + \texttt{sw} $\times 3$), 4 yığıttan okuma (\texttt{lw} $\times 3$ + \texttt{addi}), 2 işlev çağrısı (\texttt{jal} $\times 2$) ve 6 yazmaç işlemi (\texttt{mv} $\times 2$, \texttt{addi} $\times 2$, \texttt{add}, \texttt{ret}). Taban durumundaki çağrılar ise yalnızca 3 buyruk (\texttt{li}, \texttt{ble}, \texttt{ret}) yürütür. $n = 5$ için 15 çağrının 7'si özyinelemeli, 8'i tabandır: toplam $7 \times 18 + 8 \times 3 = 150$ buyruk. Bunların 42'si bellek erişimidir (özyinelemeli çağrı başına 3 \texttt{sw} + 3 \texttt{lw}); bellek buyrukları 2 çevrim alırsa toplam $108 \times 1 + 42 \times 2 = 192$ çevrim, BBÇ $\approx 1{,}28$. Asıl sorun BBÇ değil, çağrı sayısının üstel artışıdır. Çağrı sayısı $2F(n{+}1){-}1$ ile büyür; $n = 10$ için 177 çağrı $\approx 1851$ buyruk, $n = 20$ için 21.891 çağrı $\approx 230.000$ buyruk. Yinelemeli sürüm ise $n = 20$ için yalnızca $\sim$120 buyrukla aynı sonucu verir; algoritma seçimi, BBÇ'den çok daha büyük bir başarım etkisi yaratır. Her çağrının yığıtta nasıl birikim oluşturduğu Şekil~\ref{fig:fibonacci-yigit-buyumesi}'de gösterilmiştir.
 \end{ornek}
 
 \begin{figure}[H]
@@ -1395,12 +1388,13 @@ Bu programda dikkat edilmesi gereken noktalar:
     };
 \end{tikzpicture}%
 }
-\caption[Özyinelemeli Fibonacci çağrı ağacı]{Özyinelemeli Fibonacci çağrı ağacı ($n=5$). Yeşil düğümler taban durumlarıdır ve çerçeve açmaz; toplam 15 çağrının 7'si (taban olmayan çağrılar) yığıtta 12 baytlık birer çerçeve oluşturur.}
+\caption[Özyinelemeli Fibonacci çağrı ağacı]{Özyinelemeli Fibonacci çağrı ağacı ($n=5$). Yeşil düğümler taban durumlarıdır ve çerçeve açmaz; toplam 15 çağrının 7'si (taban olmayan çağrılar) yığıtta 16 baytlık birer çerçeve oluşturur.}
 \label{fig:fibonacci-agac}
 \end{figure}
 
 \begin{figure}[H]
 \centering
+\resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[scale=0.85]
   \pgfmathsetmacro{\cw}{2.8}
   \pgfmathsetmacro{\ch}{0.55}
@@ -1417,7 +1411,7 @@ Bu programda dikkat edilmesi gereken noktalar:
   \node[font=\tiny] at (\cw/2, 0.5*\ch) {ra, s0=4, s1};
   \draw[okstil, thick, sinyalkirmizi] (\cw+0.5, 1*\ch) -- (\cw, 1*\ch);
   \node[font=\tiny\bfseries, text=sinyalkirmizi, anchor=west] at (\cw+0.55, 1*\ch) {SP};
-  \node[font=\tiny, text=gray] at (\cw/2, -0.3*\ch) {12 bayt};
+  \node[font=\tiny, text=gray] at (\cw/2, -0.3*\ch) {16 bayt};
 
   % ---- Aşama 2: fib(4) → fib(3) ----
   \node[font=\scriptsize\bfseries] at (\xb+\cw/2, 2*\ch+0.35) {(b) fib(3)};
@@ -1427,7 +1421,7 @@ Bu programda dikkat edilmesi gereken noktalar:
   \node[font=\tiny] at (\xb+\cw/2, 1.5*\ch) {ra, s0=3, s1};
   \draw[okstil, thick, sinyalkirmizi] (\xb+\cw+0.5, 2*\ch) -- (\xb+\cw, 2*\ch);
   \node[font=\tiny\bfseries, text=sinyalkirmizi, anchor=west] at (\xb+\cw+0.55, 2*\ch) {SP};
-  \node[font=\tiny, text=gray] at (\xb+\cw/2, -0.3*\ch) {24 bayt};
+  \node[font=\tiny, text=gray] at (\xb+\cw/2, -0.3*\ch) {32 bayt};
 
   % ---- Aşama 3: fib(4) → fib(3) → fib(2) ----
   \node[font=\scriptsize\bfseries] at (\xc+\cw/2, 3*\ch+0.35) {(c) fib(2)};
@@ -1439,21 +1433,22 @@ Bu programda dikkat edilmesi gereken noktalar:
   \node[font=\tiny] at (\xc+\cw/2, 2.5*\ch) {ra, s0=2, s1};
   \draw[okstil, thick, sinyalkirmizi] (\xc+\cw+0.5, 3*\ch) -- (\xc+\cw, 3*\ch);
   \node[font=\tiny\bfseries, text=sinyalkirmizi, anchor=west] at (\xc+\cw+0.55, 3*\ch) {SP};
-  \node[font=\tiny, text=gray] at (\xc+\cw/2, -0.3*\ch) {36 bayt};
+  \node[font=\tiny, text=gray] at (\xc+\cw/2, -0.3*\ch) {48 bayt};
 
-  % ---- Aşama 4: en derin nokta fib(1) — taban durumu ----
-  \node[font=\scriptsize\bfseries] at (\xd+\cw/2, 4*\ch+0.35) {(d) fib(1)};
+  % ---- Aşama 4: en derin nokta fib(1) — taban durumu, çerçeve açmaz ----
+  \node[font=\scriptsize\bfseries] at (\xd+\cw/2, 4.35*\ch+0.35) {(d) fib(1)};
   \draw[thick, fill=blokgri-acik] (\xd, 0) rectangle (\xd+\cw, 1*\ch);
   \node[font=\tiny, text=gray] at (\xd+\cw/2, 0.5*\ch) {fib(4): ra, s0, s1};
   \draw[thick, fill=blokgri-acik] (\xd, 1*\ch) rectangle (\xd+\cw, 2*\ch);
   \node[font=\tiny, text=gray] at (\xd+\cw/2, 1.5*\ch) {fib(3): ra, s0, s1};
   \draw[thick, fill=blokgri-acik] (\xd, 2*\ch) rectangle (\xd+\cw, 3*\ch);
   \node[font=\tiny, text=gray] at (\xd+\cw/2, 2.5*\ch) {fib(2): ra, s0, s1};
-  \draw[thick, fill=blokyesil] (\xd, 3*\ch) rectangle (\xd+\cw, 4*\ch);
-  \node[font=\tiny] at (\xd+\cw/2, 3.5*\ch) {fib(1): taban $\rightarrow$ dön};
-  \draw[okstil, thick, sinyalkirmizi] (\xd+\cw+0.5, 4*\ch) -- (\xd+\cw, 4*\ch);
-  \node[font=\tiny\bfseries, text=sinyalkirmizi, anchor=west] at (\xd+\cw+0.55, 4*\ch) {SP};
-  \node[font=\tiny, text=gray] at (\xd+\cw/2, -0.3*\ch) {36 + 0 bayt};
+  % taban durumu yığıtın dışında, kesikli çerçeveyle
+  \draw[thick, dashed, fill=blokyesil] (\xd, 3.35*\ch) rectangle (\xd+\cw, 4.35*\ch);
+  \node[font=\tiny] at (\xd+\cw/2, 3.85*\ch) {fib(1): çerçeve açmaz};
+  \draw[okstil, thick, sinyalkirmizi] (\xd+\cw+0.5, 3*\ch) -- (\xd+\cw, 3*\ch);
+  \node[font=\tiny\bfseries, text=sinyalkirmizi, anchor=west] at (\xd+\cw+0.55, 3*\ch) {SP};
+  \node[font=\tiny, text=gray] at (\xd+\cw/2, -0.3*\ch) {48 bayt};
 
   % ---- Sol kenar: adres yönü ve yığıt tepesi ----
   \draw[->, thick, gray] (-1.5, 3.5*\ch) -- (-1.5, 0.5*\ch)
@@ -1462,28 +1457,28 @@ Bu programda dikkat edilmesi gereken noktalar:
   \node[font=\scriptsize, text=gray, anchor=east] at (-1.2, -0.3*\ch) {Yüksek adres};
   \draw[okstil, thick] (-0.3, 0) -- (-0.3, 4*\ch)
         node[above, font=\scriptsize, align=center] {Yığıt\\tepesi};
-\end{tikzpicture}
-\caption[Özyinelemeli Fibonacci yığıt büyümesi]{Özyinelemeli Fibonacci çağrısında yığıt çerçevelerinin birikmesi ($n=4$). Her özyinelemeli çağrı yığıtın tepesine 12 baytlık bir çerçeve (ra, s0, s1) ekler. En derin noktada (d) üç çerçeve birikmiştir; taban durumu (fib(1)) çerçeve oluşturmadan döner. Yığıt derinliği $n-1$'e ulaşır.}
+\end{tikzpicture}%
+}
+\caption[Özyinelemeli Fibonacci yığıt büyümesi]{Özyinelemeli Fibonacci çağrısında yığıt çerçevelerinin birikmesi ($n=4$). Her özyinelemeli çağrı yığıtın tepesine 16 baytlık bir çerçeve (ra, s0, s1) ekler. En derin noktada (d) üç çerçeve birikmiştir; taban durumu (fib(1)) çerçeve oluşturmadan döner. Yığıt derinliği $n-1$'e ulaşır.}
 \label{fig:fibonacci-yigit-buyumesi}
 \end{figure}
 
 \begin{bilginot}[Kuyruk Özyineleme Eniyilemesi]
-Bir fonksiyonun son işlemi özyinelemeli çağrı ise buna \emph{kuyruk özyineleme} (\emph{tail recursion}) denir. Derleyici bu durumu algıladığında özyinelemeyi döngüye dönüştürebilir ve yığıt çerçevesi oluşturma gereğini ortadan kaldırır. Yukarıdaki Fibonacci fonksiyonu kuyruk özyinelemeli \emph{değildir} çünkü son işlem \texttt{add} (toplama) buyruğudur, çağrı değil. Ancak bir biriktirici parametresi eklenerek kuyruk özyinelemeli biçime dönüştürülebilir.
+Bir işlevin son işlemi özyinelemeli çağrı ise buna \emph{kuyruk özyineleme} (\emph{tail recursion}) denir. Derleyici bu durumu algıladığında özyinelemeyi döngüye dönüştürebilir ve yığıt çerçevesi oluşturma gereğini ortadan kaldırır. Yukarıdaki Fibonacci işlevi kuyruk özyinelemeli \emph{değildir} çünkü son işlem \texttt{add} (toplama) buyruğudur, çağrı değil. Ancak bir biriktirici parametresi eklenerek kuyruk özyinelemeli biçime dönüştürülebilir.
 \end{bilginot}
 
 
-\subsection{Çok Fonksiyonlu Programlar}
+\subsection{Birden Çok İşlevden Oluşan Programlar}
 \label{subsec:cok-fonksiyonlu}
-\index{çok fonksiyonlu program}
+\index{birden çok işlevden oluşan program}
 
-Fibonacci örneğinde bir fonksiyonun kendisini çağırdığını gördük. Gerçek programlarda ise farklı fonksiyonlar birbirini çağırarak bir iş akışı oluşturur. Bu durumda Örnek~4.6'da öğrendiğimiz yaprak/yaprak olmayan ayrımı kritik hale gelir. Hangi fonksiyon \texttt{ra}'yı saklamalı, hangi yazmaçlar korunmalı? Şimdi bu soruları somut bir örnekle yanıtlayalım.
+Fibonacci örneğinde bir işlevin kendisini çağırdığını gördük. Gerçek programlarda ise farklı işlevler birbirini çağırarak bir iş akışı oluşturur. Bu durumda Örnek~\ref{orn:altyordam-cagirma}'da öğrendiğimiz çağrı yapan ve çağrı yapmayan işlev ayrımı kritik hâle gelir. Hangi işlev \texttt{ra}'yı saklamalı, hangi yazmaçlar korunmalı? Şimdi bu soruları somut bir örnekle yanıtlayalım.
 
-\begin{ornek}[4.15]
+\begin{ornek}
 \label{orn:cok-fonksiyon}
-Bellekteki bir dizinin en büyük ve en küçük elemanını bulan, ardından bunların farkını hesaplayan bir program yazın. Program üç fonksiyondan oluşsun: \texttt{en\_buyuk}, \texttt{en\_kucuk} ve \texttt{main}.
+Bellekteki bir dizinin en büyük ve en küçük elemanını bulan, ardından bunların farkını hesaplayan bir program yazın. Program üç işlevden oluşsun: \texttt{en\_buyuk}, \texttt{en\_kucuk} ve \texttt{main}.
 
-\textbf{Çözüm:}
-
+\cozum
 \begin{lstlisting}[style=riscv]
 .data
 dizi:    .word  12, 5, 23, 7, 18, 3, 15
@@ -1493,7 +1488,7 @@ sonuc:   .word  0
 .text
 .globl main
 main:
-    addi sp, sp, -8
+    addi sp, sp, -16
     sw   ra, 4(sp)
     sw   s0, 0(sp)            # s0 saklanan yazmaç, korunmalı
 
@@ -1512,7 +1507,7 @@ main:
 
     lw   s0, 0(sp)            # s0'ı geri yükle
     lw   ra, 4(sp)
-    addi sp, sp, 8
+    addi sp, sp, 16
     li   a7, 10
     ecall
 
@@ -1555,17 +1550,17 @@ ek_son:
     ret
 \end{lstlisting}
 
-Bu programda \texttt{main} fonksiyonu sırasıyla \texttt{en\_buyuk} ve \texttt{en\_kucuk} fonksiyonlarını çağırır. Dikkat edilmesi gereken noktalar:
+Bu programda \texttt{main} işlevi sırasıyla \texttt{en\_buyuk} ve \texttt{en\_kucuk} işlevlerini çağırır. Dikkat edilmesi gereken noktalar:
 \begin{itemize}
-\item \texttt{main} fonksiyonu başka fonksiyonları çağırdığı için \texttt{ra}'yı ve kullandığı saklanan yazmaç \texttt{s0}'ı yığıtta saklar. Eğer \texttt{main} yaprak fonksiyon olsaydı (başka fonksiyon çağırmayan) \texttt{ra}'yı saklamak gerekli olmazdı.
-\item \texttt{en\_buyuk} fonksiyonunun sonucu \texttt{s0}'a kopyalanır. Bu bir saklanan yazmaç olduğu için \texttt{en\_kucuk} çağrısı sırasında korunacaktır. Geçici yazmaç (\texttt{t0}--\texttt{t6}) kullanılsaydı, \texttt{en\_kucuk} fonksiyonu bu değeri bozabilirdi.
-\item Her iki alt fonksiyon yalnızca geçici yazmaçlar kullandığı ve başka fonksiyon çağırmadığı için (yaprak fonksiyonlar) yığıt çerçevesi oluşturmazlar.
+\item \texttt{main} işlevi başka işlevleri çağırdığı için \texttt{ra}'yı ve kullandığı saklanan yazmaç \texttt{s0}'ı yığıtta saklar. \texttt{main} çağrı yapmayan bir işlev olsaydı \texttt{ra}'yı saklamak gerekmezdi.
+\item \texttt{en\_buyuk} işlevinin sonucu \texttt{s0}'a kopyalanır. Bu bir saklanan yazmaç olduğu için \texttt{en\_kucuk} çağrısı sırasında korunacaktır. Geçici yazmaç (\texttt{t0}--\texttt{t6}) kullanılsaydı, \texttt{en\_kucuk} işlevi bu değeri bozabilirdi.
+\item Her iki alt işlev yalnızca geçici yazmaçlar kullandığı ve başka işlev çağırmadığı için yığıt çerçevesi oluşturmazlar.
 \end{itemize}
 
-\emph{Başarım çözümlemesi:} Bu programda \texttt{main} 18 buyruk yürütür. \texttt{en\_buyuk} ve \texttt{en\_kucuk} ise her biri yaklaşık $6n + 2$ buyruk yürütür ($n$ = dizi boyutu, kesin sayı dizi içeriğine göre biraz değişir). $n = 7$ için toplam: $18 + 2 \times (6 \times 7 + 2) \approx 106$ buyruk. Her döngü gövdesinde 1 bellek erişimi (\texttt{lw}) ve 1 dallanma vardır. \texttt{main}'de ise \texttt{ra} ve \texttt{s0}'ı saklayıp geri yüklemek için 4 yığıt erişimi (\texttt{sw} $\times 2$, \texttt{lw} $\times 2$) bulunur. Toplam $\sim$21 bellek erişimi 2 çevrim, kalan $\sim$85 buyruk 1 çevrim alırsa toplam $85 + 42 \approx 127$ çevrim, BBÇ $\approx 1{,}20$. Dikkat edilmesi gereken bir nokta var. Yaprak fonksiyonlar (\texttt{en\_buyuk}, \texttt{en\_kucuk}) yığıt çerçevesi oluşturmadığı için içlerindeki bellek erişimi yalnızca dizi okumalarıyla sınırlıdır. Yaprak olmayan \texttt{main} ise \texttt{ra} ve \texttt{s0}'ı koruma zorunluluğu nedeniyle fazladan 4 bellek erişimi gerektirir; bu, çağrı düzeninin somut maliyetidir.
+\emph{Başarım çözümlemesi:} \texttt{main} kaynak metninde 18 satır görünse de üç \texttt{la} sözde buyruğu ve etiketle adreslenen iki \texttt{lw} ikişer gerçek buyruğa açıldığı için 23 gerçek buyruk yürütür. \texttt{en\_buyuk} ve \texttt{en\_kucuk} işlevlerinin döngü gövdesi Örnek~\ref{orn:dogrusal-arama}'deki doğrusal aramanınkiyle aynı yapıdadır ve 7 buyruktan oluşur (\texttt{bge}, \texttt{slli}, \texttt{add}, \texttt{lw}, \texttt{ble} ya da \texttt{bge}, \texttt{addi}, \texttt{j}). Döngü $n-1$ kez yinelenir; giriş 2, çıkış 3 buyruk ekler. Buna göre her işlev $7(n-1) + 5$ buyruğa ek olarak gerçekleşen güncelleme (\texttt{mv}) sayısı kadar buyruk yürütür. $n = 7$ ve verilen dizi için \texttt{en\_buyuk} 48, \texttt{en\_kucuk} 49 buyruk yürütür. Üçünün toplamı $23 + 48 + 49 = 120$ buyruktur. Bunların 21'i bellek erişimidir. \texttt{main}'de \texttt{ra} ile \texttt{s0}'ı saklayıp geri yüklemek için 4 yığıt erişimi (\texttt{sw} $\times 2$, \texttt{lw} $\times 2$), \texttt{boyut} okumaları ile \texttt{sonuc} yazması için 3 erişim, iki işlevin her birinde ise 7'şer dizi okuması vardır. Bellek buyrukları 2, kalan buyruklar 1 çevrim alırsa toplam $99 \times 1 + 21 \times 2 = 141$ çevrim, BBÇ $\approx 1{,}18$ olur. Dikkat edilmesi gereken bir nokta var. Çağrı yapmayan işlevler (\texttt{en\_buyuk}, \texttt{en\_kucuk}) yığıt çerçevesi oluşturmadığı için içlerindeki bellek erişimi yalnızca dizi okumalarıyla sınırlıdır. Çağrı yapan \texttt{main} ise \texttt{ra} ve \texttt{s0}'ı koruma zorunluluğu nedeniyle fazladan 4 bellek erişimi gerektirir; bu, çağrı sözleşmesinin somut maliyetidir.
 \end{ornek}
 
-Bu programdaki çağrı zinciri, argümanların ve dönüş değerinin yazmaçlar üzerinden nasıl aktığını gösterir (Şekil~\ref{fig:cagri-zinciri}). \texttt{main} sırayla iki yaprak fonksiyonu çağırır; her çağrıda dizi adresi ve boyut \texttt{a0}, \texttt{a1} ile geçirilir, sonuç \texttt{a0} ile geri döner. \texttt{main} yaprak olmadığı için \texttt{ra} ve \texttt{s0}'ı yığıtta korur.
+Bu programdaki çağrı zinciri, argümanların ve dönüş değerinin yazmaçlar üzerinden nasıl aktığını gösterir (Şekil~\ref{fig:cagri-zinciri}). \texttt{main} sırayla çağrı yapmayan iki işlevi çağırır; her çağrıda dizi adresi ve boyut \texttt{a0}, \texttt{a1} ile geçirilir, sonuç \texttt{a0} ile geri döner. \texttt{main} çağrı yaptığı için \texttt{ra} ve \texttt{s0}'ı yığıtta korur.
 
 \begin{figure}[htbp]
 \centering
@@ -1573,8 +1568,8 @@ Bu programdaki çağrı zinciri, argümanların ve dönüş değerinin yazmaçla
     fbox/.style={draw, rounded corners=3pt, minimum width=2.9cm, minimum height=1.15cm, font=\small, align=center}
 ]
 \node[fbox, fill=blokmavi]  (main) at (0,0)     {\texttt{main}\\[2pt] \scriptsize \texttt{ra}, \texttt{s0} yığıtta};
-\node[fbox, fill=blokyesil] (eb)   at (6.3,1.75) {\texttt{en\_buyuk}\\[2pt] \scriptsize yaprak fonksiyon};
-\node[fbox, fill=blokyesil] (ek)   at (6.3,-1.75){\texttt{en\_kucuk}\\[2pt] \scriptsize yaprak fonksiyon};
+\node[fbox, fill=blokyesil] (eb)   at (6.3,1.75) {\texttt{en\_buyuk}\\[2pt] \scriptsize çağrı yapmaz};
+\node[fbox, fill=blokyesil] (ek)   at (6.3,-1.75){\texttt{en\_kucuk}\\[2pt] \scriptsize çağrı yapmaz};
 % en_buyuk cagri (1) ve donus (2)
 \draw[okstil, semithick] (1.45,0.35) -- (2.5,0.35) -- (2.5,2.05) -- (4.85,2.05);
 \node[font=\scriptsize, anchor=south] at (3.65,2.1) {1) \texttt{a0}=dizi, \texttt{a1}=boyut};
@@ -1586,13 +1581,13 @@ Bu programdaki çağrı zinciri, argümanların ve dönüş değerinin yazmaçla
 \draw[okstil, semithick, sinyalyesil] (4.85,-1.45) -- (4.0,-1.45) -- (4.0,-0.15) -- (1.45,-0.15);
 \node[font=\scriptsize, anchor=south west, text=sinyalyesil] at (5.0,-1.08) {4) \texttt{a0} = en küçük};
 \end{tikzpicture}
-\caption[Çok fonksiyonlu programda çağrı zinciri]{\texttt{main} fonksiyonunun çağrı zinciri. \texttt{main} önce \texttt{en\_buyuk} (1--2), sonra \texttt{en\_kucuk} (3--4) fonksiyonunu çağırır. Argümanlar \texttt{a0}/\texttt{a1} ile geçirilir, sonuç \texttt{a0} ile döner (yeşil oklar). İki alt fonksiyon yaprak olduğu için yığıt çerçevesi açmaz.}
+\caption[Birden çok işlevli programda çağrı zinciri]{\texttt{main} işlevinin çağrı zinciri. \texttt{main} önce \texttt{en\_buyuk} (1--2), sonra \texttt{en\_kucuk} (3--4) işlevini çağırır. Argümanlar \texttt{a0}/\texttt{a1} ile geçirilir, sonuç \texttt{a0} ile döner (yeşil oklar). İki alt işlev çağrı yapmadığı için yığıt çerçevesi açmaz.}
 \label{fig:cagri-zinciri}
 \end{figure}
 
 
 \begin{tanim}[Tasarım İlkesi 3: Olağan durumu hızlandır \emph{(devam)}]
-Derleyicilerin uyguladığı eniyilemeler bu ilkenin doğrudan yansımasıdır. En sık yürütülen kod yolları (döngü gövdeleri, sık çağrılan fonksiyonlar) için daha az buyruk üreten ve daha az bellek erişimi gerektiren kod üretilir. Programcı da aynı ilkeyi çevirici dil düzeyinde uygulayabilir: seyrek çalışan hata denetimi kodunu döngü dışına taşımak, sık erişilen verileri yazmaçlarda tutmak gibi.
+Derleyicilerin uyguladığı eniyilemeler bu ilkenin doğrudan yansımasıdır. En sık yürütülen kod yolları (döngü gövdeleri, sık çağrılan işlevler) için daha az buyruk üreten ve daha az bellek erişimi gerektiren kod üretilir. Programcı da seyrek çalışan hata denetimi kodunu döngü dışına taşıyarak ve sık erişilen verileri yazmaçlarda tutarak aynı ilkeyi çevirici dil düzeyinde uygulayabilir.
 \end{tanim}
 
 % =====================================================
@@ -1600,7 +1595,7 @@ Derleyicilerin uyguladığı eniyilemeler bu ilkenin doğrudan yansımasıdır. 
 \label{sec:derleme-ciktisi}
 \index{derleyici çıktısı}\index{derleme}
 
-Bir bilgisayar mimarı ya da sistem programcısı için en değerli becerilerden biri, derleyicinin ürettiği çevirici dil kodunu okuyabilmektir. Bu bölümde, GCC derleyicisinin C kodundan ürettiği RISC-V çevirici dil çıktısını inceleyeceğiz. Bir C programının çalıştırılabilir hale gelene kadar geçtiği aşamalar, birbirini izleyen bağımsız araçlardan oluşan bir boru hattıdır (Şekil~\ref{fig:derleme-akisi}): derleyici çevirici dil üretir, çevirici bunu makine koduna çevirir, bağlayıcı nesne dosyalarını birleştirir ve yükleyici programı belleğe yerleştirir.\index{çevirici (assembler)}\index{assembler|see{çevirici (assembler)}}\index{yükleyici}\index{loader|see{yükleyici}}
+Bir bilgisayar mimarı ya da sistem programcısı için en değerli becerilerden biri, derleyicinin ürettiği çevirici dil kodunu okuyabilmektir. Bu bölümde, GCC derleyicisinin C kodundan ürettiği RISC-V çevirici dil çıktısını inceleyeceğiz. Bir C programının çalıştırılabilir hâle gelene kadar geçtiği aşamalar, birbirini izleyen bağımsız araçlardan oluşan bir boru hattıdır (Şekil~\ref{fig:derleme-akisi}): derleyici çevirici dil üretir, çevirici bunu makine koduna çevirir, bağlayıcı nesne dosyalarını birleştirir ve yükleyici programı belleğe yerleştirir.\index{çevirici (assembler)}\index{assembler|see{çevirici (assembler)}}\index{yükleyici}\index{loader|see{yükleyici}}
 
 \begin{figure}[htbp]
 \centering
@@ -1645,11 +1640,11 @@ Bu komut, \texttt{program.s} dosyasını üretir. \texttt{-O0} eniyileme yapılm
 \label{subsec:eniyileme}
 \index{eniyileme}\index{optimization|see{eniyileme}}
 
-Derleyicinin eniyileme seviyesi\index{eniyileme seviyesi}\index{-O0 seviyesi}\index{-O2 seviyesi}, üretilen kodun yapısını köklü biçimde değiştirir. Aşağıdaki basit fonksiyonu farklı seviyelerde derleyerek farkları görelim:
+Derleyicinin eniyileme seviyesi\index{eniyileme seviyesi}\index{-O0 seviyesi}\index{-O2 seviyesi}, üretilen kodun yapısını köklü biçimde değiştirir. Aşağıdaki basit işlevi farklı seviyelerde derleyerek farkları görelim:
 
-\begin{ornek}[4.16]
+\begin{ornek}
 \label{orn:eniyileme}
-Aşağıdaki C fonksiyonunun \texttt{-O0} ve \texttt{-O2} ile derlenen çıktılarını karşılaştırın:
+Aşağıdaki C işlevinin \texttt{-O0} ve \texttt{-O2} ile derlenen çıktılarını karşılaştırın:
 
 \begin{lstlisting}[language=C, style=alistirma-kod]
 int toplam(int dizi[], int n) {
@@ -1660,7 +1655,8 @@ int toplam(int dizi[], int n) {
 }
 \end{lstlisting}
 
-\textbf{Çözüm:} \texttt{-O0} (eniyileme yok) çıktısı; derleyici her değişkeni yığıtta saklar:
+\cozum
+\texttt{-O0} (eniyileme yok) çıktısının sadeleştirilmiş biçimi; derleyici her değişkeni yığıtta saklar:
 
 \begin{lstlisting}[style=riscv]
 # -O0: Her değişken yığıtta, her erişimde lw/sw
@@ -1726,7 +1722,7 @@ son:
 \end{ornek}
 
 \begin{bilginot}[Derleyiciye Güvenmek]
-Çağdaş derleyiciler çoğu durumda insandan daha iyi çevirici dil kodu üretir. Elle çevirici dil yazmanın anlamlı olduğu durumlar sınırlıdır: önyükleme kodu, kesme işleyicileri, çok hassas zamanlama gerektiren gömülü sistemler ve kriptografi gibi alanlarda elle yazılmış kod gerekebilir. Derleyici çıktısını okumak, çevirici dilde programlamaktan çok daha yaygın ve değerli bir beceridir. Derleyicinin ürettiği kodun boru hattıyla nasıl etkileşime girdiğini (dallanma gecikmesi yuvası, yük kullanım gecikmesi gibi kavramları) Bölüm~\ref{chap:boruhatti}'de ele alacağız.
+Çağdaş derleyiciler çoğu durumda insandan daha iyi çevirici dil kodu üretir. Elle çevirici dil yazmanın anlamlı olduğu durumlar sınırlıdır: önyükleme kodu, kesme işleyicileri, çok hassas zamanlama gerektiren gömülü sistemler ve kriptografi gibi alanlarda elle yazılmış kod gerekebilir. Derleyici çıktısını okumak, çevirici dilde programlamaktan çok daha yaygın ve değerli bir beceridir. Derleyicinin ürettiği kodun boru hattıyla nasıl etkileşime girdiğini (dallanma cezası, yükle-kullan sorunu gibi kavramları) Bölüm~\ref{chap:boruhatti}'de ele alacağız.
 \end{bilginot}
 
 
@@ -1756,22 +1752,23 @@ Kuyruk çağrısı eleme & Özyinelemeli çağrıyı döngüye çevirme & Yığ�
 \end{table}
 
 \begin{karsilastirma}[Derleyici Çıktısı: RISC-V, ARM ve x86]
-Aynı C fonksiyonunun farklı mimarilerde derlenmiş çıktıları, BKM tasarım kararlarının etkisini somut biçimde gösterir.
+Aynı C işlevinin farklı mimarilerde derlenmiş çıktıları, BKM tasarım kararlarının etkisini somut biçimde gösterir.
 
 \emph{RISC-V:} Sabit 32 bitlik buyruklar, yükle/sakla mimarisi. Döngü gövdesi genellikle 4--6 buyruktan oluşur. Yazmaç adları açık ve tutarlıdır (\texttt{a0}, \texttt{t0}, \texttt{s0}).
 
-\emph{ARM AArch64:} RISC-V'e çok benzer yapıda (sabit 32 bit buyruk, yükle/sakla). Koşullu yürütme ve bayt ters çevirme gibi ek buyruklar daha yoğun kod üretebilir. Derleyici çıktısında \texttt{ldr}/\texttt{str} ve \texttt{x0}--\texttt{x30} yazmaçları kullanılır.
+\emph{ARM AArch64:} RISC-V'e çok benzer yapıda (sabit 32 bit buyruk, yükle/sakla). Koşullu seçim ve bayt ters çevirme gibi ek buyruklar daha yoğun kod üretebilir. Derleyici çıktısında \texttt{ldr}/\texttt{str} ve \texttt{x0}--\texttt{x30} yazmaçları kullanılır.
 
 \emph{x86-64:} Değişken uzunluklu buyruklar (1--15 bayt). Bellek-yazmaç buyrukları sayesinde ayrı yükleme buyruğu gerekmez. Örneğin \texttt{add eax, [rdi]} tek buyrukla hem bellek okur hem toplar. Ancak bu karmaşıklık çözücü donanımını büyütür.
 
 Her üç mimaride de \texttt{-O2} seviyesinde döngü gövdeleri birbirine oldukça yakın buyruk sayısına sahiptir. Asıl fark buyruk kodlama boyutunda ve çözücü karmaşıklığında ortaya çıkar.
 \end{karsilastirma}
 
-\begin{ornek}[4.17]
+\begin{ornek}
 \label{orn:guc-azaltma}
 Güç azaltma (\emph{strength reduction})\index{güç azaltma}\index{strength reduction|see{güç azaltma}} eniyilemesini bir örnekle gösterin.
 
-\textbf{Çözüm:} Aşağıdaki C kodunda dizi erişimi her yinelemede çarpma gerektirir:
+\cozum
+Aşağıdaki C kodunda dizi erişimi her yinelemede çarpma gerektirir:
 
 \begin{lstlisting}[language=C, style=alistirma-kod]
 for (int i = 0; i < n; i++)
@@ -1804,7 +1801,7 @@ dongu2:
 son2:
 \end{lstlisting}
 
-İkinci sürümde döngü gövdesinde çarpma yoktur. Yalnızca bir \texttt{sw} ve bir \texttt{addi} vardır.
+İkinci sürümde her yinelemede yapılan \texttt{slli} ve \texttt{add} döngünün dışına çıkmıştır. Döngü gövdesi altı buyruktan dörde iner.
 \end{ornek}
 
 
@@ -1821,12 +1818,11 @@ RISC-V mimarisi gömülü sistemlerde giderek yaygınlaşmaktadır. Bu bölümde
 
 Gömülü sistemlerde çevresel aygıtlar (LED, düğme, UART, zamanlayıcı) bellek adres uzayının belirli bölgelerine eşlenir. Bu adreslere yazma ve okuma işlemleri, doğrudan donanımla iletişim kurar. Bu yönteme bellek eşlemeli giriş/çıkış (\emph{Memory-Mapped I/O}, MMIO) denir.
 
-\begin{ornek}[4.18]
+\begin{ornek}
 \label{orn:mmio-led}
 Bellek adresine eşlenmiş bir LED'i yakıp söndüren bir RISC-V programı yazın. LED denetim yazmacı \texttt{0x10012008} adresinde olsun ve 0. bit LED'in durumunu belirlesin.
 
-\textbf{Çözüm:}
-
+\cozum
 \begin{lstlisting}[style=riscv]
 .eqv LED_ADDR, 0x10012008    # LED denetim yazmacı adresi
 
@@ -1854,7 +1850,7 @@ gecikme2:
     j    main                 # başa dön (sürekli yanıp sön)
 \end{lstlisting}
 
-Bu programda \texttt{sw t1, 0(t0)} buyruğu sıradan bir bellek yazma gibi görünür, ancak hedef adres bir donanım yazmacına eşlendiği için yazılan değer doğrudan LED'in durumunu değiştirir. Bu, RISC-V'in (ve genel olarak RISC mimarilerinin) giriş/çıkış felsefesini yansıtır. Ayrı giriş/çıkış buyrukları yerine standart bellek erişim buyrukları kullanılır. Programda iki ayrı gecikme döngüsü bulunur: biri LED'in yanık kaldığı süreyi, diğeri sönük kaldığı süreyi belirler. Tek bir gecikme kullanılsaydı söndürme anlık olur ve göz yanıp sönmeyi algılayamazdı.
+Bu programda \texttt{sw t1, 0(t0)} buyruğu sıradan bir bellek yazma gibi görünür, ancak hedef adres bir donanım yazmacına eşlendiği için yazılan değer doğrudan LED'in durumunu değiştirir. Bu, RISC-V'in (ve genel olarak RISC mimarilerinin) giriş/çıkış felsefesini yansıtır. Ayrı giriş/çıkış buyrukları yerine standart bellek erişim buyrukları kullanılır. Programda iki ayrı gecikme döngüsü bulunur: biri LED'in yanık kaldığı süreyi, öteki sönük kaldığı süreyi belirler. Tek bir gecikme kullanılsaydı söndürme anlık olur ve göz yanıp sönmeyi algılayamazdı.
 \end{ornek}
 
 Gömülü bir sistemde çevre birimleri, adres uzayının belirli bölgelerine eşlenir; bu bölgeye yazma ve okuma doğrudan donanımı sürer (Şekil~\ref{fig:mmio-harita}). Bir bellek haritasında RAM ve ROM/boot bölgelerinin yanı sıra bu çevre birim bölgesi de yer alır. Örneklerimizdeki LED denetim yazmacı \texttt{0x10012008}, UART yazmaçları ise \texttt{0x10013000} ve \texttt{0x10013004} adreslerine eşlenmiştir.
@@ -1892,7 +1888,7 @@ Gömülü bir sistemde çevre birimleri, adres uzayının belirli bölgelerine e
 \label{fig:mmio-harita}
 \end{figure}
 
-\begin{bilginot}[Uçucu Bellek Erişimi ve Derleyici]
+\begin{bilginot}[volatile Niteleyicisi ve Derleyici]
 Bellek eşlemeli giriş/çıkış adreslerine yapılan erişimlerde derleyicinin eniyileme yapması tehlikeli olabilir. Derleyici, aynı adrese yapılan ardışık okuma işlemlerini gereksiz sayarak birini eleyebilir; ancak donanım yazmacının değeri her okumada farklı olabilir (örneğin durum yazmacı). C dilinde bu sorunu önlemek için \texttt{volatile} niteleyicisi\index{volatile niteleyicisi} kullanılır. Çevirici dilde ise tüm bellek erişimleri açık biçimde yazıldığı için bu sorun oluşmaz; ancak derleyici çıktısını okurken \texttt{volatile} erişimlerinin elenmediğini doğrulamak önemlidir.
 \end{bilginot}
 
@@ -1900,14 +1896,13 @@ Bellek eşlemeli giriş/çıkış adreslerine yapılan erişimlerde derleyicinin
 \label{subsec:uart}
 \index{UART}
 
-UART (\emph{Universal Asynchronous Receiver/Transmitter}), gömülü sistemlerde en yaygın seri iletişim arabirimidir. RISC-V tabanlı mikrodenetleyicilerde UART da MMIO ile erişilir.
+UART (\emph{Universal Asynchronous Receiver/Transmitter}), gömülü sistemlerde en yaygın seri iletişim arabirimidir. RISC-V tabanlı mikrodenetleyicilerde UART'a da MMIO ile erişilir.
 
-\begin{ornek}[4.19]
+\begin{ornek}
 \label{orn:uart}
 UART üzerinden bir karakter dizisi gönderen bir RISC-V programı yazın. UART veri yazmacı \texttt{0x10013000} adresinde, durum yazmacı \texttt{0x10013004} adresinde olsun. Durum yazmacının 0.\ biti ``gönderme hazır'' bayrağıdır.
 
-\textbf{Çözüm:}
-
+\cozum
 \begin{lstlisting}[style=riscv]
 .eqv UART_TX,     0x10013000  # UART veri yazmacı
 .eqv UART_STATUS, 0x10013004  # UART durum yazmacı
@@ -1919,7 +1914,7 @@ ileti: .asciz "Merhaba RISC-V!\n"
 .globl main
 main:
     la   a0, ileti            # ileti adresini yükle
-    jal  uart_yazdir          # yazdırma fonksiyonunu çağır
+    jal  uart_yazdir          # yazdırma işlevini çağır
     j    main                 # sürekli tekrarla
 
 # uart\_yazdir: a0 = karakter dizisi adresi
@@ -1940,22 +1935,22 @@ yazdir_son:
     ret
 \end{lstlisting}
 
-Bu programdaki ``meşgul bekleme'' (\emph{busy waiting})\index{meşgul bekleme}\index{busy waiting|see{meşgul bekleme}}\index{yoklama}\index{polling|see{yoklama}} döngüsü (\texttt{bekle} etiketi) gömülü sistemlerde yaygın bir kalıptır. İşlemci, UART'ın önceki karakteri göndermeyi bitirmesini bekler. Daha verimli bir yöntem olarak kesmeler (\emph{interrupts})\index{kesme}\index{interrupt|see{kesme}} kullanılabilir. Bu konu Bölüm~\ref{chap:giris-cikis}'da ele alınacaktır. Meşgul bekleme döngüsünün denetim akışı Şekil~\ref{fig:uart-yoklama}'de gösterilmiştir: durum yazmacı okunur, hazır biti sınanır, hazır değilse tekrar okumaya dönülür, hazırsa veri gönderilir.
+Bu programdaki ``meşgul bekleme'' (\emph{busy waiting})\index{meşgul bekleme}\index{busy waiting|see{meşgul bekleme}}\index{yoklama}\index{polling|see{yoklama}} döngüsü (\texttt{bekle} etiketi) gömülü sistemlerde yaygın bir kalıptır. İşlemci, UART'ın önceki karakteri göndermeyi bitirmesini bekler. Daha verimli bir yöntem olarak kesmeler (\emph{interrupts})\index{kesme}\index{interrupt|see{kesme}} kullanılabilir. Bu konu Bölüm~\ref{chap:giris-cikis}'da ele alınacaktır. Meşgul bekleme döngüsünün denetim akışı Şekil~\ref{fig:uart-yoklama}'da gösterilmiştir: durum yazmacı okunur, hazır biti sınanır, hazır değilse tekrar okumaya dönülür, hazırsa veri gönderilir.
 \end{ornek}
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
 \node[akisislem] (oku)  at (0,3.0)  {Durum yazmacını oku\\ \texttt{lw t3, 0(t1)}};
-\node[akiskarar] (hazir) at (0,1.55) {hazır biti = 1 ?};
-\node[akisislem, fill=blokyesil] (yaz) at (0,0.1) {Veri yazmacına yaz\\ \texttt{sw t2, 0(t0)}};
-\node[akisbaslangic] (sonraki) at (0,-1.15) {Sonraki karakter};
+\node[akiskarar] (hazir) [below=0.5cm of oku] {hazır biti = 1 ?};
+\node[akisislem, fill=blokyesil] (yaz) [below=0.5cm of hazir] {Veri yazmacına yaz\\ \texttt{sw t2, 0(t0)}};
+\node[akisbaslangic] (sonraki) [below=0.5cm of yaz] {Sonraki karakter};
 \draw[akisok] (oku) -- (hazir);
-\draw[akisok, sinyalyesil] (hazir) -- (yaz) node[midway, right, font=\scriptsize] {evet};
+\draw[akisok, sinyalyesil] (hazir) -- (yaz) node[midway, right, font=\scriptsize] {Evet};
 \draw[akisok] (yaz) -- (sonraki);
 % hayir: geri dongu (mesgul bekleme)
-\draw[akisdonus, sinyalkirmizi] (hazir.east) -| (3.5,3.0) -- (oku.east);
-\node[font=\scriptsize, text=sinyalkirmizi, anchor=west] at (3.65,2.25) {hayır (meşgul bekle)};
+\draw[akisdonus, sinyalkirmizi] (hazir.east) -| (2.6,3.0) -- (oku.east);
+\node[font=\scriptsize, text=sinyalkirmizi, anchor=west] at ($(2.75,0 |- oku.east)!0.5!(2.75,0 |- hazir.east)$) {Hayır (meşgul bekle)};
 \end{tikzpicture}
 \caption[UART yoklama döngüsünün denetim akışı]{UART üzerinden karakter gönderirken meşgul bekleme (\emph{busy waiting}) döngüsünün denetim akışı. Durum yazmacının hazır biti sınanır; hazır değilse işlemci okumaya geri döner (kırmızı ok), hazırsa karakter veri yazmacına yazılır (yeşil) ve sonraki karaktere geçilir.}
 \label{fig:uart-yoklama}
@@ -1983,11 +1978,12 @@ Bir programın yürütme süresini öngörmenin en basit yolu, toplam yürütül
 \text{Yürütme süresi} = \text{Buyruk sayısı} \times \text{BBÇ} \times \text{Saat dönem süresi}
 \]
 
-\begin{ornek}[4.20]
+\begin{ornek}
 \label{orn:buyruk-sayimi}
-Örnek~\ref{orn:dogrusal-arama}'deki doğrusal arama fonksiyonu, $n$ elemanlı bir dizide aranan değerin dizide bulunmadığı en kötü durumda kaç buyruk yürütür?
+Örnek~\ref{orn:dogrusal-arama}'deki doğrusal arama işlevi, $n$ elemanlı bir dizide aranan değerin dizide bulunmadığı en kötü durumda kaç buyruk yürütür?
 
-\textbf{Çözüm:} Döngü gövdesindeki buyrukları sayalım:
+\cozum
+Döngü gövdesindeki buyrukları sayalım:
 
 \begin{center}
 \small
@@ -1996,7 +1992,7 @@ Bir programın yürütme süresini öngörmenin en basit yolu, toplam yürütül
 \textbf{Buyruk} & \textbf{Açıklama} & \textbf{Sayı} \\
 \midrule
 \texttt{bge t0, a1, bulunamadi} & sınır denetimi & 1 \\
-\texttt{slli t1, t0, 2} & dizin $\rightarrow$ bayt uzaklığı & 1 \\
+\texttt{slli t1, t0, 2} & dizin $\rightarrow$ bayt eklentisi & 1 \\
 \texttt{add t1, a0, t1} & adres hesaplama & 1 \\
 \texttt{lw t2, 0(t1)} & bellek okuma & 1 \\
 \texttt{beq t2, a2, bulundu} & değer karşılaştırma & 1 \\
@@ -2006,7 +2002,7 @@ Bir programın yürütme süresini öngörmenin en basit yolu, toplam yürütül
 \end{tabular}
 \end{center}
 
-Döngü gövdesi her yinelemede 7 buyruk yürütür. $n$ elemanlı dizide aranan değer bulunamazsa döngü $n$ kez çalışır. Başlangıçtaki \texttt{li} ve sondaki \texttt{li} + \texttt{ret} buyruklarıyla birlikte:
+Döngü gövdesi her yinelemede 7 buyruk yürütür. $n$ elemanlı dizide aranan değer bulunamazsa döngü $n$ kez çalışır. Başlangıçtaki \texttt{li}, döngüden çıkışı sağlayan son \texttt{bge} ve sondaki \texttt{li} + \texttt{ret} buyruklarıyla birlikte:
 
 \[
 \text{Toplam buyruk} = 1 + 7n + 1 + 1 + 1 = 7n + 4
@@ -2021,11 +2017,12 @@ $n = 1000$ için toplamda 7004 buyruk yürütülür. Eğer BBÇ = 1 ve saat sık
 
 Döngü açma (\emph{loop unrolling}), döngü gövdesini birden çok kez tekrarlayarak dallanma buyruğu sayısını azaltan bir eniyileme tekniğidir.
 
-\begin{ornek}[4.21]
+\begin{ornek}
 \label{orn:dongu-acma}
 Aşağıdaki dizi toplama döngüsünü 4 kat açarak (\emph{4-way unroll}) buyruk sayısının nasıl değiştiğini gösterin.
 
-\textbf{Çözüm:} Özgün döngü her yinelemede 1 eleman işler (4 buyruk + 1 dallanma):
+\cozum
+Özgün döngü her yinelemede 1 eleman işler (3 buyruk + 2 dallanma):
 
 \begin{lstlisting}[style=riscv]
 # Özgün: her yinelemede 1 eleman
@@ -2100,11 +2097,12 @@ Açılmış döngüde her 4 eleman için 11 buyruk yürütülür (2 dallanma + 4
 
 Matris işlemleri, bellek erişim kalıplarının başarım üzerindeki etkisini görmek için ideal bir çalışma alanıdır. C dilinde iki boyutlu diziler satır öncelikli (\emph{row-major})\index{satır öncelikli düzen}\index{row-major|see{satır öncelikli düzen}} düzende saklanır: \texttt{A[0][0]}, \texttt{A[0][1]}, \texttt{A[0][2]}, \ldots\ şeklinde ardışık bellek adreslerinde yer alır.
 
-\begin{ornek}[4.22]
+\begin{ornek}
 \label{orn:matris-toplam}
 $4 \times 4$ boyutunda iki matrisin toplamını hesaplayan bir RISC-V programı yazın ve bellek erişim kalıbını çözümleyin.
 
-\textbf{Çözüm:} Matrisler bellekte satır öncelikli düzende, her eleman \texttt{.word} (4 bayt) olarak saklanır. $4 \times 4$ matris $16 \times 4 = 64$ bayt yer kaplar.
+\cozum
+Matrisler bellekte satır öncelikli düzende, her eleman \texttt{.word} (4 bayt) olarak saklanır. $4 \times 4$ matris $16 \times 4 = 64$ bayt yer kaplar.
 
 \begin{lstlisting}[style=riscv]
 # matris\_toplam: a0=A adresi, a1=B adresi, a2=C adresi
@@ -2114,7 +2112,7 @@ matris_toplam:
     li   t1, 0                # sayaç = 0
 mt_dongu:
     bge  t1, t0, mt_son
-    slli t2, t1, 2            # bayt uzaklığı = sayaç * 4
+    slli t2, t1, 2            # bayt eklentisi = sayaç * 4
     add  t3, a0, t2           # \&A[i][j]
     add  t4, a1, t2           # \&B[i][j]
     add  t5, a2, t2           # \&C[i][j]
@@ -2128,7 +2126,7 @@ mt_son:
     ret
 \end{lstlisting}
 
-Bu programda matris erişimi doğrusal (ardışık) olduğu için bellek erişim kalıbı verimlidir. Her yinelemede üç ardışık bellek konumuna erişilir. Matris çarpımında ise durum farklıdır. B matrisinin sütunlarına erişim, her adımda $4 \times 4 = 16$ baytlık sıçramalar gerektirir. Bu düzensiz erişim kalıbı önbellek başarımını olumsuz etkiler. Bu konu Bölüm~\ref{chap:bellek}'de ayrıntılı olarak incelenecektir. İki boyutlu bir matrisin tek boyutlu belleğe satır öncelikli serilmesi ve iki farklı tarama kalıbının erişim adımları Şekil~\ref{fig:matris-yerlesim}'de karşılaştırılmıştır.
+Bu programda matris erişimi doğrusal (ardışık) olduğu için bellek erişim kalıbı verimlidir. Her yinelemede üç matrisin sıradaki birer elemanına erişilir. Matris çarpımında ise durum farklıdır. B matrisinin sütunlarına erişim, her adımda $4 \times 4 = 16$ baytlık sıçramalar gerektirir. Bu sıçramalı erişim kalıbı önbellek başarımını olumsuz etkiler. Bu konu Bölüm~\ref{chap:bellek}'de ayrıntılı olarak incelenecektir. İki boyutlu bir matrisin tek boyutlu belleğe satır öncelikli serilmesi ve iki farklı tarama kalıbının erişim adımları Şekil~\ref{fig:matris-yerlesim}'de karşılaştırılmıştır.
 \end{ornek}
 
 \begin{figure}[htbp]
@@ -2156,13 +2154,13 @@ Bu programda matris erişimi doğrusal (ardışık) olduğu için bellek erişim
 \draw[okstil, semithick, sinyalkirmizi] (0.4,-1.7) to[bend right=22] (4*0.78,-1.7);
 \node[font=\scriptsize, text=sinyalkirmizi, anchor=west] at (3.35,-1.95) {sütun taraması: +16 bayt sıçrama};
 \end{tikzpicture}
-\caption[Matrisin satır öncelikli bellek yerleşimi]{$3 \times 4$ bir matrisin satır öncelikli (\emph{row-major}) düzende tek boyutlu belleğe serilmesi. Aynı satırın elemanları bellekte ardışıktır: satır taraması 4 baytlık küçük adımlarla ilerler (yeşil). Sütun taraması ise her adımda bir satır boyu, \texttt{0x10} (16 bayt), atlar (kırmızı); bu sıçramalı erişim önbellek başarımını düşürür.}
+\caption[Matrisin satır öncelikli bellek yerleşimi]{$3 \times 4$ bir matrisin satır öncelikli (\emph{row-major}) düzende tek boyutlu belleğe serilmesi. Aynı satırın elemanları bellekte ardışık olduğundan satır taraması 4 baytlık küçük adımlarla ilerler (yeşil). Sütun taraması ise her adımda bir satır boyu, \texttt{0x10} (16 bayt), atlar (kırmızı); bu sıçramalı erişim önbellek başarımını düşürür.}
 \label{fig:matris-yerlesim}
 \end{figure}
 
 \begin{bilginot}[Alanda Yerellik ve Zamanda Yerellik]
 \index{alanda yerellik}\index{zamanda yerellik}
-Bellek erişim kalıplarında iki temel yerellik türü vardır. \emph{Alanda yerellik} (\emph{spatial locality}): bir bellek konumuna erişildiyse yakındaki konumlara da yakında erişilme olasılığı yüksektir; matris satır erişimi buna örnektir. \emph{Zamanda yerellik} (\emph{temporal locality}): bir bellek konumuna erişildiyse aynı konuma yakında tekrar erişilme olasılığı yüksektir; döngü sayacı buna örnektir. Önbellek tasarımı bu iki yerellik türünden faydalanır. Bir programın erişim kalıplarını anlamak, başarım eniyilemesinin ilk adımıdır.
+Bellek erişim kalıplarında iki temel yerellik türü vardır. \emph{Alanda yerellik} (\emph{spatial locality}), bir bellek konumuna erişildiğinde yakındaki konumlara da yakın zamanda erişilme olasılığının yüksek olmasıdır; matris satır erişimi buna örnektir. \emph{Zamanda yerellik} (\emph{temporal locality}) ise aynı konuma yakın zamanda yeniden erişilme olasılığının yüksek olmasıdır; döngü sayacı buna örnektir. Önbellek tasarımı bu iki yerellik türünden faydalanır. Bir programın erişim kalıplarını anlamak, başarım eniyilemesinin ilk adımıdır.
 \end{bilginot}
 
 
@@ -2187,19 +2185,19 @@ Bellek erişim kalıplarında iki temel yerellik türü vardır. \emph{Alanda ye
 \toprule
 \textbf{Hata Türü} & \textbf{Belirti} & \textbf{Çözüm} \\
 \midrule
-Yığıt hizalama & \texttt{sp} değeri 4'ün (veya 16'nın) katı değil & \texttt{addi sp, sp, -N} ile N'i doğru hesaplayın \\
-\texttt{ra} kaybı & Fonksiyondan dönüşte yanlış adrese atlanma & İç içe çağrılarda \texttt{ra}'yı yığıtta saklayın \\
+Yığıt hizalama & \texttt{sp} değeri 16'nın katı değil & \texttt{addi sp, sp, -N} ile N'i doğru hesaplayın \\
+\texttt{ra} kaybı & İşlevden dönüşte yanlış adrese atlanma & İç içe çağrılarda \texttt{ra}'yı yığıtta saklayın \\
 Bayt/sözcük karışıklığı & Dizi erişiminde yanlış eleman okunması & Dizin $\times$ eleman boyutu unutulmamalı \\
 İşaret genişletme & \texttt{lb} ile yüklenen $> 127$ değer negatif olur & İşaretsiz veriler için \texttt{lbu} kullanın \\
 Dal uzaklığı & Uzak etikete dallanma başarısız & \texttt{j} veya ters koşul + \texttt{j} birleşimi kullanın \\
-Saklanan yazmaç ihlali & Çağrılan fonksiyon \texttt{s0}--\texttt{s11}'i bozar & Kullanılan \texttt{s} yazmaçlarını yığıtta saklayın \\
+Saklanan yazmaç ihlali & Çağrılan işlev \texttt{s0}--\texttt{s11}'i bozar & Kullanılan \texttt{s} yazmaçlarını yığıtta saklayın \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\begin{ornek}[4.23]
+\begin{ornek}
 \label{orn:hata-ornek}
-Aşağıdaki programdaki hataları bulun ve düzeltin:
+Aşağıdaki programdaki hatayı bulun ve düzeltin:
 
 \begin{lstlisting}[style=riscv]
 # HATALI KOD: Dizi elemanlarını topla
@@ -2208,7 +2206,7 @@ toplam:
     li   t1, 0                # sonuc = 0
 dongu:
     bge  t0, a1, bitti
-    add  t2, a0, t0           # HATA 1: bayt uzaklığı yok!
+    add  t2, a0, t0           # HATA 1: bayt eklentisi yok!
     lw   t3, 0(t2)
     add  t1, t1, t3
     addi t0, t0, 1
@@ -2218,19 +2216,20 @@ bitti:
     ret
 \end{lstlisting}
 
-\textbf{Çözüm:} Hata 1: \texttt{add t2, a0, t0} satırında dizin doğrudan adrese ekleniyor. Her \texttt{.word} 4 bayt olduğu için dizin önce 4 ile çarpılmalı:
+\cozum
+Hata 1: \texttt{add t2, a0, t0} satırında dizin doğrudan adrese ekleniyor. Her \texttt{.word} 4 bayt olduğu için dizin önce 4 ile çarpılmalı:
 
 \begin{lstlisting}[style=riscv]
     slli t2, t0, 2            # t2 = i * 4
     add  t2, a0, t2           # t2 = \&dizi[i]
 \end{lstlisting}
 
-Bu tür bir hata, programın çökmesine veya yanlış bellek konumlarının okunmasına yol açar. Hatanın belirtisi: sonucun beklenenden çok farklı olması ya da hizalama hatası (\emph{misaligned access}) kural dışı durumu.
+Bu tür bir hata, programın çökmesine veya yanlış bellek konumlarının okunmasına yol açar. Hatanın belirtisi, sonucun beklenenden çok farklı olması ya da hizalama hatası (\emph{misaligned access}) kural dışı durumudur.
 \end{ornek}
 
-\begin{ornek}[4.24]
+\begin{ornek}
 \label{orn:hata-ra}
-Aşağıdaki programda hata bulun. Program \texttt{kare} fonksiyonunu çağırıp sonucu yazdırmak istiyor; ancak çalıştırıldığında sonsuz döngüye giriyor.
+Aşağıdaki programda hata bulun. Program \texttt{kare} işlevini çağırıp sonucu yazdırmak istiyor; ancak çalıştırıldığında sonsuz döngüye giriyor. (Programdaki \texttt{mul} buyruğu temel RV32I kümesinde yoktur, M uzantısını gerektirir; bu örnekte kodun kısa kalması için kullanılmıştır.)
 
 \begin{lstlisting}[style=riscv]
 # HATALI KOD: a0'daki sayının karesini yazdır
@@ -2258,19 +2257,20 @@ hesapla:
     ret                        # ra artık yanlış adresi gösterir
 \end{lstlisting}
 
-\textbf{Çözüm:} \texttt{main}, \texttt{jal hesapla} ile \texttt{hesapla} fonksiyonunu çağırır. \texttt{hesapla} yaprak olmayan bir fonksiyondur (başka fonksiyon çağırır), ancak \texttt{ra}'yı yığıtta saklamamıştır. \texttt{main}'in çağrısı \texttt{ra}'ya \texttt{main}'e dönüş adresini yazar; fakat \texttt{hesapla} içindeki \texttt{jal kare} buyruğu \texttt{ra}'nın üzerine yeni bir dönüş adresi yazar ve \texttt{main}'e ait eski değer kaybolur. \texttt{hesapla}'nın \texttt{ret} buyruğu çalıştığında \texttt{ra} artık \texttt{jal kare}'den hemen sonraki buyruğu (\texttt{hesapla}'nın kendi \texttt{ret}'ini) gösterir. Bu da \texttt{ret}'in kendini yeniden yürütmesine ve sonsuz döngüye yol açar.
+\cozum
+\texttt{main}, \texttt{jal hesapla} ile \texttt{hesapla} işlevini çağırır. \texttt{hesapla} çağrı yapan bir işlevdir, ancak \texttt{ra}'yı yığıtta saklamamıştır. \texttt{main}'in çağrısı \texttt{ra}'ya \texttt{main}'e dönüş adresini yazar; fakat \texttt{hesapla} içindeki \texttt{jal kare} buyruğu \texttt{ra}'nın üzerine yeni bir dönüş adresi yazar ve \texttt{main}'e ait eski değer kaybolur. \texttt{hesapla}'nın \texttt{ret} buyruğu çalıştığında \texttt{ra} artık \texttt{jal kare}'den hemen sonraki buyruğu (\texttt{hesapla}'nın kendi \texttt{ret}'ini) gösterir. Bu da \texttt{ret}'in kendini yeniden yürütmesine ve sonsuz döngüye yol açar.
 
 Düzeltilmiş sürüm:
 
 \begin{lstlisting}[style=riscv]
 hesapla:
-    addi sp, sp, -4
+    addi sp, sp, -16
     sw   ra, 0(sp)             # ra'yı sakla
     li   a0, 5
     jal  kare
     # ...
     lw   ra, 0(sp)             # ra'yı geri yükle
-    addi sp, sp, 4
+    addi sp, sp, 16
     ret                        # artık doğru adrese döner
 \end{lstlisting}
 
@@ -2294,8 +2294,8 @@ Hata ayıklama sırasında izlenecek sistematik yaklaşım:
 \begin{enumerate}
 \item Hatanın oluştuğu noktayı daraltmak için programı ikiye bölerek (\emph{binary search}) kesme noktaları koyun.
 \item Her döngü yinelemesinde beklenen ve gerçek yazmaç değerlerini karşılaştırın.
-\item Bellek erişimlerinde adresin doğruluğunu denetleyin; özellikle \texttt{slli} ile çarpma yapılıp yapılmadığını.
-\item Fonksiyon çağrısı ve dönüşlerinde yığıt işaretçisinin (\texttt{sp}) tutarlılığını doğrulayın.
+\item Bellek erişimlerinde adresin doğruluğunu denetleyin; özellikle \texttt{slli} ile çarpma yapılıp yapılmadığına bakın.
+\item İşlev çağrısı ve dönüşlerinde yığıt işaretçisinin (\texttt{sp}) tutarlılığını doğrulayın.
 \end{enumerate}
 
 
@@ -2311,7 +2311,7 @@ RISC-V çevirici dil programlama yalnızca akademik bir alıştırma değildir; 
 RISC-V ekosistemi hızla büyümektedir. Öğrencilerin ve hobi geliştiricilerin kullanabileceği bazı yaygın kartlar:
 
 \begin{itemize}
-\item SiFive HiFive1 Rev B: RV32IMAC çekirdeği, 320~MHz, 16~KB RAM. Gömülü programlama için ideal bir başlangıç kartıdır.
+\item SiFive HiFive1 Rev B: RV32IMAC çekirdeği, 320~MHz, 16~KB RAM. Gömülü programlama için uzun süre başlangıç kartı olarak kullanılmıştır; üretimi durdurulmuş olsa da ikinci elde ve okul laboratuvarlarında hâlâ yaygındır.
 \item Espressif ESP32-C3: RV32IMC çekirdeği, Wi-Fi ve Bluetooth destekli. IoT uygulamaları için yaygın biçimde kullanılır.
 \item StarFive VisionFive~2: RV64GC çekirdeği, 4 çekirdek, 1,5~GHz. Linux çalıştırabilen bir masaüstü düzeyinde karttır.
 \item Milk-V Duo: RV64GCV çekirdeği, düşük maliyetli. Vektör uzantısı desteğiyle yapay zeka uygulamalarına da uygundur.
@@ -2326,13 +2326,13 @@ RISC-V için tam bir yazılım geliştirme araç zinciri\index{araç zinciri}\in
 \item LLVM/Clang: GCC'ye seçenek olarak sunulan açık kaynaklı derleyici. Modüler yapısı sayesinde RISC-V için özel eniyilemeler eklemek daha kolaydır.
 \item GNU Binutils: Çevirici (\texttt{as}), bağlayıcı (\texttt{ld}), nesne dosyası inceleme araçları (\texttt{objdump}, \texttt{readelf}) içerir. \texttt{objdump -d} ile derlenmiş bir programın çevirici dil dökümü alınabilir.
 \item GDB (\texttt{riscv64-unknown-elf-gdb}): Uzaktan hata ayıklama için kullanılır. OpenOCD ile birlikte gerçek donanım üzerinde adım adım yürütme olanağı sağlar.
-\item RARS ve Venus: Bu kitapta kullandığımız benzetimli ortamlar. Kurulum gerektirmeyen, eğitim odaklı araçlardır.
+\item RARS ve Venus: Bu kitapta kullandığımız benzetimli ortamlar. Eğitim odaklı araçlardır. Venus tarayıcıda çalışır, RARS ise yalnızca Java ister.
 \end{itemize}
 
 \begin{karsilastirma}[Gömülü Geliştirme: RISC-V ve ARM]
 ARM, gömülü sistemlerde on yılların deneyimine sahiptir. Cortex-M serisi mikrodenetleyiciler milyarlarca adet satılmıştır. ARM ekosisteminde Keil MDK, IAR Embedded Workbench gibi olgun ticari araçlar ve CMSIS gibi standart donanım soyutlama katmanları bulunur.
 
-RISC-V ekosistemi daha genç olmakla birlikte hızla olgunlaşmaktadır. Açık kaynak olmasının en büyük avantajı, araç zincirinin tamamının ücretsiz ve değiştirilebilir olmasıdır. Üniversiteler ve girişim şirketleri için bu, lisans maliyetlerini sıfıra indirmektedir. Dezavantajı ise kütüphane ve sürücü desteğinin ARM kadar geniş olmamasıdır; ancak bu boşluk her geçen yıl daralmaktadır.
+RISC-V ekosistemi daha genç olmakla birlikte hızla olgunlaşmaktadır. Buyruk kümesinin açık standart olmasının en büyük avantajı, lisans ücreti ödemeden işlemci tasarlanabilmesidir. Üniversiteler ve girişim şirketleri için bu, buyruk kümesi lisans maliyetini sıfıra indirmektedir. Araç zincirinin tamamı da ücretsiz ve değiştirilebilirdir. Dezavantajı ise kütüphane ve sürücü desteğinin ARM kadar geniş olmamasıdır; ancak bu boşluk her geçen yıl daralmaktadır.
 \end{karsilastirma}
 
 
@@ -2340,42 +2340,41 @@ RISC-V ekosistemi daha genç olmakla birlikte hızla olgunlaşmaktadır. Açık 
 \section{Yanılgılar ve Tuzaklar}
 \label{sec:yanilgilar-programlama}
 
-\yanilgi{Sözde buyruk sayısı, programın gerçek maliyetini gösterir}
+\begin{yanilgi}{Sözde buyruk sayısı, programın gerçek maliyetini gösterir}
+Örnek~\ref{orn:bellek-oku-yaz}'de gördüğümüz gibi \texttt{la} sözde buyruğu iki gerçek buyruğa (\texttt{auipc}~+~\texttt{addi}) açılır. 10 sözde buyruktan oluşan bir program aslında 12 gerçek buyruk yürütebilir. Başarım çözümlemesi yaparken her zaman çeviricinin ürettiği gerçek buyrukları saymalıyız. RARS'ta ``Basic'' sütunu bu amaçla kullanılabilir.
+\end{yanilgi}
 
-Örnek~4.2'de gördüğümüz gibi \texttt{la} sözde buyruğu iki gerçek buyruğa (\texttt{auipc}~+~\texttt{addi}) açılır. 10 sözde buyruktan oluşan bir program aslında 12 gerçek buyruk yürütebilir. Başarım çözümlemesi yaparken her zaman çeviricinin ürettiği gerçek buyrukları saymalıyız. RARS'ta ``Basic'' sütunu bu amaçla kullanılabilir.
+\begin{yanilgi}{Daha az buyruk her zaman daha hızlı çalışır}
+Buyruk sayısı tek başına başarımı belirlemez. Bir \texttt{lw} buyruğu önbellek bulamama durumunda yüzlerce çevrim sürebilirken, bir \texttt{add} buyruğu tek çevrimde tamamlanır. Örneklerimizdeki başarım çözümlemelerinde gördük. Bellek erişimi olmayan programda BBÇ~$= 1{,}0$ iken, yalnızca iki \texttt{lw}/\texttt{sw} eklemek BBÇ'yi~$\sim 1{,}2$'ye çıkardı. Başarım çözümlemesi için buyruk sayısının yanında BBÇ ve bellek erişim örüntüsü de göz önünde bulundurulmalıdır.
+\end{yanilgi}
 
-\yanilgi{Daha az buyruk her zaman daha hızlı çalışır}
-
-Buyruk sayısı tek başına başarımı belirlemez. Bir \texttt{lw} buyruğu önbellek bulamama durumunda yüzlerce saat vuruşu sürebilirken, bir \texttt{add} buyruğu tek vuruşta tamamlanır. Örneklerimizdeki başarım çözümlemelerinde gördük. Bellek erişimi olmayan programda BBÇ~$= 1{,}0$ iken, yalnızca iki \texttt{lw}/\texttt{sw} eklemek BBÇ'yi~$\sim 1{,}2$'ye çıkardı. Başarım çözümlemesi için buyruk sayısının yanında BBÇ ve bellek erişim örüntüsü de göz önünde bulundurulmalıdır.
-
-\yanilgi{Çevirici dilde yazmak her zaman daha hızlı kod üretir}
-
+\begin{yanilgi}{Çevirici dilde yazmak her zaman daha hızlı kod üretir}
 Çağdaş derleyiciler çoğu durumda insan programcıdan daha iyi kod üretir. Derleyici yüzlerce eniyileme geçişi uygular, yazmaç atamasını küresel düzeyde yapar ve hedef mikromimariyi dikkate alır. Elle yazılmış çevirici dil kodunun derleyici çıktısından hızlı olması ancak çok özel durumlarda (SIMD buyrukları, donanıma özgü eniyilemeler) mümkündür.
+\end{yanilgi}
 
-\tuzak{Dizi erişiminde eleman boyutunu unutmak}
+\begin{tuzak}{Dizi erişiminde eleman boyutunu unutmak}
+\texttt{.word} dizilerinde dizin $i$'yi adrese eklerken $i \times 4$ yapılmalıdır (\texttt{slli t0, t0, 2}). Bu, çevirici dilde en sık yapılan hatadır ve genellikle programın çökmesine veya anlamsız sonuçlar üretmesine yol açar. Örnek~\ref{orn:dogrusal-arama}'deki doğrusal arama kodunda bu çarpmanın nasıl yapıldığını inceleyebilirsiniz.
+\end{tuzak}
 
-\texttt{.word} dizilerinde dizin $i$'yi adrese eklerken $i \times 4$ yapılmalıdır (\texttt{slli t0, t0, 2}). Bu, çevirici dilde en sık yapılan hatadır ve genellikle programın çökmesine veya anlamsız sonuçlar üretmesine yol açar. Örnek~4.7'deki doğrusal arama kodunda bu çarpmanın nasıl yapıldığını inceleyebilirsiniz.
+\begin{tuzak}{Geçici yazmaçların işlev çağrıları arasında korunacağını varsaymak}
+Örnek~\ref{orn:altyordam-cagirma}'da gördüğümüz gibi, çağrı yapmayan \texttt{topla} işlevi yalnızca argüman yazmaçlarını kullandığı için yığıt çerçevesi oluşturması gerekmez. Ancak Örnek~\ref{orn:cok-fonksiyon}'te \texttt{main} işlevi \texttt{en\_buyuk}'un sonucunu bir sonraki çağrıya kadar korumak için \texttt{s0}'a (saklanan yazmaç) kopyalamak zorundadır. \texttt{t0}--\texttt{t6} geçici yazmaçları çağrılan işlev tarafından serbestçe değiştirilebilir; bu nedenle işlev çağrıları arasında korunması gereken değerler ya yığıta ya da \texttt{s0}--\texttt{s11} yazmaçlarına taşınmalıdır.
+\end{tuzak}
 
-\tuzak{Geçici yazmaçların fonksiyon çağrıları arasında korunacağını varsaymak}
+\begin{tuzak}{Yığıt işaretçisini geri döndürmeyi unutmak}
+Örnek~\ref{orn:yigit-temel}'teki yazmaç izleme tablosunda gördüğümüz gibi, her \texttt{addi sp, sp, -N} için karşılık gelen bir \texttt{addi sp, sp, +N} bulunmalıdır. Bu eşleşme bozulursa yığıt sürekli büyür ve sonunda yığıt taşmasına (\emph{stack overflow}) yol açar. Özellikle özyinelemeli işlevlerde (Örnek~\ref{orn:fibonacci}) her çağrı yeni bir yığıt çerçevesi oluşturduğundan bu hata hızla belleğin tükenmesine neden olur.
+\end{tuzak}
 
-Örnek~4.6'da gördüğümüz gibi, yaprak fonksiyon olan \texttt{topla} yalnızca geçici yazmaçlar kullandığı için yığıt çerçevesi oluşturması gerekmez. Ancak Örnek~\ref{orn:cok-fonksiyon}'de \texttt{main} fonksiyonu \texttt{en\_buyuk}'un sonucunu bir sonraki çağrıya kadar korumak için \texttt{s0}'a (saklanan yazmaç) kopyalamak zorundadır. \texttt{t0}--\texttt{t6} geçici yazmaçları çağrılan fonksiyon tarafından serbestçe değiştirilebilir; bu nedenle fonksiyon çağrıları arasında korunması gereken değerler ya yığıta ya da \texttt{s0}--\texttt{s11} yazmaçlarına taşınmalıdır.
+\begin{tuzak}{Yığıt hizalamasını dikkate almamak}
+RISC-V çağrı sözleşmesi, yığıt işaretçisinin (\texttt{sp}) her zaman 16 baytın katı olmasını gerektirir. Yığıtta 12 baytlık yer açmak (\texttt{addi sp, sp, -12}) hizalama kuralını bozar ve bazı sistemlerde sessiz hatalara yol açabilir. Üç yazmaç saklanacak olsa bile 16 bayt açılmalı, artan 4 bayt kullanılmadan bırakılmalıdır. Bu kitapta işlev çağrısı içeren örneklerde çerçeveler bu kurala uygun boyutlarda açılmıştır; yığıtın çalışma ilkesini tanıtan ilk örneklerde ise yalınlık için tek sözcüklük yer açılmıştır. Gerçek ABI uyumlu kodda bu değerleri her zaman 16'nın katına yuvarlayın.
+\end{tuzak}
 
-\tuzak{Yığıt işaretçisini geri döndürmeyi unutmak}
+\begin{tuzak}{Çağrı yapan işlevde \texttt{ra}'yı saklamamak}
+Örnek~\ref{orn:altyordam-cagirma}'daki \texttt{topla} çağrı yapmayan bir işlevdir ve \texttt{ra}'yı saklamadan \texttt{ret} ile döner. Ancak \texttt{main} gibi başka işlev çağıran bir işlevde \texttt{jal} buyruğu \texttt{ra}'nın üzerine yazar. Eğer eski \texttt{ra} değeri yığıtta saklanmazsa, işlev çağırandan geri dönemez. Program sonsuz döngüye girer veya çöker.
+\end{tuzak}
 
-Örnek~4.3'teki yazmaç izleme tablosunda gördüğümüz gibi, her \texttt{addi sp, sp, -N} için karşılık gelen bir \texttt{addi sp, sp, +N} bulunmalıdır. Bu eşleşme bozulursa yığıt sürekli büyür ve sonunda yığıt taşmasına (\emph{stack overflow}) yol açar. Özellikle özyinelemeli fonksiyonlarda (Örnek~4.14) her çağrı yeni bir yığıt çerçevesi oluşturduğundan bu hata hızla belleğin tükenmesine neden olur.
-
-\tuzak{Yığıt hizalamasını dikkate almamak}
-
-RISC-V çağrı düzeni, yığıt işaretçisinin (\texttt{sp}) her zaman 16 baytın katı olmasını gerektirir. Yığıtta 12 baytlık yer açmak (\texttt{addi sp, sp, -12}) hizalama kuralını bozar ve bazı sistemlerde sessiz hatalara yol açabilir. Her zaman 16'nın katı olacak biçimde yer açılmalıdır. Bu kitaptaki RARS örneklerinde yalınlık için çerçeveler gereken en küçük boyutta açılmıştır (örneğin Fibonacci'de 12 bayt). Gerçek ABI uyumlu kodda bu değerleri 16'nın katına yuvarlayın.
-
-\tuzak{Yaprak olmayan fonksiyonda \texttt{ra}'yı saklamamak}
-
-Örnek~4.6'daki \texttt{topla} yaprak fonksiyondur ve \texttt{ra}'yı saklamadan \texttt{ret} ile döner. Ancak \texttt{main} gibi başka fonksiyon çağıran bir fonksiyonda \texttt{jal} buyruğu \texttt{ra}'nın üzerine yazar. Eğer eski \texttt{ra} değeri yığıtta saklanmazsa, fonksiyon çağırandan geri dönemez. Program sonsuz döngüye girer veya çöker.
-
-\yanilgi{Eniyileme seviyesini artırmak her zaman daha iyi sonuç verir}
-
-\texttt{-O2} ve \texttt{-O3} seviyeleri çoğu durumda daha hızlı kod üretir; ancak \texttt{-O3}'te uygulanan agresif döngü açma ve fonksiyon satır içi yerleştirme (\emph{inlining}) kod boyutunu büyütebilir. Gömülü sistemlerde sınırlı bellek olduğundan \texttt{-Os} (boyut için eniyileme) tercih edilebilir. Eniyileme seviyesi seçimi, hedef platformun kısıtlarına göre yapılmalıdır.
-
+\begin{yanilgi}{Eniyileme seviyesini artırmak her zaman daha iyi sonuç verir}
+\texttt{-O2} ve \texttt{-O3} seviyeleri çoğu durumda daha hızlı kod üretir; ancak \texttt{-O3}'te uygulanan agresif döngü açma ve işlev satır içi yerleştirme (\emph{inlining}) kod boyutunu büyütebilir. Gömülü sistemlerde sınırlı bellek olduğundan \texttt{-Os} (boyut için eniyileme) tercih edilebilir. Eniyileme seviyesi seçimi, hedef platformun kısıtlarına göre yapılmalıdır.
+\end{yanilgi}
 
 % =====================================================
 \section{Özet}
@@ -2387,7 +2386,7 @@ Sözde buyrukların (\texttt{li}, \texttt{mv}, \texttt{la}) çevirici tarafında
 
 Her örnekte başarım çözümlemesi yaparak buyruk sayısı, BBÇ ve bellek erişimi arasındaki ilişkiyi sayısal olarak hesapladık. Bellek erişimi olmayan programlarda BBÇ~$= 1{,}0$ elde ederken, \texttt{lw}/\texttt{sw} buyrukları eklendikçe BBÇ'nin~$\sim 1{,}2$'ye çıktığını gördük; bu, Bölüm~\ref{chap:basarim}'deki başarım formülünün programlama düzeyindeki somut yansımasıdır.
 
-Temel kavramları pekiştirdikten sonra dizi arama ve sıralama algoritmalarından karakter dizisi işlemeye, yapı ve bağlı liste gibi veri yapılarından gömülü sistem programlamaya kadar geniş bir yelpazede uygulamalar geliştirdik. Özyinelemeli fonksiyonların yığıt yönetimini nasıl etkilediğini Fibonacci örneğiyle, birden çok fonksiyonun birbirini çağırdığı programlarda çağrı düzeninin önemini çok fonksiyonlu program örneğiyle inceledik. Matris işlemleri üzerinden bellek erişim kalıplarının başarım üzerindeki etkisini ve alanda yerellik ile zamanda yerellik kavramlarını ele aldık.
+Temel kavramları pekiştirdikten sonra dizi arama ve sıralama algoritmalarından karakter dizisi işlemeye, yapı ve bağlı liste gibi veri yapılarından gömülü sistem programlamaya kadar geniş bir yelpazede uygulamalar geliştirdik. Özyinelemeli işlevlerin yığıt yönetimini nasıl etkilediğini Fibonacci örneğiyle, birden çok işlevin birbirini çağırdığı programlarda çağrı sözleşmesinin önemini birden çok işlevden oluşan program örneğiyle inceledik. Matris işlemleri üzerinden bellek erişim kalıplarının başarım üzerindeki etkisini ve alanda yerellik ile zamanda yerellik kavramlarını ele aldık.
 
 Derleyicinin C kodundan ürettiği çevirici dil çıktısını okumayı öğrendik ve farklı eniyileme seviyelerinin (\texttt{-O0}, \texttt{-O2}) kod kalitesini nasıl etkilediğini gördük. Gerçek dünya bölümünde RISC-V geliştirme ekosistemini (donanım kartlarını, araç zincirini ve ARM ile karşılaştırmalı konumunu) inceledik.
 
@@ -2403,15 +2402,15 @@ Bellekte \texttt{.word} olarak tanımlanmış 10 elemanlı bir dizinin tüm elem
 \end{alistirma}
 
 \begin{alistirma}[\kolay]
-Bir karakter dizisindeki tüm küçük harfleri büyük harfe çeviren bir fonksiyon yazın. ASCII'de küçük harfler 97--122, büyük harfler 65--90 aralığındadır. Fark 32'dir.
+Bir karakter dizisindeki tüm küçük harfleri büyük harfe çeviren bir işlev yazın. ASCII'de küçük harfler 97--122, büyük harfler 65--90 aralığındadır. Fark 32'dir.
 \end{alistirma}
 
 \begin{alistirma}[\kolay]
-İki karakter dizisini karşılaştıran (\texttt{strcmp} işlevi) bir RISC-V fonksiyonu yazın. Diziler eşitse 0, birincisi küçükse negatif, büyükse pozitif bir değer döndürün.
+İki karakter dizisini karşılaştıran (\texttt{strcmp} işlevi) bir RISC-V işlevi yazın. Diziler eşitse 0, birincisi küçükse negatif, büyükse pozitif bir değer döndürün.
 \end{alistirma}
 
 \begin{alistirma}[\orta]
-Özyinelemeli olarak ikili arama (\emph{binary search}) yapan bir fonksiyon yazın. Fonksiyon sıralı bir dizide aranan değerin dizin numarasını döndürsün. Yığıt çerçevesini doğru biçimde oluşturmaya dikkat edin.
+Özyinelemeli olarak ikili arama (\emph{binary search}) yapan bir işlev yazın. İşlev sıralı bir dizide aranan değerin dizin numarasını döndürsün. Yığıt çerçevesini doğru biçimde oluşturmaya dikkat edin.
 \end{alistirma}
 
 \begin{alistirma}[\orta]
@@ -2419,7 +2418,7 @@ Seçmeli sıralama (\emph{selection sort}) algoritmasını RISC-V çevirici dili
 \end{alistirma}
 
 \begin{alistirma}[\orta]
-Aşağıdaki C fonksiyonunu RISC-V çevirici diline çevirin. Çağrı düzenine tam olarak uyun:
+Aşağıdaki C işlevini RISC-V çevirici diline çevirin. Çağrı sözleşmesine tam olarak uyun:
 \begin{lstlisting}[language=C, style=alistirma-kod]
 int fibonacci(int n) {
     if (n <= 1) return n;
@@ -2430,7 +2429,7 @@ $n = 10$ için kaç \texttt{jal} buyruğu yürütüldüğünü hesaplayın.
 \end{alistirma}
 
 \begin{alistirma}[\orta]
-Aşağıdaki \texttt{-O0} ile derlenmiş RISC-V çıktısını okuyun ve hangi C fonksiyonuna karşılık geldiğini belirleyin. Ardından aynı fonksiyonun \texttt{-O2} ile derlenmiş olası çıktısını elle yazın:
+Aşağıdaki \texttt{-O0} ile derlenmiş RISC-V çıktısını okuyun ve hangi C işlevine karşılık geldiğini belirleyin. Ardından aynı işlevin \texttt{-O2} ile derlenmiş olası çıktısını elle yazın:
 \begin{lstlisting}[style=riscv]
 fonk:
     addi sp, sp, -16
@@ -2455,11 +2454,11 @@ L2:
 \end{alistirma}
 
 \begin{alistirma}[\orta]
-Her düğümü \texttt{\{int anahtar, int deger, dugum* sonraki\}} biçiminde olan bir bağlı listede verilen anahtara karşılık gelen değeri bulan bir fonksiyon yazın. Anahtar bulunamazsa $-1$ döndürsün.
+Her düğümü \texttt{\{int anahtar, int deger, dugum* sonraki\}} biçiminde olan bir bağlı listede verilen anahtara karşılık gelen değeri bulan bir işlev yazın. Anahtar bulunamazsa $-1$ döndürsün.
 \end{alistirma}
 
 \begin{alistirma}[\orta]
-UART üzerinden kullanıcıdan bir karakter dizisi okuyan, bu diziyi ters çeviren ve ters çevrilmiş hâlini UART üzerinden geri gönderen bir program yazın. UART adreslerini Örnek~\ref{orn:uart}'deki gibi kullanın. Giriş yazmacı \texttt{0x10013008} adresinde, durum yazmacının 1.\ biti ``okuma hazır'' bayrağı olsun.
+UART üzerinden kullanıcıdan bir karakter dizisi okuyan, bu diziyi ters çeviren ve ters çevrilmiş hâlini UART üzerinden geri gönderen bir program yazın. UART adreslerini Örnek~\ref{orn:uart}'daki gibi kullanın. Giriş yazmacı \texttt{0x10013008} adresinde, durum yazmacının 1.\ biti ``okuma hazır'' bayrağı olsun.
 \end{alistirma}
 
 \begin{alistirma}[\zor]
@@ -2483,7 +2482,7 @@ void matris_toplam(int A[][4], int B[][4], int C[][4]) {
 \end{alistirma}
 
 \begin{alistirma}[\zor]
-Gömülü bir RISC-V sistemi için basit bir zamanlayıcı (\emph{timer}) sürücüsü yazın. Zamanlayıcı MMIO yazmacı \texttt{0x0200BFF8} adresindedir ve her mikrosaniyede 1 artar. Program, verilen milisaniye sayısı kadar bekleyen bir \texttt{gecikme\_ms} fonksiyonu içermelidir. Meşgul bekleme kullanın.
+Gömülü bir RISC-V sistemi için basit bir zamanlayıcı (\emph{timer}) sürücüsü yazın. Zamanlayıcı MMIO yazmacı \texttt{0x0200BFF8} adresindedir ve her mikrosaniyede 1 artar. Program, verilen milisaniye sayısı kadar bekleyen bir \texttt{gecikme\_ms} işlevi içermelidir. Meşgul bekleme kullanın.
 \end{alistirma}
 
 \begin{alistirma}[\zor]
@@ -2514,11 +2513,11 @@ Aşağıdaki sözde buyrukların her birinin hangi gerçek RISC-V buyruğuna (ve
 \end{alistirma}
 
 \begin{alistirma}[\kolay]
-Bir yaprak yordam (\emph{leaf procedure}) ile yaprak olmayan bir yordam arasındaki fark nedir? Yaprak yordam yığıta çerçeve oluşturmak zorunda mıdır? Yanıtınızı gerekçelendirin.
+Çağrı yapmayan bir işlev (\emph{leaf function}) ile çağrı yapan bir işlev arasındaki fark nedir? Çağrı yapmayan işlev yığıta çerçeve oluşturmak zorunda mıdır? Yanıtınızı gerekçelendirin.
 \end{alistirma}
 
 \begin{alistirma}[\kolay]
-RISC-V çağrı düzeninde \texttt{a0}--\texttt{a7} yazmaçları hangi amaçla kullanılır? Bir fonksiyon 9 bağımsız değişken (\emph{argument}) alırsa dokuzuncu bağımsız değişken nereye konulur? Bu durumda çağıran ve çağrılan tarafın sorumlulukları nelerdir?
+RISC-V çağrı sözleşmesinde \texttt{a0}--\texttt{a7} yazmaçları hangi amaçla kullanılır? Bir işlev 9 bağımsız değişken (\emph{argument}) alırsa dokuzuncu bağımsız değişken nereye konulur? Bu durumda çağıran ve çağrılan tarafın sorumlulukları nelerdir?
 \end{alistirma}
 
 \begin{alistirma}[\kolay]
@@ -2531,34 +2530,34 @@ Aşağıdaki RISC-V kodunun yürütülmesinden sonra \texttt{t0} yazmacının de
 \end{alistirma}
 
 \begin{alistirma}[\orta]
-Aşağıdaki C fonksiyonunu RISC-V çevirici diline çevirin. Çağrı düzenine uyun ve yığıt çerçevesini doğru biçimde oluşturun:
+Aşağıdaki C işlevini RISC-V çevirici diline çevirin. Çağrı sözleşmesine uyun ve yığıt çerçevesini doğru biçimde oluşturun:
 \begin{lstlisting}[language=C, style=alistirma-kod]
 int toplam(int a, int b, int c) {
     int sonuc = a + b + c;
     return sonuc;
 }
 \end{lstlisting}
-Bu fonksiyon yaprak yordam mıdır? Yığıta \texttt{ra} saklamak gerekir mi?
+Bu işlev başka bir işlevi çağırıyor mu? Yığıta \texttt{ra} saklamak gerekir mi?
 \end{alistirma}
 
 \begin{alistirma}[\orta]
 Saklanan yazmaçlar (\texttt{s0}--\texttt{s11}) ile geçici yazmaçlar (\texttt{t0}--\texttt{t6}) arasındaki farkı açıklayın. Aşağıdaki senaryoların her birinde hangi tür yazmaç kullanılmalıdır?
 \begin{enumerate}[(a)]
 \item Bir döngü sayacı
-\item Bir fonksiyon çağrısından önce ve sonra korunması gereken değer
+\item Bir işlev çağrısından önce ve sonra korunması gereken değer
 \item Bir ara hesaplama sonucu
 \end{enumerate}
 \end{alistirma}
 
 \begin{alistirma}[\orta]
-Aşağıdaki fonksiyon bir yığıt çerçevesi oluşturuyor. Çerçevedeki her alanın ne için kullanıldığını ve yığıt işaretçisinin değişimini adım adım izleyin:
+Aşağıdaki işlev bir yığıt çerçevesi oluşturuyor. Çerçevedeki her alanın ne için kullanıldığını ve yığıt işaretçisinin değişimini adım adım izleyin:
 \begin{lstlisting}[style=riscv]
 fonk:
     addi sp, sp, -16
     sw   ra, 12(sp)
     sw   s0, 8(sp)
     sw   s1, 4(sp)
-    # ... fonksiyon gövdesi ...
+    # ... işlev gövdesi ...
     lw   s1, 4(sp)
     lw   s0, 8(sp)
     lw   ra, 12(sp)
@@ -2603,7 +2602,7 @@ son:
     mv   a0, s0
     jr   ra            # don
 \end{lstlisting}
-İpucu: Bu fonksiyon başka bir fonksiyondan çağrılırsa ne olur?
+İpucu: Bu işlev başka bir işlevden çağrılırsa ne olur?
 \end{alistirma}
 
 \begin{alistirma}[\orta]
@@ -2611,7 +2610,7 @@ son:
 \end{alistirma}
 
 \begin{alistirma}[\zor]
-Aşağıdaki C fonksiyonunu RISC-V çevirici diline çevirin:
+Aşağıdaki C işlevini RISC-V çevirici diline çevirin:
 \begin{lstlisting}[language=C, style=alistirma-kod]
 int guc(int taban, int us) {
     if (us == 0) return 1;
@@ -2621,12 +2620,12 @@ int guc(int taban, int us) {
 \begin{enumerate}[(a)]
 \item Özyinelemeli sürümü yazın ve yığıt çerçevesini gösterin.
 \item $\texttt{taban} = 2$, $\texttt{us} = 5$ için yığıtın en derin noktasındaki toplam çerçeve sayısını ve bayt cinsinden yığıt kullanımını hesaplayın.
-\item Aynı fonksiyonun yinelemeli sürümünü yazın ve buyruk sayılarını karşılaştırın.
+\item Aynı işlevin yinelemeli sürümünü yazın ve buyruk sayılarını karşılaştırın.
 \end{enumerate}
 \end{alistirma}
 
 \begin{alistirma}[\zor]
-Bellekteki bir sözcük dizisini (\texttt{.word}) ters çeviren (\emph{reverse}) bir fonksiyon yazın. Fonksiyon dizinin başlangıç adresini \texttt{a0}'da, eleman sayısını \texttt{a1}'de alsın ve diziyi yerinde ters çevirsin. İki uçtan ortaya doğru ilerleyen ve elemanları takas eden bir yaklaşım kullanın. Toplam bellek erişimi sayısını eleman sayısı $n$ cinsinden ifade edin.
+Bellekteki bir sözcük dizisini (\texttt{.word}) ters çeviren (\emph{reverse}) bir işlev yazın. İşlev dizinin başlangıç adresini \texttt{a0}'da, eleman sayısını \texttt{a1}'de alsın ve diziyi yerinde ters çevirsin. İki uçtan ortaya doğru ilerleyen ve elemanları takas eden bir yaklaşım kullanın. Toplam bellek erişimi sayısını eleman sayısı $n$ cinsinden ifade edin.
 \end{alistirma}
 
 \begin{alistirma}[\zor]
@@ -2652,5 +2651,5 @@ RISC-V'te \texttt{x0} yazmacı neden donanım tarafından sıfıra sabitlenmişt
 \end{alistirma}
 
 \begin{alistirma}[\orta]
-Bir fonksiyon 12 adet saklanan yazmacı (\texttt{s0}--\texttt{s11}) kullanmak zorunda olsun. Bu fonksiyonun giriş kodu (\emph{prologue}) ve çıkış kodu (\emph{epilogue}) kaç buyruk gerektirir? Yığıt çerçevesinin boyutunu bayt cinsinden hesaplayın (\texttt{ra} dahil).
+Bir işlev 12 adet saklanan yazmacı (\texttt{s0}--\texttt{s11}) kullanmak zorunda olsun. Bu işlevin giriş kodu (\emph{prologue}) ve çıkış kodu (\emph{epilogue}) kaç buyruk gerektirir? Yığıt çerçevesinin boyutunu bayt cinsinden hesaplayın (\texttt{ra} dahil).
 \end{alistirma}

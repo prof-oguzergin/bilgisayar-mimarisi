@@ -2,14 +2,7 @@
 \label{ch:sayisal-tasarim}
 \bolumfoto[Galata Kulesi, taş taş üstüne koyularak yükselmiştir. Sayısal devreler de kapı kapı üstüne koyularak inşa edilir: VE, VEYA ve DEĞİL kapılarından toplayıcılara, yazmaçlara ve sonunda bütün bir işlemciye.]{gorseller/ekB-galatakulesi.jpg}{Galata Kulesi -- İstanbul}
 
-\begin{tcolorbox}[
-    colback=blokyesil!15,
-    colframe=sinyalyesil!60!black,
-    title={\textbf{Öğrenme Hedefleri}},
-    fonttitle=\bfseries,
-    rounded corners,
-    boxrule=0.8pt
-]
+\begin{tcolorbox}[seritli={sinyalyesil!60!black}, title={Öğrenme Hedefleri}]
 Bu eki tamamladığınızda aşağıdakileri yapabileceksiniz:
 \begin{itemize}[nosep, leftmargin=*]
     \item Temel mantık kapılarının (VE, VEYA, DEĞİL) ve türetilmiş kapıların (VE-DEĞİL, VEYA-DEĞİL, Dışlayan VEYA, Dışlayan VEYA DEĞİL) doğruluk tablolarını yazmak.
@@ -32,11 +25,11 @@ Sayısal tasarım kavramları kitabın birçok bölümünde karşımıza çıkar
 
 Bu ek, sayısal tasarım dersini daha önce almış okuyucular için bir anımsatıcı; henüz almamış olanlar için ise bağımsız bir başlangıç kaynağı olarak tasarlanmıştır. Amaç, kitabın ana bölümlerini takip edebilmek için gereken asgari sayısal tasarım bilgisini tek bir yerde toplamaktır.
 
-Sayısal tasarım, \textbf{birleşik}\index{birleşik devre} (İngilizcesi: \textit{combinational}) ve \textbf{ardışıl}\index{ardışıl devre} (İngilizcesi: \textit{sequential}) olmak üzere iki temel devre sınıfı üzerine kuruludur. Birleşik devrelerde çıkış yalnızca o andaki girişlere bağlıdır; mantık kapıları, toplayıcılar ve çoklayıcılar bu gruptadır. Ardışıl devrelerde ise çıkış hem girişlere hem de devrenin o anki \emph{durumuna} bağlıdır; flip-floplar, yazmaçlar ve sayaçlar bu gruba girer. Bir işlemci, bu iki sınıfın iç içe geçmesiyle oluşur. Veri yolundaki AMB birleşik bir devredir, onu besleyen yazmaçlar ise ardışıl devrelerdir. Bu ekin ilk yarısı birleşik yapı taşlarını, ikinci yarısı ardışıl yapı taşlarını ele almaktadır.
+Sayısal tasarım, \textbf{birleşik}\index{birleşik devre} (İngilizcesi: \textit{combinational}) ve \textbf{ardışık}\index{ardışık devre} (İngilizcesi: \textit{sequential}) olmak üzere iki temel devre sınıfı üzerine kuruludur. Birleşik devrelerde çıkış yalnızca o andaki girişlere bağlıdır; mantık kapıları, toplayıcılar ve çoklayıcılar bu gruptadır. Ardışık devrelerde ise çıkış hem girişlere hem de devrenin o anki \emph{durumuna} bağlıdır; flip-floplar, yazmaçlar ve sayaçlar bu gruba girer. Bir işlemci, bu iki sınıfın iç içe geçmesiyle oluşur. Veri yolundaki AMB birleşik bir devredir, onu besleyen yazmaçlar ise ardışık devrelerdir. Bu ekin ilk yarısı birleşik yapı taşlarını, ikinci yarısı ardışık yapı taşlarını ele almaktadır.
 
 \begin{terimnotu}
 \textbf{birleşik devre} (\emph{combinational circuit})\,: \emph{Birleşmek} fiilinden. Çıkış yalnızca girişlerin o anki \emph{birleşimine} bağlıdır; bellek tutmaz. Türkçe kaynaklarda sıklıkla ``kombinasyonel devre'' olarak geçer; ancak ``kombinasyonel'' Türkçe bir sözcük değildir, İngilizce \emph{combinational} sözcüğünün doğrudan aktarımıdır. Bu kitapta \emph{birleşik} terimi kullanılmaktadır.\\[4pt]
-\textbf{ardışıl devre} (\emph{sequential circuit})\,: \emph{Ardışık} (consecutive) kökünden. Çıkış hem girişlere hem de devrenin \emph{durumuna} bağlıdır; flip-floplarla bellek tutar. ``Sıralı devre'' de kullanılır; bu kitapta \emph{ardışıl} tercih edilmiştir.
+\textbf{ardışık devre} (\emph{sequential circuit})\,: \emph{Ardışık}, birbiri ardından gelen anlamındadır. Çıkış hem girişlere hem de devrenin \emph{durumuna} bağlıdır; flip-floplarla bellek tutar. Türkçe kaynaklarda ``ardışıl devre'' ve ``sıralı devre'' de geçer. Bu kitapta \emph{ardışık} terimi kullanılmaktadır.
 \end{terimnotu}
 
 \begin{bilginot}[Sayısal Tasarım ve Teknoloji]
@@ -55,7 +48,7 @@ Ekte sırasıyla şu konular ele alınmaktadır:
     \item Birleşik tasarım örneği
     \item Flip-floplar, yazmaçlar ve sayaçlar
     \item Mealy ve Moore durum makineleri
-    \item Ardışıl tasarım örnekleri
+    \item Ardışık tasarım örnekleri
 \end{itemize}
 
 \noindent İkilik tabandaki sayı gösterimleri, taban dönüşümleri ve işaretli sayı aritmetiği Ek~\ref{ch:sayi-sistemleri}'da ayrıntılı olarak ele alınmıştır.
@@ -145,15 +138,15 @@ Bir mantık kapısının davranışı \textbf{doğruluk tablosu}\index{doğruluk
   % --- Üst satır: VE, VEYA, DEĞİL ---
   % AND kapısı
   \node[and gate US, draw, thick, fill=blokgri] (and) at (0,0) {};
-  \draw (and.input 1) -- ++(-0.6,0) node[left] {\footnotesize $A$};
-  \draw (and.input 2) -- ++(-0.6,0) node[left] {\footnotesize $B$};
+  \draw (and.input 1) -- ++(-0.6,0) node[left, yshift=2.2pt] {\footnotesize $A$};
+  \draw (and.input 2) -- ++(-0.6,0) node[left, yshift=-2.2pt] {\footnotesize $B$};
   \draw (and.output) -- ++(0.6,0) node[right] {\footnotesize $A \cdot B$};
   \node[below=4pt] at (and.south) {\footnotesize VE (AND)};
 
   % OR kapısı
   \node[or gate US, draw, thick, fill=blokgri] (or) at (4.5,0) {};
-  \draw (or.input 1) -- ++(-0.6,0) node[left] {\footnotesize $A$};
-  \draw (or.input 2) -- ++(-0.6,0) node[left] {\footnotesize $B$};
+  \draw (or.input 1) -- ++(-0.6,0) node[left, yshift=2.2pt] {\footnotesize $A$};
+  \draw (or.input 2) -- ++(-0.6,0) node[left, yshift=-2.2pt] {\footnotesize $B$};
   \draw (or.output) -- ++(0.6,0) node[right] {\footnotesize $A + B$};
   \node[below=4pt] at (or.south) {\footnotesize VEYA (OR)};
 
@@ -166,30 +159,30 @@ Bir mantık kapısının davranışı \textbf{doğruluk tablosu}\index{doğruluk
   % --- Orta satır: NAND, NOR ---
   % NAND kapısı
   \node[nand gate US, draw, thick, fill=blokgri] (nand) at (0,-3) {};
-  \draw (nand.input 1) -- ++(-0.6,0) node[left] {\footnotesize $A$};
-  \draw (nand.input 2) -- ++(-0.6,0) node[left] {\footnotesize $B$};
+  \draw (nand.input 1) -- ++(-0.6,0) node[left, yshift=2.2pt] {\footnotesize $A$};
+  \draw (nand.input 2) -- ++(-0.6,0) node[left, yshift=-2.2pt] {\footnotesize $B$};
   \draw (nand.output) -- ++(0.6,0) node[right] {\footnotesize $\overline{A \cdot B}$};
   \node[below=4pt] at (nand.south) {\footnotesize VE DEĞİL (NAND)};
 
   % NOR kapısı
   \node[nor gate US, draw, thick, fill=blokgri] (nor) at (4.5,-3) {};
-  \draw (nor.input 1) -- ++(-0.6,0) node[left] {\footnotesize $A$};
-  \draw (nor.input 2) -- ++(-0.6,0) node[left] {\footnotesize $B$};
+  \draw (nor.input 1) -- ++(-0.6,0) node[left, yshift=2.2pt] {\footnotesize $A$};
+  \draw (nor.input 2) -- ++(-0.6,0) node[left, yshift=-2.2pt] {\footnotesize $B$};
   \draw (nor.output) -- ++(0.6,0) node[right] {\footnotesize $\overline{A + B}$};
   \node[below=4pt] at (nor.south) {\footnotesize VEYA DEĞİL (NOR)};
 
   % --- Alt satır: XOR, XNOR ---
   % XOR kapısı
   \node[xor gate US, draw, thick, fill=blokgri] (xor) at (2.25,-6) {};
-  \draw (xor.input 1) -- ++(-0.6,0) node[left] {\footnotesize $A$};
-  \draw (xor.input 2) -- ++(-0.6,0) node[left] {\footnotesize $B$};
+  \draw (xor.input 1) -- ++(-0.6,0) node[left, yshift=2.2pt] {\footnotesize $A$};
+  \draw (xor.input 2) -- ++(-0.6,0) node[left, yshift=-2.2pt] {\footnotesize $B$};
   \draw (xor.output) -- ++(0.6,0) node[right] {\footnotesize $A \oplus B$};
   \node[below=4pt] at (xor.south) {\footnotesize Dışlayan VEYA (XOR)};
 
   % XNOR kapısı
   \node[xnor gate US, draw, thick, fill=blokgri] (xnor) at (6.75,-6) {};
-  \draw (xnor.input 1) -- ++(-0.6,0) node[left] {\footnotesize $A$};
-  \draw (xnor.input 2) -- ++(-0.6,0) node[left] {\footnotesize $B$};
+  \draw (xnor.input 1) -- ++(-0.6,0) node[left, yshift=2.2pt] {\footnotesize $A$};
+  \draw (xnor.input 2) -- ++(-0.6,0) node[left, yshift=-2.2pt] {\footnotesize $B$};
   \draw (xnor.output) -- ++(0.6,0) node[right] {\footnotesize $\overline{A \oplus B}$};
   \node[below=4pt] at (xnor.south) {\footnotesize Dışlayan VEYA DEĞİL (XNOR)};
 \end{tikzpicture}
@@ -197,7 +190,7 @@ Bir mantık kapısının davranışı \textbf{doğruluk tablosu}\index{doğruluk
 \label{fig:B.1}
 \end{figure}
 
-Giriş sayısı arttıkça doğruluk tablosu hızla büyür; bu nedenle ilerleyen bölümlerde tanıtılacak olan Boole cebri ve Karno haritası gibi yöntemler, fonksiyonların tablo çizmeden sadeleştirilmesini sağlar. Bu yedi kapı arasında özellikle VE-DEĞİL ve VEYA-DEĞİL kapıları ayrı bir öneme sahiptir. Bu iki kapı \emph{evrensel} kapılardır; yalnızca bu kapılar kullanılarak diğer tüm kapılar gerçekleştirilebilir.
+Giriş sayısı arttıkça doğruluk tablosu hızla büyür; bu nedenle ilerleyen bölümlerde tanıtılacak olan Boole cebri ve Karno haritası gibi yöntemler, fonksiyonların tablo çizmeden sadeleştirilmesini sağlar. Bu yedi kapı arasında özellikle VE-DEĞİL ve VEYA-DEĞİL kapıları ayrı bir öneme sahiptir. Bu iki kapı \emph{evrensel} kapılardır; yalnızca bu kapılar kullanılarak öteki tüm kapılar gerçekleştirilebilir.
 
 \subsection{Evrensel Kapılar: VE-DEĞİL ve VEYA-DEĞİL}
 
@@ -209,7 +202,7 @@ VE-DEĞİL (NAND) ve VEYA-DEĞİL (NOR) kapıları \textbf{evrensel kapı} olara
     \item \textbf{VEYA:} $x + y = \overline{\overline{x} \cdot \overline{y}}$ eşitliğine göre (ilerleyen bölümlerde De Morgan kuramı olarak tanıtılacaktır) bu ifade üç VE-DEĞİL kapısıyla gerçekleştirilebilir.
 \end{itemize}
 
-Aynı mantık, VEYA-DEĞİL kapısı için de geçerlidir. Uygulamada VE-DEĞİL ve VEYA-DEĞİL kapıları, transistor düzeyinde VE ve VEYA kapılarından daha verimli üretilebildiği için entegre devre tasarımında yaygın olarak tercih edilir.
+VEYA-DEĞİL kapısı için de aynı mantık geçerlidir. Uygulamada VE-DEĞİL ve VEYA-DEĞİL kapıları, transistör düzeyinde VE ve VEYA kapılarından daha verimli üretilebildiği için tümleşik devre tasarımında yaygın olarak tercih edilir.
 
 
 \section{Boole Cebri}
@@ -255,7 +248,7 @@ Bu kurallar, Boole ifadelerini adım adım sadeleştirmek için kullanılır. Bi
 
 Bu üç temel işlemin ($\cdot$, $+$, $\overline{\phantom{x}}$) doğruluk tabloları Bölüm~B.2'de verilmiştir. Kısaca anımsatmak gerekirse: $x \cdot y$ yalnızca her iki giriş 1 ise 1 üretir; $x + y$ girişlerden en az biri 1 ise 1 üretir; $\overline{x}$ ise girişin tersini verir.
 
-Bir Boole ifadesinin davranışını anlamak için doğruluk tablosu çıkarılır. Her giriş kombinasyonu ifadeye yerleştirilir ve sonuç hesaplanır. Aşağıdaki üç fonksiyon, farklı kapı birleşimlerini (salt VE, salt VEYA ve karışık VE+VEYA) örneklemektedir. Bu tablonun ilerleyen bölümlerde mini terim gösteriminde (Örnek B.3) kullanılacağına dikkat ediniz.
+Bir Boole ifadesinin davranışını anlamak için doğruluk tablosu çıkarılır. Her giriş kombinasyonu ifadeye yerleştirilir ve sonuç hesaplanır. Aşağıdaki üç fonksiyon, farklı kapı birleşimlerini (salt VE, salt VEYA ve karışık VE+VEYA) örneklemektedir. Bu tablonun ilerleyen bölümlerde mini terim gösteriminde (Örnek~\ref{orn:bb-tablo-tab-tanimlanan-fonksiyonlarini-mini}) kullanılacağına dikkat ediniz.
 
 \begin{table}[H]
 \centering
@@ -277,11 +270,11 @@ $x$ & $y$ & $z$ & $F_1 = x y \overline{z}$ & $F_2 = x + \overline{y} + \overline
 \end{tabular}
 \end{table}
 
-\begin{ornek}[B.1]
+\begin{ornek}
+\label{orn:bb-boole-ifadesini-cebir-kurallariyla-sadelestirin}
 $F = x\overline{y} + xy + \overline{x}y$ Boole ifadesini cebir kurallarıyla sadeleştirin.
 
-\textbf{Çözüm:}
-
+\cozum
 \textbf{Adım 1 (Dağılma, VE biçimi):} İlk iki terimde $x$ ortaktır; dağılma kuralını ($x \cdot (y+z) = xy + xz$) tersten uygulayarak $x$'i paranteze alırız:
 \[
 F = x\overline{y} + xy + \overline{x}y = x(\overline{y} + y) + \overline{x}y
@@ -328,11 +321,11 @@ Bu kuramlar herhangi bir sayıda değişkene genelleştirilebilir:
 
 De Morgan kuramları, devrelerin VE-DEĞİL (NAND) veya VEYA-DEĞİL (NOR) kapılarıyla gerçekleştirilmesinde ve Boole ifadelerinin sadeleştirilmesinde sıklıkla kullanılır.
 
-\begin{ornek}[B.2]
+\begin{ornek}
+\label{orn:bb-morgan-kuramini-kullanarak-ifadesini-sadelestirin}
 De Morgan kuramını kullanarak $F = \overline{\overline{x} \cdot y + x \cdot \overline{y}}$ ifadesini sadeleştirin.
 
-\textbf{Çözüm:}
-
+\cozum
 Dış tümleyene De Morgan uygulanır:
 \[
 F = \overline{(\overline{x} \cdot y)} \cdot \overline{(x \cdot \overline{y})}
@@ -379,13 +372,13 @@ $1$ & -- & Birim Eleman & Her zaman 1 \\
 \end{table}
 
 
-Boole cebri kuralları herhangi bir ifadeyi sadeleştirmek için kullanılabilir; ancak sadeleştirmenin sistematik yolunu bulmak özellikle büyük ifadelerde zorlaşır. Bu sorunu çözmek için önce fonksiyonların standart gösterim biçimlerini (mini terimler ve maksi terimler) tanıyacağız; ardından Karno haritası yöntemini öğreneceğiz.
+Boole cebri kuralları herhangi bir ifadeyi sadeleştirmek için kullanılabilir; ancak sadeleştirmenin sistematik yolunu bulmak özellikle büyük ifadelerde zorlaşır. Bu sorunu çözmek için önce fonksiyonların \textbf{kurallı biçimlerini}\index{kurallı biçim}\index{canonical form} (İngilizcesi: \textit{canonical form}) tanıyacağız. Bu biçimler mini terimler toplamı ve maksi terimler çarpımıdır. Ardından Karno haritası yöntemini öğreneceğiz.
 
 \subsection{Mini Terimler ve Maksi Terimler}
 
-Herhangi bir Boole fonksiyonu, standart iki biçimden biriyle ifade edilebilir. Bu biçimleri anlamak için önce mini terim ve maksi terim kavramlarını tanıyalım.
+Herhangi bir Boole fonksiyonu iki kurallı biçimden biriyle ifade edilebilir. Bu biçimleri anlamak için önce mini terim ve maksi terim kavramlarını tanıyalım.
 
-\textbf{Mini terim} (İngilizcesi: \textit{minterm}), bir fonksiyonun tüm değişkenlerinin VE ($\cdot$) işlemiyle birleştirilmesiyle oluşan bir ifadedir. Her değişken, doğruluk tablosundaki satırda 1 ise kendisi, 0 ise tümleyeni (üst çizgili hali) olarak yazılır. Örneğin 3 değişkenli bir fonksiyonda $x=1$, $y=0$, $z=1$ satırının mini terimi $x\,\overline{y}\,z$ olur. Her mini terim, doğruluk tablosunun tam olarak bir satırında 1 üretir ve diğer tüm satırlarda 0 verir.
+\textbf{Mini terim} (İngilizcesi: \textit{minterm}), bir fonksiyonun tüm değişkenlerinin VE ($\cdot$) işlemiyle birleştirilmesiyle oluşan bir ifadedir. Her değişken, doğruluk tablosundaki satırda 1 ise kendisi, 0 ise tümleyeni (üst çizgili hâli) olarak yazılır. Örneğin 3 değişkenli bir fonksiyonda $x=1$, $y=0$, $z=1$ satırının mini terimi $x\,\overline{y}\,z$ olur. Her mini terim, doğruluk tablosunun tam olarak bir satırında 1 üretir ve öteki tüm satırlarda 0 verir.
 
 \textbf{Maksi terim} (İngilizcesi: \textit{maxterm}) ise mini terimin ikilidir. Tüm değişkenler VEYA ($+$) işlemiyle birleştirilir ve bu kez kurallar tersine döner. Değişken 1 ise tümleyeni, 0 ise kendisi alınır. Aynı örnek için ($x=1$, $y=0$, $z=1$) maksi terim $\overline{x}+y+\overline{z}$ olur. Her maksi terim, doğruluk tablosunun tam olarak bir satırında 0 üretir. Tablo~\ref{tab:B.4}, üç değişkenli fonksiyon için mini ve maksi terimlerin tamamını listelemektedir.
 
@@ -409,13 +402,13 @@ $x$ & $y$ & $z$ & \textbf{Mini Terim} & \textbf{Sembol} & \textbf{Maksi Terim} &
 \end{tabular}
 \end{table}
 
-Fonksiyonların mini terimler ve maksi terimlerle gösterilebilmeleri için belirli bir formda yazılmaları gerekir. Mini terimler toplamı $\Sigma$ gösterimi ile, maksi terimler çarpımı ise $\Pi$ gösterimi ile ifade edilir.
+Fonksiyonların mini terimler ve maksi terimlerle gösterilebilmeleri için kurallı biçimde yazılmaları gerekir. Mini terimler toplamı $\Sigma$ gösterimi ile, maksi terimler çarpımı ise $\Pi$ gösterimi ile ifade edilir.
 
-\begin{ornek}[B.3]
-Tablo~\ref{tab:B.3}'te tanımlanan $F_1 = x y \overline{z}$, $F_2 = x + \overline{y} + \overline{z}$ ve $F_3 = \overline{x}(y + z)$ fonksiyonlarını mini terimler toplamı ($\Sigma$) biçiminde ifade edin.
+\begin{ornek}
+\label{orn:bb-tablo-tab-tanimlanan-fonksiyonlarini-mini}
+Tablo~\ref{tab:B.3}'de tanımlanan $F_1 = x y \overline{z}$, $F_2 = x + \overline{y} + \overline{z}$ ve $F_3 = \overline{x}(y + z)$ fonksiyonlarını mini terimler toplamı ($\Sigma$) biçiminde ifade edin.
 
-\textbf{Çözüm:}
-
+\cozum
 Doğruluk tablosundan her fonksiyonun 1 değerini aldığı satırlar belirlenir:
 
 $F_1$, yalnızca $x=1$, $y=1$, $z=0$ satırında 1 olur:
@@ -426,7 +419,7 @@ $F_3$, $x=0$ olup $y$ veya $z$'den en az birinin 1 olduğu üç satırda 1 olur:
 \[
     F_3 = m_1 + m_2 + m_3 = \overline{x}\,\overline{y}\,z + \overline{x}\,y\,\overline{z} + \overline{x}\,y\,z = \Sigma(1,2,3)
 \]
-$F_2$ ise yalnızca $x=0$, $y=1$, $z=1$ satırında 0 olur; diğer tüm satırlarda 1 üretir:
+$F_2$ ise yalnızca $x=0$, $y=1$, $z=1$ satırında 0 olur; öteki tüm satırlarda 1 üretir:
 \[
     F_2 = m_0 + m_1 + m_2 + m_4 + m_5 + m_6 + m_7 = \Sigma(0,1,2,4,5,6,7)
 \]
@@ -445,7 +438,7 @@ Bir Boole fonksiyonunu sadeleştirmek, aynı davranışı daha az kapıyla, dola
     \item \textbf{Quine--McCluskey algoritması:} Tablo tabanlı bir algoritmadır; değişken sayısından bağımsız olarak çalışır ve bilgisayar programıyla kolayca gerçekleştirilebilir. Büyük fonksiyonlarda Karno haritasının yerini alır.
 \end{enumerate}
 
-\noindent Cebirsel sadeleştirme örnekleri önceki bölümde (Örnek~B.1 ve B.2) verilmişti. Bu bölümde Karno haritası ve Quine--McCluskey yöntemlerini ele alacağız.
+\noindent Cebirsel sadeleştirme örnekleri önceki bölümde (Örnek~\ref{orn:bb-boole-ifadesini-cebir-kurallariyla-sadelestirin} ve B.2) verilmişti. Bu bölümde Karno haritası ve Quine--McCluskey yöntemlerini ele alacağız.
 
 \subsection{Karno Haritası Yöntemi}
 
@@ -453,7 +446,7 @@ Bir Boole fonksiyonunu sadeleştirmek, aynı davranışı daha az kapıyla, dola
 
 \begin{bilginot}[Maurice Karnaugh ve Karno Haritası]
 \index{Karnaugh, Maurice}
-Maurice Karnaugh (1924--2024), Bell Laboratuvarları'nda çalışan Amerikalı fizikçi ve matematikçidir. 1953'te yayımladığı makalede~\cite{karnaugh1953} Boole fonksiyonlarını görsel olarak sadeleştirmeye yarayan harita yöntemini tanıtmıştır. Yöntem aslında 1952'de Edward Veitch'in önerdiği bir diyagramın geliştirilmiş halidir; Karnaugh'un katkısı, hücrelerin Gray kodu sıralamasıyla dizilmesini sağlayarak komşu hücrelerin yalnızca tek bir değişkende farklılık göstermesini garanti etmesidir. Soyadı İngilizce ``KAR-no'' biçiminde telaffuz edilir; Türkçe kaynaklarda bu telaffuza uygun olarak ``Karno haritası'' yazılması yerleşmiştir.
+Maurice Karnaugh (1924--2022), Bell Laboratuvarları'nda çalışan Amerikalı fizikçi ve matematikçidir. 1953'te yayımladığı makalede~\cite{karnaugh1953} Boole fonksiyonlarını görsel olarak sadeleştirmeye yarayan harita yöntemini tanıtmıştır. Yöntem aslında 1952'de Edward Veitch'in önerdiği bir diyagramın geliştirilmiş halidir; Karnaugh'nun katkısı, hücrelerin Gray kodu sıralamasıyla dizilmesini sağlayarak komşu hücrelerin yalnızca tek bir değişkende farklılık göstermesini garanti etmesidir. Soyadı İngilizce ``KAR-no'' biçiminde telaffuz edilir; Türkçe kaynaklarda bu telaffuza uygun olarak ``Karno haritası'' yazılması yerleşmiştir.
 \end{bilginot}
 
 Karno haritasının temel ilkesi, haritada yan yana (komşu) olan hücrelerin yalnızca \emph{tek bir değişkende} farklılık gösterecek biçimde düzenlenmiş olmasıdır (Gray kodu sıralamasıyla). Bu sayede komşu hücrelerdeki 1 değerleri gruplandırıldığında, farklılık gösteren değişken sadeleşir ve ifade basitleşir.
@@ -510,14 +503,20 @@ Mini terim numarası ($m_i$), değişkenlerin soldan sağa sıralandığı ikili
 \label{fig:B.5}
 \end{figure}
 
-\begin{ornek}[B.4]
+\begin{ornek}
+\label{orn:bb-fonksiyonunu-karno-haritasi-ile-sadelestirin}
 $F(a,b) = \Sigma(0, 3)$ fonksiyonunu Karno haritası ile sadeleştirin.
 
-\textbf{Çözüm:}
+\cozum
+\begin{yanyana}{3.6cm}
+Mini terimler Şekil~\ref{fig:B.5}'deki iki değişkenli haritaya yerleştirilir. $m_0$ ($a=0, b=0$) ve $m_3$ ($a=1, b=1$) hücrelerine 1 yazılır.
 
-Mini terimler Şekil~\ref{fig:B.5}'teki iki değişkenli haritaya yerleştirilir. $m_0$ ($a=0, b=0$) ve $m_3$ ($a=1, b=1$) hücrelerine 1 yazılır.
-
-\begin{center}
+$m_0$ ve $m_3$ köşegen konumdadır ve komşu değildir (iki bitte farklılaşır: hem $a$ hem $b$ değişir). Bu nedenle gruplandırılamazlar ve ifade sadeleştirilemez:
+\[
+F = \overline{a}\,\overline{b} + a \cdot b = a \odot b
+\]
+Bu, Dışlayan VEYA DEĞİL (eşitlik) fonksiyonudur. $a$ ve $b$ aynı değerdeyse çıkış 1 olur.
+\yanda
 \begin{tikzpicture}[scale=0.8]
     \draw[thick] (0,0) grid (2,2);
     \node[above, font=\footnotesize] at (0.5, 2) {0};
@@ -538,20 +537,14 @@ Mini terimler Şekil~\ref{fig:B.5}'teki iki değişkenli haritaya yerleştirilir
     \node[sinyalmavi, font=\footnotesize] (lab3) at (2.8, 0.5) {$a \cdot b$};
     \draw[thin, sinyalmavi, opacity=0.5] (1.95, 0.5) -- (lab3.west);
 \end{tikzpicture}
-\end{center}
-
-$m_0$ ve $m_3$ köşegen konumdadır ve komşu değildir (iki bitte farklılaşır: hem $a$ hem $b$ değişir). Bu nedenle gruplandırılamazlar ve ifade sadeleştirilemez:
-\[
-F = \overline{a}\,\overline{b} + a \cdot b = a \odot b
-\]
-Bu, Dışlayan VEYA DEĞİL (eşitlik) fonksiyonudur. $a$ ve $b$ aynı değerdeyse çıkış 1 olur.
+\end{yanyana}
 \end{ornek}
 
+\yansekilyer{8cm}
 \subsubsection{Üç Değişkenli Karno Haritası}
 
-Üç değişkenli bir fonksiyonun Karno haritası $2 \times 4 = 8$ hücreden oluşur (Şekil~\ref{fig:B.6}). Satırlar $a$ değişkeninin değerlerini, sütunlar $bc$ çiftinin Gray kodu sırasıyla (00, 01, 11, 10) dizilmiş değerlerini temsil eder. Bu sıralama, komşu sütunların yalnızca tek bir bitte farklılaşmasını garanti eder. Ayrıca haritanın \textbf{sağ kenarı sol kenarına bitişik} sayılır. En sağdaki sütun (10) ile en soldaki sütun (00) yalnızca tek bir bitte farklılaştığından, bu iki sütundaki hücreler de komşudur. Gruplama yaparken bu kenar sarma göz önünde bulundurulmalıdır.
-
-\begin{figure}[H]
+\begin{wrapfigure}{r}{8.5cm}
+\begin{yansekilkutu}
 \centering
 \begin{tikzpicture}[scale=0.9]
     % --- Karno haritası ---
@@ -597,17 +590,21 @@ Bu, Dışlayan VEYA DEĞİL (eşitlik) fonksiyonudur. $a$ ve $b$ aynı değerdey
 \end{tikzpicture}
 \caption[Üç değişkenli Karno haritası ve mini terim numaraları]{Üç değişkenli Karno haritası ve mini terim numaraları (sütunlar Gray kodu sırasıyla dizilir: 00, 01, 11, 10)}
 \label{fig:B.6}
-\end{figure}
+\end{yansekilkutu}
+\end{wrapfigure}
+Üç değişkenli bir fonksiyonun Karno haritası $2 \times 4 = 8$ hücreden oluşur (Şekil~\ref{fig:B.6}). Satırlar $a$ değişkeninin değerlerini, sütunlar $bc$ çiftinin Gray kodu sırasıyla (00, 01, 11, 10) dizilmiş değerlerini temsil eder. Bu sıralama, komşu sütunların yalnızca tek bir bitte farklılaşmasını garanti eder. Ayrıca haritanın \textbf{sağ kenarı sol kenarına bitişik} sayılır. En sağdaki sütun (10) ile en soldaki sütun (00) yalnızca tek bir bitte farklılaştığından, bu iki sütundaki hücreler de komşudur. Gruplama yaparken bu kenar sarma göz önünde bulundurulmalıdır.
 
-\begin{ornek}[B.5]
+\yansekilbitir
+\begin{ornek}
+\label{orn:bb-fonksiyonunu-karno-haritasi-ile-sadelestirin-2}
 $F = \overline{a}\,\overline{b}\,\overline{c} + a\,b\,c + a\,b\,\overline{c} + \overline{a}\,b\,\overline{c}$ fonksiyonunu Karno haritası ile sadeleştirin.
 
-\textbf{Çözüm:}
-
+\cozum
+\begin{yanyana}{6.0cm}
 Fonksiyondaki mini terimler Karno haritasına yerleştirilir ve komşu 1 değerleri gruplandırılır.
 
-\begin{figure}[H]
-\centering
+Haritada $m_0$ yalnızca $\overline{a}\,\overline{c}$ grubu tarafından, $m_7$ ise yalnızca $a \cdot b$ grubu tarafından kapsandığından her iki grup da temel asal kapsayandır. Bu iki grup, dört 1 değerinin tamamını ($m_0$, $m_2$, $m_6$, $m_7$) kapsar; $\{m_2, m_6\}$ çifti ($b\overline{c}$) de geçerli bir grup olsa da her iki hücresi zaten kapsandığından gereksizdir.
+\yanda
 \begin{tikzpicture}[scale=0.8]
     \draw (0,0) grid (4,2);
     \node[above, font=\footnotesize] at (0.5, 2) {00};
@@ -644,10 +641,8 @@ Fonksiyondaki mini terimler Karno haritasına yerleştirilir ve komşu 1 değerl
     \node[sinyalmavi, font=\footnotesize] (lab2) at (5.2, 1.5) {$\overline{a}\,\overline{c}$};
     \draw[thin, sinyalmavi, opacity=0.5] (4.1, 1.7) -- (lab2.west);
 \end{tikzpicture}
-\caption*{Örnek B.5: $F$ fonksiyonunun Karno haritası ile sadeleştirilmesi}
-\end{figure}
-
-Yukarıdaki haritada $m_0$ yalnızca $\overline{a}\,\overline{c}$ grubu tarafından, $m_7$ ise yalnızca $a \cdot b$ grubu tarafından kapsandığından her iki grup da temel asal kapsayandır. Bu iki grup, dört 1 değerinin tamamını ($m_0$, $m_2$, $m_6$, $m_7$) kapsar; $\{m_2, m_6\}$ çifti ($b\overline{c}$) de geçerli bir grup olsa da her iki hücresi zaten kapsandığından gereksizdir.
+\captionof*{figure}{Örnek~\ref{orn:bb-fonksiyonunu-karno-haritasi-ile-sadelestirin-2}: $F$ fonksiyonunun Karno haritası ile sadeleştirilmesi}
+\end{yanyana}
 
 Gruplandırma sonucunda:
 
@@ -700,15 +695,20 @@ Dört değişkenli harita $4 \times 4 = 16$ hücreden oluşur (Şekil~\ref{fig:B
 \label{fig:B.8}
 \end{figure}
 
-\begin{ornek}[B.6]
+\begin{ornek}
+\label{orn:bb-fonksiyonunu-karno-haritasi-ile-sadelestirin-3}
 $F = \overline{a}\,b\,\overline{c} + \overline{a}\,\overline{c}\,d + a\,b\,\overline{c}\,\overline{d} + b\,c\,\overline{d}$ fonksiyonunu Karno haritası ile sadeleştirin.
 
-\textbf{Çözüm:}
+\cozum
+\begin{yanyana}{6.3cm}
+Fonksiyon yandaki dört değişkenli Karno haritasına yerleştirilir ve gruplandırma yapılır.
 
-Fonksiyon aşağıdaki dört değişkenli Karno haritasına yerleştirilir ve gruplandırma yapılır.
+Gruplandırma sonucunda:
 
-\begin{figure}[H]
-\centering
+\[
+    F = b\,\overline{d} + \overline{a}\,\overline{c}\,d
+\]
+\yanda
 \begin{tikzpicture}[scale=0.8]
     \draw (0,0) grid (4,4);
     \node[above, font=\footnotesize] at (0.5, 4) {00};
@@ -761,19 +761,13 @@ Fonksiyon aşağıdaki dört değişkenli Karno haritasına yerleştirilir ve gr
     \node[sinyalmavi, font=\footnotesize] (lab2) at (5.5, 4.3) {$\overline{a}\,\overline{c}\,d$};
     \draw[thin, sinyalmavi, opacity=0.5] (1.95, 3.95) -- (lab2.west);
 \end{tikzpicture}
-\caption*{Örnek B.6: $F$ fonksiyonunun 4 değişkenli Karno haritası ile sadeleştirilmesi}
-\end{figure}
-
-Gruplandırma sonucunda:
-
-\[
-    F = b\,\overline{d} + \overline{a}\,\overline{c}\,d
-\]
+\captionof*{figure}{Örnek~\ref{orn:bb-fonksiyonunu-karno-haritasi-ile-sadelestirin-3}: $F$ fonksiyonunun 4 değişkenli Karno haritası ile sadeleştirilmesi}
+\end{yanyana}
 \end{ornek}
 
 \subsubsection{Beş ve Altı Değişkenli Karno Haritaları}
 
-Dört değişkenden fazlası için tek bir Karno haritası yeterli olmaz. Beş değişkenli fonksiyon iki adet $4 \times 4$ haritayla, altı değişkenli fonksiyon ise dört adet $4 \times 4$ haritayla gösterilir. Her harita beşinci (ve altıncı) değişkenin belirli bir değerine karşılık gelir. \textbf{Aynı konumdaki hücreler haritalar arasında komşu sayılır}; gruplama yapılırken bu komşuluk göz önünde bulundurulmalıdır. Aşağıdaki şekillerde haritalar üç boyutlu perspektifle gösterilmiştir; arka katmandaki hücreler ön katmandaki aynı konumdaki hücrelerle komşudur.
+Dört değişkenden fazlası için tek bir Karno haritası yeterli olmaz. Beş değişkenli fonksiyon iki adet $4 \times 4$ haritayla, altı değişkenli fonksiyon ise dört adet $4 \times 4$ haritayla gösterilir. Her harita beşinci (ve altıncı) değişkenin belirli bir değerine karşılık gelir. \textbf{Aynı konumdaki hücreler haritalar arasında komşu sayılır}; gruplama yapılırken bu komşuluk göz önünde bulundurulmalıdır. Aşağıdaki şekillerde haritalar üç boyutlu görünümle gösterilmiştir; arka katmandaki hücreler ön katmandaki aynı konumdaki hücrelerle komşudur.
 
 \begin{figure}[H]
 \centering
@@ -919,9 +913,9 @@ Dört değişkenden fazlası için tek bir Karno haritası yeterli olmaz. Beş d
     \end{scope}
 
     % Katmanlar arası oklar ve etiketler (iki harita arasındaki boşlukta)
-    \draw[<->, very thick, sinyalkirmizi] (12.95, 2.0) -- (16.55, 2.0);
+    \draw[<->, very thick, sinyalkirmizi] (12.95, 2.0) -- (14.45, 2.0);
     \node[sinyalkirmizi, font=\small, fill=white, inner sep=1pt] at (13.75, 2.4) {$c \cdot d$};
-    \draw[<->, thick, sinyalyesil] (12.95, 3.5) -- (17.55, 3.5);
+    \draw[<->, thick, sinyalyesil] (12.95, 3.5) -- (14.45, 3.5);
     \node[sinyalyesil, font=\small, fill=white, inner sep=1pt] at (13.75, 3.9) {$\overline{b}\,\overline{c}\,d\,\overline{e}$};
 
 \end{tikzpicture}
@@ -1205,7 +1199,7 @@ Dört değişkenden fazlası için tek bir Karno haritası yeterli olmaz. Beş d
 \label{fig:B.karno6}
 \end{figure}
 
-Altı değişkenli haritanın yapısı Şekil~\ref{fig:B.karno6}'da gösterilmektedir. Değişken sayısı arttıkça Karno haritası hızla karmaşıklaşır ve elle çözüm zorlaşır. Yedi ve üzeri değişken için üç boyutlu gösterim bile olanaklı değildir. Bu nedenle beşten fazla değişkenli fonksiyonlar için bir sonraki alt bölümde tanıtılacak Quine--McCluskey algoritması tercih edilir.
+Altı değişkenli haritanın yapısı Şekil~\ref{fig:B.karno6}'da gösterilmektedir. Değişken sayısı arttıkça Karno haritası hızla karmaşıklaşır ve elle çözüm zorlaşır. Yedi ve üzeri değişken için üç boyutlu gösterim bile kullanışlı değildir. Bu nedenle beşten fazla değişkenli fonksiyonlar için bir sonraki alt bölümde tanıtılacak Quine--McCluskey algoritması tercih edilir.
 
 \subsection{Önemsenmeyen Durumlar}
 
@@ -1215,14 +1209,20 @@ Bazı giriş kombinasyonları uygulamada hiçbir zaman gerçekleşmez ya da ger�
 
 Önemsenmeyen durumlar özellikle denetim birimi tasarımlarında sıkça karşılaşılır; çünkü buyruğun işlem kodu alanındaki bazı bit kombinasyonları geçerli bir buyrukla eşleşmez (bu ekin ilerleyen bölümlerinde bunun bir örneği verilecektir).
 
-\begin{ornek}[B.7]
+\begin{ornek}
+\label{orn:bb-bir-bcd-ikilik-kodlanmis-onluk}
 Bir BCD (ikilik Kodlanmış Onluk) -- sayısal gösterimde yalnızca 0000'dan 1001'e kadar olan kombinasyonlar geçerlidir (onluk 0--9). $F(a,b,c,d) = \Sigma(1, 3, 5, 7, 9)$ fonksiyonunu, geçersiz BCD kombinasyonlarını ($m_{10}$--$m_{15}$) önemsenmeyen durum olarak kullanarak sadeleştirin.
 
-\textbf{Çözüm:}
-
+\cozum
 Önemsenmeyen durumlar: $d = \{10, 11, 12, 13, 14, 15\}$.
 
-\begin{center}
+\begin{yanyana}{5.7cm}
+Önemsenmeyen durumlar (X) gruplama sırasında 1 gibi ele alınarak büyük bir grup oluşturulur. Sütun 01 ve 11'deki tüm hücreler (1 ve X değerleri) tek bir $4 \times 2$ grup oluşturur. Bu grup yalnızca $d$ değişkenine bağlıdır:
+\[
+F = d
+\]
+Önemsenmeyen durumlar kullanılmasaydı, sonuç çok daha karmaşık olurdu. BCD'de 10--15 kombinasyonları hiçbir zaman oluşmadığından, bu sadeleştirme güvenlidir.
+\yanda
 \begin{tikzpicture}[scale=0.8]
     \draw[thick] (0,0) grid (4,4);
     \foreach \col/\lbl in {0/00, 1/01, 2/11, 3/10} {
@@ -1265,13 +1265,7 @@ Bir BCD (ikilik Kodlanmış Onluk) -- sayısal gösterimde yalnızca 0000'dan 10
     \node[sinyalmavi, font=\footnotesize] (labD) at (5.0, 2.0) {$d$};
     \draw[thin, sinyalmavi, opacity=0.5] (2.95, 2.0) -- (labD.west);
 \end{tikzpicture}
-\end{center}
-
-Önemsenmeyen durumlar (X) gruplama sırasında 1 gibi ele alınarak büyük bir grup oluşturulur. Sütun 01 ve 11'deki tüm hücreler (1 ve X değerleri) tek bir $4 \times 2$ grup oluşturur. Bu grup yalnızca $d$ değişkenine bağlıdır:
-\[
-F = d
-\]
-Önemsenmeyen durumlar kullanılmasaydı, sonuç çok daha karmaşık olurdu. BCD'de 10--15 kombinasyonları hiçbir zaman oluşmadığından, bu sadeleştirme güvenlidir.
+\end{yanyana}
 \end{ornek}
 
 
@@ -1279,7 +1273,7 @@ F = d
 \subsection{Quine--McCluskey Algoritması}
 \index{Quine--McCluskey algoritması}
 
-Karno haritası 6 değişkene kadar (üç boyutlu gösterimle) uygulanabilir; ancak 7 ve üzeri değişken için üç boyutlu gösterim bile olanaklı değildir ve görsel gruplama güvenilirliğini yitirir. \textbf{Quine--McCluskey algoritması}, 1952'de Willard Van Orman Quine tarafından önerilmiş~\cite{quine1952} ve 1956'da Edward McCluskey tarafından geliştirilmiş~\cite{mccluskey1956} tablo tabanlı bir yöntemdir. Karno haritasıyla aynı sonucu verir, ancak herhangi bir sayıda değişkenle çalışabilir ve bir bilgisayar programıyla kolayca gerçekleştirilebilir.
+Karno haritası 6 değişkene kadar (üç boyutlu gösterimle) uygulanabilir; ancak 7 ve üzeri değişken için üç boyutlu gösterim bile kullanışlı değildir ve görsel gruplama güvenilirliğini yitirir. \textbf{Quine--McCluskey algoritması}, 1952'de Willard Van Orman Quine tarafından önerilmiş~\cite{quine1952} ve 1956'da Edward McCluskey tarafından geliştirilmiş~\cite{mccluskey1956} tablo tabanlı bir yöntemdir. Karno haritasıyla aynı sonucu verir, ancak herhangi bir sayıda değişkenle çalışabilir ve bir bilgisayar programıyla kolayca gerçekleştirilebilir.
 
 Algoritma iki aşamadan oluşur:
 
@@ -1289,11 +1283,11 @@ Fonksiyonun 1 ürettiği mini terimler, içerdikleri 1 bitlerinin sayısına gö
 \subsubsection{Aşama 2: Temel Asal Kapsayanları Seçme}
 Bir kapsama tablosu oluşturulur. Satırlar asal kapsayanları, sütunlar mini terimleri temsil eder. Yalnızca tek bir asal kapsayan tarafından kapsanan mini terimler, o asal kapsayanı \textbf{temel asal kapsayan} (İngilizcesi: \textit{essential prime implicant}) kılar. Temel asal kapsayanlar seçildikten sonra, kalan mini terimler için en az sayıda asal kapsayan seçilerek en yalın ifade elde edilir.
 
-\begin{ornek}[B.8]
+\begin{ornek}
+\label{orn:bb-fonksiyonunu-quine-mccluskey-algoritmasiyla-sadelestirin}
 $F(a,b,c,d) = \Sigma(0, 1, 2, 5, 6, 7, 8, 9, 10, 14)$ fonksiyonunu Quine--McCluskey algoritmasıyla sadeleştirin.
 
-\textbf{Çözüm:}
-
+\cozum
 \textbf{Aşama 1:} Mini terimler 1-bit sayısına göre gruplanır ve komşu gruplar birleştirilir:
 
 \begin{center}
@@ -1305,23 +1299,23 @@ $F(a,b,c,d) = \Sigma(0, 1, 2, 5, 6, 7, 8, 9, 10, 14)$ fonksiyonunu Quine--McClus
 0 (sıfır 1) & $m_0$: 0000 & (0,1): 000$-$ & $\checkmark$ & (0,1,8,9): $-$00$-$ & \textbf{AK} \\
 1 (bir 1)   & $m_1$: 0001 & (0,2): 00$-$0 & $\checkmark$ & (0,2,8,10): $-$0$-$0 & \textbf{AK} \\
              & $m_2$: 0010 & (0,8): $-$000 & $\checkmark$ & (2,6,10,14): $-$$-$10 & \textbf{AK} \\
-             & $m_8$: 1000 & (1,5): 0$-$01 & $\checkmark$ & & \\
+             & $m_8$: 1000 & (1,5): 0$-$01 & \textbf{AK} & & \\
 2 (iki 1)   & $m_5$: 0101 & (1,9): $-$001 & $\checkmark$ & & \\
              & $m_6$: 0110 & (2,6): 0$-$10 & $\checkmark$ & & \\
              & $m_9$: 1001 & (2,10): $-$010 & $\checkmark$ & & \\
              & $m_{10}$: 1010 & (8,9): 100$-$ & $\checkmark$ & & \\
 3 (üç 1)    & $m_7$: 0111 & (8,10): 10$-$0 & $\checkmark$ & & \\
              & $m_{14}$: 1110 & (5,7): 01$-$1 & \textbf{AK} & & \\
-             &              & (6,7): 011$-$ & $\checkmark$ & & \\
+             &              & (6,7): 011$-$ & \textbf{AK} & & \\
              &              & (6,14): $-$110 & $\checkmark$ & & \\
              &              & (10,14): 1$-$10 & $\checkmark$ & & \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\textbf{Asal kapsayanlar (AI):} $-$00$-$ ($bd'$ yerine $\overline{b}\,\overline{c}$), $-$0$-$0 ($\overline{b}\,\overline{d}$), $-$$-$10 ($c\overline{d}$), 01$-$1 ($\overline{a}bd$).
+\textbf{Asal kapsayanlar (AK):} $-$00$-$ ($\overline{b}\,\overline{c}$), $-$0$-$0 ($\overline{b}\,\overline{d}$), $-$$-$10 ($c\overline{d}$), 0$-$01 ($\overline{a}\,\overline{c}d$), 01$-$1 ($\overline{a}bd$), 011$-$ ($\overline{a}bc$).
 
-\textbf{Aşama 2: Kaplama tablosu}
+\textbf{Aşama 2: Kapsama tablosu}
 
 \begin{center}
 \small
@@ -1332,12 +1326,14 @@ $F(a,b,c,d) = \Sigma(0, 1, 2, 5, 6, 7, 8, 9, 10, 14)$ fonksiyonunu Quine--McClus
 $\overline{b}\,\overline{c}$ & $\times$ & $\times$ & & & & & $\times$ & $\times$ & & \\
 $\overline{b}\,\overline{d}$ & $\times$ & & $\times$ & & & & $\times$ & & $\times$ & \\
 $c\overline{d}$ & & & $\times$ & & $\times$ & & & & $\times$ & $\times$ \\
+$\overline{a}\,\overline{c}d$ & & $\times$ & & $\times$ & & & & & & \\
 $\overline{a}bd$ & & & & $\times$ & & $\times$ & & & & \\
+$\overline{a}bc$ & & & & & $\times$ & $\times$ & & & & \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-$m_5$ ve $m_7$ yalnızca $\overline{a}bd$ tarafından kapsandığından bu asal kapsayan \textbf{temel}dir. Kalan mini terimler için $\overline{b}\,\overline{c}$ ve $c\overline{d}$ seçildiğinde tüm mini terimler kapsanır:
+$m_9$ yalnızca $\overline{b}\,\overline{c}$, $m_{14}$ yalnızca $c\overline{d}$ tarafından kapsandığından bu iki asal kapsayan \textbf{temel}dir. Kalan $m_5$ ve $m_7$ için ikisini birden kapsayan $\overline{a}bd$ seçildiğinde tüm mini terimler kapsanır:
 
 \[
 F = \overline{b}\,\overline{c} + c\overline{d} + \overline{a}bd
@@ -1386,40 +1382,40 @@ def quine_mccluskey(degisken_sayisi, birler):
     # --- Aşama 2: Temel asal kapsayanları seçme ---
     kalan = set(birler)   # Henüz kapsanmamış mini terimler
     sonuc = []
-    for mini_terimler, desen in asal:
+    for mini_terimler, oruntu in asal:
         # Bu kapsayanın özel olarak kapsadığı terimler var mı?
         diger = set()
         for mt2, d2 in asal:
-            if d2 != desen:
+            if d2 != oruntu:
                 diger |= (mt2 & kalan)
         ozel = (mini_terimler & kalan) - diger
-        if ozel:   # Temel asal kapsayan — seçilmeli
-            sonuc.append(desen)
+        if ozel:   # Temel asal kapsayan, seçilmeli
+            sonuc.append(oruntu)
             kalan -= mini_terimler
     # Kalan terimleri kapsamak için ek kapsayanlar
-    for mini_terimler, desen in asal:
+    for mini_terimler, oruntu in asal:
         if kalan and (mini_terimler & kalan):
-            sonuc.append(desen)
+            sonuc.append(oruntu)
             kalan -= mini_terimler
     return sonuc
 
 # --- Örnek: F(a,b,c,d) = Σ(0,1,2,5,6,7,8,9,10,14) ---
 sonuc = quine_mccluskey(4, [0, 1, 2, 5, 6, 7, 8, 9, 10, 14])
 print("Asal kapsayanlar:")
-for desen in sonuc:
+for oruntu in sonuc:
     degiskenler = 'abcd'
     terim = []
-    for i, bit in enumerate(desen):
+    for i, bit in enumerate(oruntu):
         if bit == '1': terim.append(degiskenler[i])
         elif bit == '0': terim.append(degiskenler[i] + "'")
-    print(f"  {desen}  ->  {''.join(terim)}")
+    print(f"  {oruntu}  ->  {''.join(terim)}")
 # Çıktı:
 #   --10  ->  cd'        ($c\overline{d}$)
 #   -00-  ->  b'c'       ($\overline{b}\,\overline{c}$)
 #   01-1  ->  a'bd       ($\overline{a}\,b\,d$)
 \end{lstlisting}
 
-\noindent Çıktıdaki her desende ``1'' ilgili değişkenin kendisini, ``0'' tümleyenini, ``$-$'' ise o değişkenin sonuca etki etmediğini gösterir. Program, Örnek~B.8'deki elle çözdüğümüz sonucun aynısını üretir: $F = \overline{b}\,\overline{c} + c\overline{d} + \overline{a}\,b\,d$.
+\noindent Çıktıdaki her örüntüde ``1'' ilgili değişkenin kendisini, ``0'' tümleyenini, ``$-$'' ise o değişkenin sonuca etki etmediğini gösterir. Program, Örnek~\ref{orn:bb-fonksiyonunu-quine-mccluskey-algoritmasiyla-sadelestirin}'deki elle çözdüğümüz sonucun aynısını üretir: $F = \overline{b}\,\overline{c} + c\overline{d} + \overline{a}\,b\,d$.
 
 
 \section{Birleşik Yapı Taşları}
@@ -1450,26 +1446,26 @@ Toplam çıkışı Dışlayan VEYA kapısıyla, elde çıkışı VE kapısıyla 
 \centering
 \begin{tikzpicture}[kapiboy, scale=1.1, transform shape]
     % Kapılar
-    \node[xor gate US, draw, thick, fill=blokgri, inputs={nn}] (xor1) at (4, 0.8) {};
-    \node[and gate US, draw, thick, fill=blokgri, inputs={nn}] (and1) at (4, -0.8) {};
+    \node[xor gate US, draw, thick, fill=blokgri, inputs={nn}] (xor1) at (2.8, 0.8) {};
+    \node[and gate US, draw, thick, fill=blokgri, inputs={nn}] (and1) at (2.8, -0.8) {};
     % Giriş noktaları
     \coordinate (startA) at (0, 0.4);
     \coordinate (startB) at (0, -0.4);
     \node[left] at (startA) {$A$};
     \node[left] at (startB) {$B$};
     % A dallanma noktası
-    \draw (startA) -- ++(1.8,0) coordinate (Asplit);
+    \draw (startA) -- ++(1.0,0) coordinate (Asplit);
     \filldraw (Asplit) circle (2pt);
     \draw (Asplit) |- (xor1.input 1);
     \draw (Asplit) |- (and1.input 1);
     % B dallanma noktası
-    \draw (startB) -- ++(1.3,0) coordinate (Bsplit);
+    \draw (startB) -- ++(0.5,0) coordinate (Bsplit);
     \filldraw (Bsplit) circle (2pt);
     \draw (Bsplit) |- (xor1.input 2);
     \draw (Bsplit) |- (and1.input 2);
     % Çıkışlar
-    \draw[okstil] (xor1.output) -- ++(1.2,0) node[right, font=\footnotesize] {$S$ (Toplam)};
-    \draw[okstil] (and1.output) -- ++(1.2,0) node[right, font=\footnotesize] {$C$ (Elde)};
+    \draw[okstil] (xor1.output) -- ++(0.6,0) node[right, font=\footnotesize] {$S$ (Toplam)};
+    \draw[okstil] (and1.output) -- ++(0.6,0) node[right, font=\footnotesize] {$C$ (Elde)};
 \end{tikzpicture}
 \caption{Yarım toplayıcı devresi: bir Dışlayan VEYA ve bir VE kapısından oluşur}
 \label{fig:B.yarim-toplayici}
@@ -1529,8 +1525,8 @@ S = A \oplus B \oplus C_{\text{in}}, \qquad C_{\text{out}} = A \cdot B + C_{\tex
     \draw (and2.output) -- ++(0.6,0) coordinate (A2out);
     \draw (A2out) -- (A2out |- or1.input 1) -- (or1.input 1);
     % === Çıkışlar ===
-    \draw[okstil] (xor2.output) -- ++(1.5,0) node[right] {$S$ (Toplam)};
-    \draw[okstil] (or1.output) -- ++(1.2,0) node[right] {$C_{\text{out}}$ (Elde)};
+    \draw[okstil] (xor2.output) -- ++(0.7,0) node[right] {$S$ (Toplam)};
+    \draw[okstil] (or1.output) -- ++(0.7,0) node[right] {$C_{\text{out}}$ (Elde)};
     % === Yarım toplayıcı grupları ===
     \node[draw, dashed, rounded corners, inner sep=8pt,
           fit=(xor1)(and1),
@@ -1553,7 +1549,7 @@ $n$ bitlik iki sayıyı toplamak için $n$ adet tam toplayıcı zincirleme bağl
 \begin{tikzpicture}[scale=0.8, transform shape]
     \tikzset{
         fa/.style={draw, rectangle, minimum width=2cm, minimum height=1.6cm,
-                   fill=blokmavi, font=\small, thick, align=center}
+                   fill=white, font=\small, thick, align=center}
     }
     % Tam toplayıcı blokları — en anlamlı bit (3) solda, en az anlamlı bit (0) sağda
     \foreach \i in {0,...,3} {
@@ -1581,11 +1577,11 @@ $n$ bitlik iki sayıyı toplamak için $n$ adet tam toplayıcı zincirleme bağl
 \label{fig:B.dalgali-elde}
 \end{figure}
 
-\begin{ornek}[B.9]
+\begin{ornek}
+\label{orn:bb-1011-ile-0110-sayilarini-bitlik}
 $A = 1011_2$ ($11_{10}$) ile $B = 0110_2$ ($6_{10}$) sayılarını 4 bitlik dalgalı elde toplayıcı ile toplayın.
 
-\textbf{Çözüm:}
-
+\cozum
 Her basamak en az anlamlı bitten (LSB) başlayarak hesaplanır:
 
 \begin{center}
@@ -1613,31 +1609,31 @@ Kod çözücü (İngilizcesi: \emph{decoder}), $n$ bitlik bir ikilik girişi $2^
 \subsubsection{Kullanım alanları}
 Kod çözücüler çağdaş işlemci ve bellek tasarımının birçok yerinde temel yapı taşıdır:
 \begin{itemize}
-  \item \textbf{Bellek adres kod çözücüsü:} $n$ bitlik bellek adresini, $2^n$ hücreden yalnızca birini etkinleştiren seçim sinyaline dönüştürür. Büyük belleklerde tek bir kod çözücü yerine çok katmanlı (hiyerarşik) bir yapı kullanılır; bir katman satırı, diğeri sütunu seçer (Bölüm~\ref{chap:bellek}).
-  \item \textbf{Buyruk kod çözücüsü:} RISC-V'te 32 bitlik buyruğun 7 bitlik \emph{opcode} alanı bir kod çözücüye girer; çıkış, buyruğun türünü (R, I, S, B, U, J) ve denetim sinyallerini (ALU işlemi, yazmaç yazma izni, bellek yazma/okuma) belirler (Bölüm~\ref{chap:islemci-tasarimi}).
-  \item \textbf{Yazmaç öbeği yazma kapısı:} 32 yazmaçlı öbekte yazma yapılırken, 5 bitlik hedef yazmaç numarasını (\emph{rd}) 32 yazmaçtan birinin yazma girişine yönlendiren 5×32 kod çözücü kullanılır.
+  \item \textbf{Bellek adres kod çözücüsü:} $n$ bitlik bellek adresini, $2^n$ hücreden yalnızca birini etkinleştiren seçim sinyaline dönüştürür. Büyük belleklerde tek bir kod çözücü yerine çok katmanlı (hiyerarşik) bir yapı kullanılır; bir katman satırı, öteki sütunu seçer (Bölüm~\ref{chap:bellek}).
+  \item \textbf{Buyruk kod çözücüsü:} RISC-V'te 32 bitlik buyruğun 7 bitlik işlem kodu (\emph{opcode}) alanı bir kod çözücüye girer; çıkış, buyruğun türünü (R, I, S, B, U, J) ve denetim sinyallerini (AMB işlemi, yazmaç yazma izni, bellek yazma/okuma) belirler (Bölüm~\ref{chap:islemci-tasarimi}).
+  \item \textbf{Yazmaç öbeği yazma kapısı:} 32 yazmaçlı öbekte yazma yapılırken, 5 bitlik sonuç yazmacı numarasını (\emph{rd}) 32 yazmaçtan birinin yazma girişine yönlendiren 5×32 kod çözücü kullanılır.
   \item \textbf{Yedi-parçalı gösterge sürücüsü:} Dört bitlik ikilik değeri, yedi LED'in hangilerinin yanacağını belirleyen çıkışlara dönüştürür (0--9 onluk veya 0--F onaltılık gösterim için).
   \item \textbf{Ters-çoklayıcı (demultiplexer):} Etkinleştirme girişi veri olarak kullanıldığında, kod çözücü tek bir giriş verisini seçilen bir çıkışa aktaran ters-çoklayıcıya dönüşür.
 \end{itemize}
 
 \subsubsection{3×8 Kod Çözücü}
-3×8 kod çözücü, üç bitlik girişi $2^3 = 8$ çıkıştan tam olarak birine yönlendirir. Şekil~\ref{fig:B.10} bu devrenin (a) blok diyagramını, (b) doğruluk tablosunu ve (c) kapı düzeyindeki gerçeklenişini bir arada gösterir. Üç giriş ($x$, $y$, $z$) DEĞİL kapılarıyla altı dikey hatta yayılır ($x$, $\overline{x}$, $y$, $\overline{y}$, $z$, $\overline{z}$); sekiz üç-girişli VE kapısı bu hatlardan uygun üçünü alarak $D_0 = \overline{x}\,\overline{y}\,\overline{z}$'ten $D_7 = xyz$'ye kadar tüm mini terimleri üretir. Doğruluk tablosundan görüldüğü gibi, herhangi bir giriş bileşiminde yalnızca bir çıkış 1 olur.
+3×8 kod çözücü, üç bitlik girişi $2^3 = 8$ çıkıştan tam olarak birine yönlendirir. Şekil~\ref{fig:B.10} bu devrenin (a) blok şemasını, (b) doğruluk tablosunu ve (c) kapı düzeyindeki gerçeklenişini bir arada gösterir. Üç giriş ($x$, $y$, $z$) DEĞİL kapılarıyla altı dikey hatta yayılır ($x$, $\overline{x}$, $y$, $\overline{y}$, $z$, $\overline{z}$); sekiz üç-girişli VE kapısı bu hatlardan uygun üçünü alarak $D_0 = \overline{x}\,\overline{y}\,\overline{z}$'ten $D_7 = xyz$'ye kadar tüm mini terimleri üretir. Doğruluk tablosundan görüldüğü gibi, herhangi bir giriş bileşiminde yalnızca bir çıkış 1 olur.
 
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[circuit logic US, huge circuit symbols, scale=0.62]
   % ====== SOL ÜST: BLOK DİYAGRAM ======
   \begin{scope}[shift={(-6, -2)}]
-    \node[draw, thick, fill=blokmavi!15, minimum width=2.5cm, minimum height=4.5cm,
-          font=\small\bfseries, align=center] (dec) at (0,0) {3×8\\Kod\\Çözücü};
+    \node[draw, thick, fill=white, minimum width=2.5cm, minimum height=4.5cm,
+          font=\bfseries, align=center] (dec) at (0,0) {3×8\\Kod\\Çözücü};
     \foreach \i/\lbl/\ypos in {0/$x$/-1, 1/$y$/0, 2/$z$/1} {
-        \draw[->] (-2.8, \ypos) -- (dec.west |- 0,\ypos);
-        \node[left, font=\small] at (-2.8, \ypos) {\lbl};
+        \draw[okstil] ($(dec.west |- 0,\ypos)+(-1.935,0)$) -- (dec.west |- 0,\ypos);
+        \node[anchor=east, font=\small] at ($(dec.west |- 0,\ypos)+(-2.0,0)$) {\lbl};
     }
     \foreach \i/\ypos in {0/2.8, 1/2.0, 2/1.2, 3/0.4, 4/-0.4, 5/-1.2, 6/-2.0, 7/-2.8} {
-        \draw[->] (dec.east |- 0,\ypos) -- ++(1.5,0) node[right, font=\small] {$D_{\i}$};
+        \draw[okstil] (dec.east |- 0,\ypos) -- ++(1.935,0) node[right, font=\small] {$D_{\i}$};
     }
-    \node[below, font=\footnotesize] at (0, -4.7) {(a) Blok diyagram};
+    \node[below, font=\footnotesize] at (0, -4.7) {(a) Blok şeması};
   \end{scope}
 
   % ====== SOL ALT: DOĞRULUK TABLOSU ======
@@ -1751,20 +1747,20 @@ Kod çözücüler çağdaş işlemci ve bellek tasarımının birçok yerinde te
   % (c) etiketi scope dışında, (a) ve (b) ile aynı boyut
   \node[below, font=\footnotesize] at (7.5, -18.2) {(c) Kapı düzeyinde gerçekleme};
 \end{tikzpicture}
-\caption[3×8 kod çözücü]{3×8 kod çözücü: (a) blok diyagram, (b) doğruluk tablosu, (c) kapı düzeyinde gerçekleme}
+\caption[3×8 kod çözücü]{3×8 kod çözücü: (a) blok şeması, (b) doğruluk tablosu, (c) kapı düzeyinde gerçekleme}
 \label{fig:B.10}
 \end{figure}
 
 \subsubsection{Etkinleştirme girişi ve hiyerarşik tasarım}
-Çoğu kod çözücünün bir \emph{etkinleştirme} (enable) girişi bulunur. Etkinleştirme 0 olduğunda bütün çıkışlar 0'a zorlanır; 1 olduğunda kod çözücü normal çalışır. Bu giriş iki amaca hizmet eder: büyük kod çözücüleri küçüklerden birleştirmek ve kod çözücüyü belirli zaman aralıklarında devre dışı bırakmak. Örneğin 3×8 kod çözücü, iki 2×4 kod çözücüyle kurulabilir (Şekil~\ref{fig:B.dec-hierarchical}). En anlamlı giriş biti doğrudan bir 2×4'ün etkinleştirme girişine, tümleyeni de diğerine verilir. Bit 0 iken alt kod çözücü $D_0$--$D_3$'ü üretir; bit 1 iken üst kod çözücü $D_4$--$D_7$'yi üretir. Aynı yöntemle 32 yazmaçlık öbek için 5×32 kod çözücü, dört adet 3×8 ve bir adet 2×4 ile elde edilir.
+Çoğu kod çözücünün bir \emph{etkinleştirme} (enable) girişi bulunur. Etkinleştirme 0 olduğunda bütün çıkışlar 0'a zorlanır; 1 olduğunda kod çözücü normal çalışır. Bu giriş iki amaca hizmet eder: büyük kod çözücüleri küçüklerden birleştirmek ve kod çözücüyü belirli zaman aralıklarında devre dışı bırakmak. Örneğin 3×8 kod çözücü, iki 2×4 kod çözücüyle kurulabilir (Şekil~\ref{fig:B.dec-hierarchical}). En anlamlı giriş biti doğrudan bir 2×4'ün etkinleştirme girişine, tümleyeni de ötekine verilir. Bit 0 iken alt kod çözücü $D_0$--$D_3$'ü üretir; bit 1 iken üst kod çözücü $D_4$--$D_7$'yi üretir. Aynı yöntemle 32 yazmaçlık öbek için 5×32 kod çözücü, dört adet 3×8 ve bir adet 2×4 ile elde edilir.
 
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[circuit logic US, scale=0.75, transform shape]
   % Üst kod çözücü (merkez y=3) ve alt kod çözücü (merkez y=-2.3 — DEĞİL-E dikey mesafesi üst tarafıyla eşit olsun diye 0.7 yukarıda)
-  \node[draw, thick, fill=blokmavi!15, minimum width=2.4cm, minimum height=2.5cm,
+  \node[draw, thick, fill=white, minimum width=2.4cm, minimum height=2.5cm,
         font=\footnotesize\bfseries, align=center] (ust) at (0, 3) {2×4\\Kod\\Çözücü};
-  \node[draw, thick, fill=blokmavi!15, minimum width=2.4cm, minimum height=2.5cm,
+  \node[draw, thick, fill=white, minimum width=2.4cm, minimum height=2.5cm,
         font=\footnotesize\bfseries, align=center] (alt) at (0, -2.3) {2×4\\Kod\\Çözücü};
 
   % Pin numaraları (block iç kenarında): A1 = y (MSB), A0 = z (LSB)
@@ -1775,19 +1771,19 @@ Kod çözücüler çağdaş işlemci ve bellek tasarımının birçok yerinde te
 
   % y girişi — junction (-3.6, 3.5), düz yatayla üst bloğa
   \coordinate (ybr) at (-3.6, 3.5);
-  \draw[->] (-5, 3.5) node[left, font=\small] {$y$} -- (ust.west |- 0, 3.5);
+  \draw[->] (-4.5, 3.5) node[left, font=\small] {$y$} -- (ust.west |- 0, 3.5);
   \draw[->] (ybr) |- (alt.west |- 0, -1.8);
   \fill (ybr) circle (1.5pt);
 
   % z girişi — junction (-3.8, 2.5) y junction'un solunda; dikey hat y dikey hattının solunda iniyor
   \coordinate (zbr) at (-3.8, 2.5);
-  \draw[->] (-5, 2.5) node[left, font=\small] {$z$} -- (ust.west |- 0, 2.5);
+  \draw[->] (-4.5, 2.5) node[left, font=\small] {$z$} -- (ust.west |- 0, 2.5);
   \draw[->] (zbr) |- (alt.west |- 0, -2.8);
   \fill (zbr) circle (1.5pt);
 
   % x girişi + DEĞİL
   \node[not gate US, draw, thick] (notx) at (-2.5, 0) {};
-  \draw[->] (-5, 0) node[left, font=\small] {$x$} -- (notx.input);
+  \draw[->] (-4.5, 0) node[left, font=\small] {$x$} -- (notx.input);
   \coordinate (xbr) at (-3.4, 0);
   \fill (xbr) circle (1.5pt);
 
@@ -1800,10 +1796,10 @@ Kod çözücüler çağdaş işlemci ve bellek tasarımının birçok yerinde te
 
   % Çıkışlar — alt blok 0.7 yukarı kaydığı için pin koordinatları da kaydı
   \foreach \i/\y in {4/3.7, 5/3.2, 6/2.7, 7/2.2} {
-    \draw[->] (ust.east |- 0, \y) -- ++(1.2, 0) node[right, font=\small] {$D_\i$};
+    \draw[->] (ust.east |- 0, \y) -- ++(0.9, 0) node[right, font=\small] {$D_\i$};
   }
   \foreach \i/\y in {0/-1.5, 1/-2.0, 2/-2.5, 3/-3.0} {
-    \draw[->] (alt.east |- 0, \y) -- ++(1.2, 0) node[right, font=\small] {$D_\i$};
+    \draw[->] (alt.east |- 0, \y) -- ++(0.9, 0) node[right, font=\small] {$D_\i$};
   }
 \end{tikzpicture}
 \caption[3×8 kod çözücünün iki 2×4 kod çözücüyle oluşturulması]{3×8 kod çözücünün iki 2×4 kod çözücü ve bir DEĞİL kapısıyla oluşturulması; $x$ etkinleştirme sinyali hangi alt kod çözücünün etkin olduğunu seçer}
@@ -1813,11 +1809,12 @@ Kod çözücüler çağdaş işlemci ve bellek tasarımının birçok yerinde te
 \subsubsection{Kod çözücü ile Boole fonksiyonu gerçekleme}
 Kod çözücünün her çıkışı bir mini terime denk geldiğinden, $n$-değişkenli herhangi bir Boole fonksiyonu, bir $n$:$2^n$ kod çözücü ve tek bir VEYA kapısıyla iki katlı bir devre olarak gerçekleştirilebilir. Yöntem basittir. Fonksiyonun SÇT (standart çarpımlar toplamı, İngilizcesi: \emph{sum of products}) biçimindeki mini terimlerine karşılık gelen kod çözücü çıkışları bir VEYA kapısında toplanır. Aynı kod çözücünün çıkışlarını birden çok VEYA kapısıyla paylaştırarak tek geçişte birden çok fonksiyon da üretilebilir; bu yaklaşım küçük ölçekli tümleşim (SSİ) döneminde birleşik mantık tasarımının en hızlı yollarından biriydi ve bugün hâlâ salt okunur bellek (ROM) tabanlı fonksiyon tabloları ile aynı ilkeye dayanır.
 
-\begin{ornek}[B.10]
+\begin{ornek}
+\label{orn:bb-degiskenli-iki-fonksiyonu-tek-bir}
 Üç değişkenli iki fonksiyonu tek bir 3×8 kod çözücü ile gerçekleyin:
 \[ F_1(x,y,z) = \Sigma(1, 2, 4, 7), \qquad F_2(x,y,z) = \Sigma(3, 5, 6, 7). \]
 
-\textbf{Çözüm.}
+\cozum
 3×8 kod çözücünün çıkışları $D_0$--$D_7$ sırasıyla $\overline{x}\overline{y}\overline{z}, \overline{x}\overline{y}z, \ldots, xyz$ mini terimlerini üretir. $F_1$ için 1, 2, 4 ve 7 indisli mini terimler bir VEYA kapısında toplanır:
 \[ F_1 = D_1 + D_2 + D_4 + D_7. \]
 $F_2$ için benzer biçimde:
@@ -1827,7 +1824,7 @@ Her iki fonksiyon tek bir 3×8 kod çözücü ve iki adet 4-girişli VEYA kapıs
 \begin{center}
 \begin{tikzpicture}[circuit logic US, scale=0.75, transform shape]
   % 3×8 kod çözücü bloğu
-  \node[draw, thick, fill=blokmavi!15, minimum width=2.5cm, minimum height=6.5cm,
+  \node[draw, thick, fill=white, minimum width=2.5cm, minimum height=6.5cm,
         font=\small\bfseries, align=center] (dec) at (0, 0) {3×8\\Kod\\Çözücü};
 
   % Girişler x, y, z
@@ -1874,9 +1871,9 @@ Her iki fonksiyon tek bir 3×8 kod çözücü ve iki adet 4-girişli VEYA kapıs
 RISC-V işlemcisinin denetim ve veri yolu birimlerinde kod çözücüler birden çok yerde tekrarlanır:
 
 \begin{itemize}[nosep]
-  \item \textbf{Buyruk türü çözme:} 32 bitlik buyruğun \texttt{opcode} alanı (\texttt{instruction[6:0]}) etkin opcode'lar için seyrek bir kod çözücü ağına girer. Çıkış buyruk türünü (R, I, S, B, U, J) ve birinci kademe denetim sinyallerini (\texttt{ALUSrc}, \texttt{MemRead}, \texttt{MemWrite}, \texttt{RegWrite}, \texttt{Branch}, \texttt{MemtoReg}) belirler. \texttt{funct3} ve \texttt{funct7} alanları ise alt çözücülere yönlendirilerek aritmetik-mantık işlemini ve dallanma koşulunu seçer (Bölüm~\ref{chap:islemci-tasarimi}).
-  \item \textbf{Yazmaç öbeği yazma kapısı:} R-tipi ve I-tipi buyrukların hedef alanı \texttt{rd} 5 bittir. 5×32 kod çözücü, \texttt{rd} değerine karşılık gelen yazmacın yazma izni hattını etkinleştirir; geri kalan 31 yazmacın yazma izni 0'da kalır. Buyruk yazmaca yazmıyorsa (\texttt{S} ve \texttt{B} tipleri gibi) \texttt{RegWrite} sinyali tüm çözücüyü devre dışı bırakır.
-  \item \textbf{ALU işlem seçici:} ALU denetim birimi 3--4 bitlik bir işlem kodu üretir; bu kod ALU içinde küçük bir kod çözücüye girer. Kod çözücünün her çıkışı toplama, çıkarma, mantıksal VE/VEYA, kaydırma, karşılaştırma alt birimlerinden birinin çoklayıcı seçim sinyalini sürer.
+  \item \textbf{Buyruk türü çözme:} 32 bitlik buyruğun işlem kodu alanı (\texttt{instruction[6:0]}) etkin işlem kodları için seyrek bir kod çözücü ağına girer. Çıkış buyruk türünü (R, I, S, B, U, J) ve birinci kademe denetim sinyallerini (\texttt{YazmacaYaz}, \texttt{AMBKaynak}, \texttt{GeriYazmaKaynağı}, \texttt{AnlıkBiçim}, \texttt{BelleğeYaz}, \texttt{Dallan}, \texttt{AMBİşlem}) belirler. \texttt{funct3} ve \texttt{funct7} alanları ise alt çözücülere yönlendirilerek aritmetik-mantık işlemini ve dallanma koşulunu seçer (Bölüm~\ref{chap:islemci-tasarimi}).
+  \item \textbf{Yazmaç öbeği yazma kapısı:} R türü ve I türü buyrukların sonuç yazmacı alanı \texttt{rd} 5 bittir. 5×32 kod çözücü, \texttt{rd} değerine karşılık gelen yazmacın yazma izni hattını etkinleştirir; geri kalan 31 yazmacın yazma izni 0'da kalır. Buyruk yazmaca yazmıyorsa (\texttt{S} ve \texttt{B} türleri gibi) \texttt{YazmacaYaz} sinyali tüm çözücüyü devre dışı bırakır.
+  \item \textbf{AMB işlem seçici:} AMB denetim birimi 3--4 bitlik bir işlem kodu üretir; bu kod AMB içinde küçük bir kod çözücüye girer. Kod çözücünün her çıkışı toplama, çıkarma, mantıksal VE/VEYA, kaydırma, karşılaştırma alt birimlerinden birinin çoklayıcı seçim sinyalini sürer.
   \item \textbf{Önbellek küme seçimi:} L1 önbellekte etiket karşılaştırması yapılmadan önce, fiziksel adresin orta bitleri (index alanı) bir kod çözücüye verilerek ilgili önbellek kümesinin yolları okunur. Aynı yapı TLB ve sayfa tablosu önbelleklerinde de geçerlidir (Bölüm~\ref{chap:bellek}).
   \item \textbf{CSR adres çözme:} Buyruğun 12 bitlik CSR alanı, makine, denetleyici ve kullanıcı kiplerine ait yüzlerce denetim ve durum yazmacından birini seçen seyrek bir kod çözücü ağına girer.
 \end{itemize}
@@ -1895,28 +1892,27 @@ Kodlayıcı (İngilizcesi: \emph{encoder}), $2^n$ veri girişi içinden 1 değer
 \end{itemize}
 
 \subsubsection{4×2 Kodlayıcı}
-4×2 kodlayıcı, dört giriş ($I_0$, $I_1$, $I_2$, $I_3$) içinden 1 olanın indeksini iki bitlik bir kodda ($Y_1 Y_0$) verir. Aynı anda yalnızca tek bir girişin 1 olduğu varsayılır. Şekil~\ref{fig:B.encoder-4to2}'de blok diyagramı, Tablo~\ref{tab:B.encoder-4to2}'de ise doğruluk tablosu verilmiştir.
+4×2 kodlayıcı, dört giriş ($I_0$, $I_1$, $I_2$, $I_3$) içinden 1 olanın indeksini iki bitlik bir kodda ($Y_1 Y_0$) verir. Aynı anda yalnızca tek bir girişin 1 olduğu varsayılır. Blok şeması ve doğruluk tablosu Şekil~\ref{fig:B.encoder-4to2}'de verilmiştir.
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[circuit logic US, scale=0.9, transform shape]
-  \node[draw, thick, fill=blokmavi!15, minimum width=2.5cm, minimum height=3.6cm,
-        font=\small\bfseries, align=center] (enc) at (0,0) {4×2\\Kodlayıcı};
-  \foreach \i/\y in {0/1.4, 1/0.45, 2/-0.45, 3/-1.4} {
-    \draw[->] (-3, \y) node[left, font=\small] {$I_\i$} -- (enc.west |- 0, \y);
+\begin{minipage}[c]{7.2cm}
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \node[draw, thick, fill=white, minimum width=2.6cm, minimum height=2.6cm,
+        font=\bfseries, align=center] (enc) at (0,0) {4×2\\Kodlayıcı};
+  \foreach \i/\y in {0/0.9, 1/0.3, 2/-0.3, 3/-0.9} {
+    \draw[okstil] ([xshift=-1.2cm]enc.west |- 0,\y) -- (enc.west |- 0,\y);
+    \node[anchor=east, font=\small] at ([xshift=-1.25cm]enc.west |- 0,\y) {$I_\i$};
   }
-  \foreach \i/\y in {1/0.45, 0/-0.45} {
-    \draw[->] (enc.east |- 0, \y) -- ++(1.5, 0) node[right, font=\small] {$Y_\i$};
+  \foreach \i/\y in {1/0.3, 0/-0.3} {
+    \draw[okstil] (enc.east |- 0,\y) -- ([xshift=1.2cm]enc.east |- 0,\y);
+    \node[anchor=west, font=\small] at ([xshift=1.25cm]enc.east |- 0,\y) {$Y_\i$};
   }
 \end{tikzpicture}
-\caption[4×2 kodlayıcının blok diyagramı]{4×2 kodlayıcının blok diyagramı: dört girişten 1 olan birinin indeksi iki bitlik $Y_1 Y_0$ kodunda üretilir}
-\label{fig:B.encoder-4to2}
-\end{figure}
-
-\begin{table}[H]
+\end{minipage}\hspace{0.8cm}%
+\begin{minipage}[c]{6.4cm}
 \centering
-\caption[4×2 kodlayıcının doğruluk tablosu]{4×2 kodlayıcının doğruluk tablosu (aynı anda yalnızca bir girişin 1 olduğu kabulü altında)}
-\label{tab:B.encoder-4to2}
 \small
 \begin{tabular}{cccc|cc}
 \toprule
@@ -1928,7 +1924,10 @@ $I_3$ & $I_2$ & $I_1$ & $I_0$ & $Y_1$ & $Y_0$ \\
 1 & 0 & 0 & 0 & 1 & 1 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{minipage}
+\caption[4×2 kodlayıcının blok şeması ve doğruluk tablosu]{4×2 kodlayıcının blok şeması ve doğruluk tablosu. Dört girişten 1 olan birinin indeksi iki bitlik $Y_1 Y_0$ kodunda üretilir. Tabloda aynı anda yalnızca bir girişin 1 olduğu kabul edilmiştir.}
+\label{fig:B.encoder-4to2}
+\end{figure}
 
 Tablodan iki çıkış da iki-girişli VEYA kapılarıyla üretilebilir:
 \[ Y_0 = I_1 + I_3, \qquad Y_1 = I_2 + I_3. \]
@@ -1959,16 +1958,16 @@ Yukarıdaki 4×2 kodlayıcı, birden fazla giriş aynı anda 1 olduğunda hatal�
 \subsubsection{Kullanım alanları}
 Çoklayıcılar işlemci veri yolu tasarımının her yerinde bulunur:
 \begin{itemize}
-  \item \textbf{ALU ikinci giriş seçimi:} RISC-V'te ALU'nun ikinci girişi ya bir yazmaçtan ($rs2$) ya da buyruğa gömülü anlık değerden (\emph{immediate}) alınır. Buyruk türüne göre seçim yapan bir 2×1 çoklayıcı, denetim biriminin ürettiği \texttt{ALUSrc} sinyaliyle sürülür (Bölüm~\ref{chap:islemci-tasarimi}).
-  \item \textbf{Geri yazım kaynağı seçimi:} Yazmaç öbeğine yazılacak değer, ALU sonucu, bellekten okunan veri veya sonraki buyruğun adresi (\texttt{jal}/\texttt{jalr} için) olabilir. Bu kaynaklar arasında seçim yapan çoklayıcı denetim biriminin \texttt{MemtoReg} türündeki sinyaliyle sürülür.
+  \item \textbf{AMB ikinci giriş seçimi:} RISC-V'te AMB'nin ikinci girişi ya bir yazmaçtan ($rs2$) ya da buyruğa gömülü anlık değerden (\emph{immediate}) alınır. Buyruk türüne göre seçim yapan bir 2×1 çoklayıcı, denetim biriminin ürettiği \texttt{AMBKaynak} sinyaliyle sürülür (Bölüm~\ref{chap:islemci-tasarimi}).
+  \item \textbf{Geri yazım kaynağı seçimi:} Yazmaç öbeğine yazılacak değer, AMB sonucu, bellekten okunan veri veya sonraki buyruğun adresi (\texttt{jal}/\texttt{jalr} için) olabilir. Bu kaynaklar arasında seçim yapan çoklayıcı denetim biriminin \texttt{GeriYazmaKaynağı} sinyaliyle sürülür.
   \item \textbf{Yazmaç öbeği okuma kapısı:} 32 yazmaçlı öbekte kaynak yazmacını seçmek için 5 bitlik kaynak numarası (\emph{rs1}, \emph{rs2}) 32×1 çoklayıcıları sürer. Çoğu işlemci aynı çevrimde iki eşzamanlı okuma için iki ayrı 32×1 çoklayıcı bulundurur.
   \item \textbf{Önbellek satırı içinden bayt/sözcük seçimi:} 64 baytlık bir önbellek satırından, okuma adresinin alt bitlerine göre belirli bir bayt veya sözcüğü seçmek için çoklayıcılar kullanılır.
-  \item \textbf{Paralel-seri dönüşüm:} $n$ bitlik veriyi tek bir çıkış hattına sıralı göndermek için $n$:1 çoklayıcı kullanılır; seçim hatları bir sayaçtan beslenir. JTAG, UART ve diğer çevre birimi iletişim protokollerinde temel bir yapı taşıdır.
-  \item \textbf{Ortak veri yoluna kaynak seçimi:} Aynı veri yoluna birden çok kaynak bağlı olduğunda, bir çoklayıcı hangi kaynağın veri yolunu süreceğini seçer; bu yaklaşım, üç durumlu tampon yerine özellikle kırmik (die) içi veri yollarında yaygındır.
+  \item \textbf{Koşut-seri dönüşüm:} $n$ bitlik veriyi tek bir çıkış hattına sıralı göndermek için $n$:1 çoklayıcı kullanılır; seçim hatları bir sayaçtan beslenir. JTAG, UART ve öteki çevre birimi iletişim protokollerinde temel bir yapı taşıdır.
+  \item \textbf{Ortak veri yoluna kaynak seçimi:} Aynı veri yoluna birden çok kaynak bağlı olduğunda, bir çoklayıcı hangi kaynağın veri yolunu süreceğini seçer. Bu yaklaşım, üç durumlu sürücü yerine özellikle kırmık (die) içi veri yollarında yaygındır.
 \end{itemize}
 
 \subsubsection{4×1 Çoklayıcı}
-4×1 çoklayıcı dört veri girişi ($G_0$, $G_1$, $G_2$, $G_3$) arasından, iki bitlik seçim sinyalinin ($x$, $y$) gösterdiği birini çıkışa aktarır. Şekil~\ref{fig:B.11}'de devrenin kapı düzeyindeki gerçeklenişi verilmiştir. Her seçim kombinasyonu bir mini terim oluşturur: $\overline{x}\overline{y}$, $\overline{x}y$, $x\overline{y}$, $xy$. Devre dört üç-girişli VE kapısıyla bu mini terimleri ilgili veri girişine zorlar; her VE kapısı yalnızca seçim sinyali kendi mini terimine eşleştiğinde 1 üretir ve veri girişini geçirir. Dört VE kapısının çıkışı dört-girişli bir VEYA kapısında toplanır:
+4×1 çoklayıcı dört veri girişi ($G_0$, $G_1$, $G_2$, $G_3$) arasından, iki bitlik seçim sinyalinin ($x$, $y$) gösterdiği birini çıkışa aktarır. Şekil~\ref{fig:B.11}'te devrenin kapı düzeyindeki gerçeklenişi verilmiştir. Her seçim kombinasyonu bir mini terim oluşturur: $\overline{x}\overline{y}$, $\overline{x}y$, $x\overline{y}$, $xy$. Devre dört üç-girişli VE kapısıyla bu mini terimleri ilgili veri girişine zorlar; her VE kapısı yalnızca seçim sinyali kendi mini terimine eşleştiğinde 1 üretir ve veri girişini geçirir. Dört VE kapısının çıkışı dört-girişli bir VEYA kapısında toplanır:
 \[ F = \overline{x}\overline{y}\,G_0 + \overline{x}y\,G_1 + x\overline{y}\,G_2 + xy\,G_3. \]
 Daha büyük çoklayıcılar (8×1, 16×1, ...) aynı yapıyı genişletir. $n$ bitlik seçim sinyali $2^n$ adet $(n{+}1)$-girişli VE kapısı sürer ve sonuçlar tek bir VEYA kapısında birleşir. Pratikte bu doğrudan kapı düzeyi yerine bir sonraki bölümde göreceğimiz hiyerarşik birleştirme yöntemiyle kurulur.
 
@@ -2062,20 +2061,23 @@ Daha büyük çoklayıcılar (8×1, 16×1, ...) aynı yapıyı genişletir. $n$ 
   \node[below=2pt of tab, font=\footnotesize] {(b) Doğruluk tablosu};
 
   % ---------- (c) 4×1 Çoklayıcı blok diyagramı (sağ altta, yukarı alındı) ----------
-  \begin{scope}[shift={(13.5, 0.2)}]
-    \node[draw, thick, fill=blokmavi!15, minimum width=2.4cm, minimum height=2.4cm,
-          font=\footnotesize\bfseries, align=center] (mux) at (0,0) {4×1\\Çoklayıcı};
-    \foreach \i/\y in {0/0.9, 1/0.3, 2/-0.3, 3/-0.9} {
-      \draw[->] (-2, \y) node[left, font=\scriptsize] {$G_\i$} -- (mux.west |- 0, \y);
+  \begin{scope}[shift={(14.1, -0.1)}]
+    \node[draw, thick, fill=white, minimum width=3.1cm, minimum height=3.1cm,
+          font=\large\bfseries, align=center] (mux) at (0,0) {4×1\\Çoklayıcı};
+    \foreach \i/\y in {0/1.05, 1/0.35, 2/-0.35, 3/-1.05} {
+      \draw[okstil] ($(mux.west |- 0,\y)+(-1.54,0)$) -- (mux.west |- 0,\y);
+      \node[anchor=east, font=\large] at ($(mux.west |- 0,\y)+(-1.6,0)$) {$G_\i$};
     }
-    \draw[->] (mux.east) -- ++(0.9, 0) node[right, font=\scriptsize] {$F$};
+    \draw[okstil] (mux.east) -- ++(1.54, 0) node[right, font=\large] {$F$};
     % Seçim altta
-    \draw[->] (-0.4, -2) node[below, font=\scriptsize] {$x$} -- (-0.4, -1.2);
-    \draw[->] (0.4, -2) node[below, font=\scriptsize] {$y$} -- (0.4, -1.2);
-    \node[font=\footnotesize] at (0, -2.7) {(c) Blok diyagram};
+    \foreach \lbl/\x in {$x$/-0.5, $y$/0.5} {
+      \draw[okstil] ($(mux.south -| \x,0)+(0,-1.54)$) -- (mux.south -| \x,0);
+      \node[anchor=north, font=\large] at ($(mux.south -| \x,0)+(0,-1.6)$) {\lbl};
+    }
+    \node[font=\footnotesize] at (0, -4.2) {(c) Blok şeması};
   \end{scope}
 \end{tikzpicture}
-\caption[4×1 çoklayıcı: kapı düzeyi, doğruluk tablosu, blok diyagram]{4×1 çoklayıcı: (a) kapı düzeyinde gerçeklenişi, (b) doğruluk tablosu, (c) blok diyagram}
+\caption[4×1 çoklayıcı: kapı düzeyi, doğruluk tablosu, blok şeması]{4×1 çoklayıcı: (a) kapı düzeyinde gerçeklenişi, (b) doğruluk tablosu, (c) blok şeması}
 \label{fig:B.11}
 \end{figure}
 
@@ -2086,12 +2088,12 @@ Büyük çoklayıcılar küçüklerden kurulur. 8×1 bir çoklayıcı iki adet 4
 \centering
 \begin{tikzpicture}[circuit logic US, scale=0.8, transform shape]
   % İki 4×1 çoklayıcı (mux'lar arası 4 → 5 birim, s_1 ve s_0 ortadan geçsin diye)
-  \node[draw, thick, fill=blokmavi!15, minimum width=2.4cm, minimum height=3.2cm,
+  \node[draw, thick, fill=white, minimum width=2.4cm, minimum height=3.2cm,
         font=\footnotesize\bfseries, align=center] (mux1) at (0, 2.5) {4×1\\Çoklayıcı};
-  \node[draw, thick, fill=blokmavi!15, minimum width=2.4cm, minimum height=3.2cm,
+  \node[draw, thick, fill=white, minimum width=2.4cm, minimum height=3.2cm,
         font=\footnotesize\bfseries, align=center] (mux2) at (0, -2.5) {4×1\\Çoklayıcı};
   % Son 2×1 çoklayıcı
-  \node[draw, thick, fill=blokmavi!15, minimum width=2.4cm, minimum height=2.2cm,
+  \node[draw, thick, fill=white, minimum width=2.4cm, minimum height=2.2cm,
         font=\footnotesize\bfseries, align=center] (mux3) at (5, 0) {2×1\\Çoklayıcı};
 
   % Pin numaraları (kutu içinde, simetrik dağıtılmış) — 4×1 girişleri 0..3
@@ -2107,11 +2109,11 @@ Büyük çoklayıcılar küçüklerden kurulur. 8×1 bir çoklayıcı iki adet 4
 
   % Üst 4×1'in veri girişleri I0..I3 (simetrik pin'lere hizalı)
   \foreach \i/\y in {0/3.4, 1/2.8, 2/2.2, 3/1.6} {
-    \draw[->] (-3, \y) node[left, font=\small] {$I_{\i}$} -- (mux1.west |- 0, \y);
+    \draw[->] (-2.1, \y) node[left, font=\small] {$I_{\i}$} -- (mux1.west |- 0, \y);
   }
   % Alt 4×1'in veri girişleri I4..I7
   \foreach \i/\y in {4/-1.6, 5/-2.2, 6/-2.8, 7/-3.4} {
-    \draw[->] (-3, \y) node[left, font=\small] {$I_{\i}$} -- (mux2.west |- 0, \y);
+    \draw[->] (-2.1, \y) node[left, font=\small] {$I_{\i}$} -- (mux2.west |- 0, \y);
   }
 
   % 4×1 çıkışları → 2×1 girişleri
@@ -2121,12 +2123,12 @@ Büyük çoklayıcılar küçüklerden kurulur. 8×1 bir çoklayıcı iki adet 4
   % s_1, s_0 sol-ortadan, mux'ların arasından geçer, her iki mux'un seçim pinine kısa dikey
   % mux1.south=(0, 0.9), pinler (-0.5, 0.9) ve (0.5, 0.9)
   % mux2.north=(0, -0.9), pinler (-0.5, -0.9) ve (0.5, -0.9)
-  \draw (-3, 0.4) node[left, font=\small] {$s_1$} -- (-0.5, 0.4);
+  \draw (-2.1, 0.4) node[left, font=\small] {$s_1$} -- (-0.5, 0.4);
   \draw (-0.5, 0.4) -- (-0.5, 0.9);     % yukarı mux1 sol pin
   \draw (-0.5, 0.4) -- (-0.5, -0.9);    % aşağı mux2 sol pin
   \fill (-0.5, 0.4) circle (1.5pt);
 
-  \draw (-3, -0.4) node[left, font=\small] {$s_0$} -- (0.5, -0.4);
+  \draw (-2.1, -0.4) node[left, font=\small] {$s_0$} -- (0.5, -0.4);
   \draw (0.5, -0.4) -- (0.5, 0.9);      % yukarı mux1 sağ pin
   \draw (0.5, -0.4) -- (0.5, -0.9);     % aşağı mux2 sağ pin
   \fill (0.5, -0.4) circle (1.5pt);
@@ -2135,7 +2137,7 @@ Büyük çoklayıcılar küçüklerden kurulur. 8×1 bir çoklayıcı iki adet 4
   \draw (5, 2.3) node[above, font=\small] {$s_2$} -- (mux3.north);
 
   % F çıkışı
-  \draw[->] (mux3.east) -- ++(1.2, 0) node[right, font=\small] {$F$};
+  \draw[->] (mux3.east) -- ++(0.9, 0) node[right, font=\small] {$F$};
 \end{tikzpicture}
 \caption[8×1 çoklayıcının 4×1 ve 2×1 çoklayıcılarla oluşturulması]{8×1 çoklayıcının iki 4×1 ve bir 2×1 çoklayıcı ile oluşturulması; $s_1 s_0$ alt çoklayıcıları, $s_2$ son katmandaki 2×1 çoklayıcıyı sürer}
 \label{fig:B.mux-hierarchical}
@@ -2153,10 +2155,11 @@ Shannon ayrışımı gereği, bir $n$-değişkenli fonksiyon $(n-1)$-değişkenl
 \[ F(x_1,\ldots,x_n) = \overline{x_n}\cdot F_0(x_1,\ldots,x_{n-1}) + x_n \cdot F_1(x_1,\ldots,x_{n-1}), \]
 burada $F_0$ ve $F_1$, $x_n$ yerine sırasıyla 0 ve 1 konulduğunda elde edilen fonksiyonlardır. $(n-1)$ değişkeni seçim hatlarına bağlarsak, her veri girişine $F_0$ veya $F_1$'in ilgili mini terimindeki değeri gelir; bu değer 0, 1, $x_n$ veya $\overline{x_n}$'den biridir. Böylece boyutu yarıya inmiş bir çoklayıcıyla aynı fonksiyon gerçekleştirilir. Yöntem, büyük fonksiyonlar için donanım maliyetini önemli ölçüde azaltır.
 
-\begin{ornek}[B.11]
+\begin{ornek}
+\label{orn:bb-coklayici-kullanarak-iki-degiskenli-fonksiyonunu}
 4×1 çoklayıcı kullanarak iki değişkenli $F(x,y) = \Sigma(1,2,3)$ fonksiyonunu gerçekleyin (Yöntem~1).
 
-\textbf{Çözüm.}
+\cozum
 \emph{Adım 1.} Doğruluk tablosu çıkarılır:
 \[
 \begin{array}{cc|c}
@@ -2171,15 +2174,15 @@ burada $F_0$ ve $F_1$, $x_n$ yerine sırasıyla 0 ve 1 konulduğunda elde edilen
 
 \emph{Adım 2.} Seçim hatları değişkenlere bağlanır: $s_1 = x$ (en anlamlı), $s_0 = y$ (en az anlamlı).
 
+\begin{yanyana}{5.2cm}
 \emph{Adım 3.} Veri girişleri fonksiyon değerleriyle atanır:
 \[ G_0 = 0,\quad G_1 = 1,\quad G_2 = 1,\quad G_3 = 1. \]
 
-Seçim hatları $xy=00$ iken $G_0 = 0$ çıkışa aktarılır; $xy=01$ iken $G_1 = 1$; $xy=10$ iken $G_2 = 1$; $xy=11$ iken $G_3 = 1$. Devre, $F$ fonksiyonunu mantık kapısı kullanmadan yalnızca sabit 0 ve 1 girişleriyle gerçekleştirir (aşağıdaki şekil).
-
-\begin{center}
+Seçim hatları $xy=00$ iken $G_0 = 0$ çıkışa aktarılır; $xy=01$ iken $G_1 = 1$; $xy=10$ iken $G_2 = 1$; $xy=11$ iken $G_3 = 1$. Devre, $F$ fonksiyonunu mantık kapısı kullanmadan yalnızca sabit 0 ve 1 girişleriyle gerçekleştirir (yandaki şekil).
+\yanda
 \begin{tikzpicture}[circuit logic US, scale=0.8, transform shape]
   % 4×1 Çoklayıcı
-  \node[draw, thick, fill=blokmavi!15, minimum width=2.4cm, minimum height=3.4cm,
+  \node[draw, thick, fill=white, minimum width=2.4cm, minimum height=3.4cm,
         font=\footnotesize\bfseries, align=center] (mux) at (0, 0) {4×1\\Çoklayıcı};
 
   % Pin numaraları (kutu içinde)
@@ -2202,13 +2205,14 @@ Seçim hatları $xy=00$ iken $G_0 = 0$ çıkışa aktarılır; $xy=01$ iken $G_1
   % F çıkışı
   \draw[->] (mux.east) -- ++(1.0, 0) node[right, font=\small] {$F$};
 \end{tikzpicture}
-\end{center}
+\end{yanyana}
 \end{ornek}
 
-\begin{ornek}[B.12]
+\begin{ornek}
+\label{orn:bb-coklayici-kullanarak-degiskenli-fonksiyonunu-gercekleyin}
 4×1 çoklayıcı kullanarak üç değişkenli $F(x,y,z) = \Sigma(1,3,5,6)$ fonksiyonunu gerçekleyin (Yöntem~2, küçültme).
 
-\textbf{Çözüm.}
+\cozum
 Yöntem~1 uygulansaydı 8×1 çoklayıcı gerekecekti; küçültme yöntemiyle yarı boyuttaki 4×1 çoklayıcı yeterli olacak.
 
 \emph{Adım 1.} Doğruluk tablosu çıkarılır ve $(x,y)$ sütununa göre yeniden düzenlenir:
@@ -2234,15 +2238,15 @@ Yöntem~1 uygulansaydı 8×1 çoklayıcı gerekecekti; küçültme yöntemiyle y
   \item $(0, 0)$ sabit 0'a, $(1, 1)$ sabit 1'e denk gelir.
 \end{itemize}
 
+\begin{yanyana}{6.0cm}
 \emph{Adım 3.} Seçim hatlarına $s_1 = x$ ve $s_0 = y$ atanır. Veri girişleri önceki tablodan okunur:
 \[ G_0 = z,\quad G_1 = z,\quad G_2 = z,\quad G_3 = \overline{z}. \]
 
-Devre, bir 4×1 çoklayıcı ve $z$ sinyalini tümleyen bir DEĞİL kapısıyla kurulur (aşağıdaki şekil). Yöntem~1'in gerektireceği 8×1 çoklayıcıya göre donanım neredeyse yarıya inmiştir. Fonksiyonun değişken sayısı arttıkça bu kazanç katlanarak büyür.
-
-\begin{center}
+Devre, bir 4×1 çoklayıcı ve $z$ sinyalini tümleyen bir DEĞİL kapısıyla kurulur (yandaki şekil). Yöntem~1'in gerektireceği 8×1 çoklayıcıya göre donanım neredeyse yarıya inmiştir. Fonksiyonun değişken sayısı arttıkça bu kazanç katlanarak büyür.
+\yanda
 \begin{tikzpicture}[circuit logic US, scale=0.8, transform shape]
   % 4×1 Çoklayıcı
-  \node[draw, thick, fill=blokmavi!15, minimum width=2.4cm, minimum height=3.4cm,
+  \node[draw, thick, fill=white, minimum width=2.4cm, minimum height=3.4cm,
         font=\footnotesize\bfseries, align=center] (mux) at (0, 0) {4×1\\Çoklayıcı};
 
   % Pin numaraları (kutu içinde)
@@ -2277,14 +2281,14 @@ Devre, bir 4×1 çoklayıcı ve $z$ sinyalini tümleyen bir DEĞİL kapısıyla 
   % F çıkışı
   \draw[->] (mux.east) -- ++(1.0, 0) node[right, font=\small] {$F$};
 \end{tikzpicture}
-\end{center}
+\end{yanyana}
 \end{ornek}
 
 
 % =====================================================
 \subsection{Tekleyici}
 
-Tekleyici (İngilizcesi: \emph{demultiplexer}, kısaca DEMUX), tek bir veri girişini $n$ bitlik seçim sinyaline göre $2^n$ çıkıştan birine yönlendiren devredir. Çoklayıcının tersidir. Çoklayıcı $2^n$ giriş arasından birini seçerek tek çıkışa aktarırken, tekleyici tek bir girişi seçilen çıkışa dağıtır. Etkinleştirme girişli kod çözücü ile yapısal olarak özdeştir; bu ilişki Bölüm~\ref{chap:bellek}'te bellek satır-sütun seçim mantığında karşımıza çıkar.
+Tekleyici (İngilizcesi: \emph{demultiplexer}, kısaca DEMUX), tek bir veri girişini $n$ bitlik seçim sinyaline göre $2^n$ çıkıştan birine yönlendiren devredir. Çoklayıcının tersidir. Çoklayıcı $2^n$ giriş arasından birini seçerek tek çıkışa aktarırken, tekleyici tek bir girişi seçilen çıkışa dağıtır. Etkinleştirme girişli kod çözücü ile yapısal olarak özdeştir; bu ilişki Bölüm~\ref{chap:bellek}'de bellek satır-sütun seçim mantığında karşımıza çıkar.
 
 \subsubsection{Kullanım alanları}
 \begin{itemize}[nosep]
@@ -2296,36 +2300,41 @@ Tekleyici (İngilizcesi: \emph{demultiplexer}, kısaca DEMUX), tek bir veri giri
 
 \subsubsection{1×4 Tekleyici}
 1×4 tekleyici tek bir veri girişini ($G$) iki bitlik seçim sinyaline ($s_1$, $s_0$) göre dört çıkıştan birine ($Y_0$--$Y_3$) yönlendirir. Seçili olmayan çıkışlar 0'a zorlanır:
-\[ Y_i = \begin{cases} G, & s_1 s_0 = i \\ 0, & \text{aksi halde} \end{cases} \qquad i = 0, 1, 2, 3. \]
-Şekil~\ref{fig:B.demux-1to4}'te blok diyagramı verilmiştir. Devre dört adet üç-girişli VE kapısıyla gerçeklenir; her VE kapısının iki girişi seçim bitlerinin uygun değer ya da tümleyenini, üçüncü girişi de veri sinyalini taşır. Seçim bitlerinin tümleyenleri için iki DEĞİL kapısı yeterlidir.
+\[ Y_i = \begin{cases} G, & s_1 s_0 = i \\ 0, & \text{aksi hâlde} \end{cases} \qquad i = 0, 1, 2, 3. \]
+Şekil~\ref{fig:B.demux-1to4}'te blok şeması verilmiştir. Devre dört adet üç-girişli VE kapısıyla gerçeklenir; her VE kapısının iki girişi seçim bitlerinin uygun değer ya da tümleyenini, üçüncü girişi de veri sinyalini taşır. Seçim bitlerinin tümleyenleri için iki DEĞİL kapısı yeterlidir.
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[circuit logic US, scale=0.9, transform shape]
-  \node[draw, thick, fill=blokmavi!15, minimum width=2.4cm, minimum height=3.4cm,
-        font=\small\bfseries, align=center] (dmx) at (0,0) {1×4\\Tekleyici};
+\begin{tikzpicture}[>=Stealth]
+  \node[draw, thick, fill=white, minimum width=2.6cm, minimum height=2.6cm,
+        font=\bfseries, align=center] (dmx) at (0,0) {1×4\\Tekleyici};
 
-  % G girişi (sol, merkez — tek başına)
-  \draw[->] (-3, 0) node[left, font=\small] {$G$} -- (dmx.west);
+  % G girişi (sol)
+  \draw[okstil] ([xshift=-1.2cm]dmx.west) -- (dmx.west);
+  \node[anchor=east, font=\small] at ([xshift=-1.25cm]dmx.west) {$G$};
 
-  % Y çıkışları (sağ, 4 pin simetrik)
-  \foreach \i/\y in {0/1.2, 1/0.4, 2/-0.4, 3/-1.2} {
-    \draw[->] (dmx.east |- 0, \y) -- ++(1.5, 0) node[right, font=\small] {$Y_\i$};
+  % Y çıkışları (sağ)
+  \foreach \i/\y in {0/0.9, 1/0.3, 2/-0.3, 3/-0.9} {
+    \draw[okstil] (dmx.east |- 0,\y) -- ([xshift=1.2cm]dmx.east |- 0,\y);
+    \node[anchor=west, font=\small] at ([xshift=1.25cm]dmx.east |- 0,\y) {$Y_\i$};
   }
 
-  % Seçim girişleri s_1, s_0 (alt, çoklayıcı ile aynı düzen)
-  \draw[->] (-0.4, -3) node[below, font=\small] {$s_1$} -- (-0.4, -1.7);
-  \draw[->] (0.4, -3) node[below, font=\small] {$s_0$} -- (0.4, -1.7);
+  % Seçim girişleri (alt)
+  \foreach \i/\x in {1/-0.4, 0/0.4} {
+    \draw[okstil] ([yshift=-1.2cm]dmx.south -| \x,0) -- (dmx.south -| \x,0);
+    \node[anchor=north, font=\small] at ([yshift=-1.25cm]dmx.south -| \x,0) {$s_\i$};
+  }
 \end{tikzpicture}
-\caption[1×4 tekleyicinin blok diyagramı]{1×4 tekleyicinin blok diyagramı: $G$ verisi $s_1 s_0$ seçim sinyaline göre $Y_0$--$Y_3$ çıkışlarından birine yönlendirilir}
+\caption[1×4 tekleyicinin blok şeması]{1×4 tekleyicinin blok şeması: $G$ verisi $s_1 s_0$ seçim sinyaline göre $Y_0$--$Y_3$ çıkışlarından birine yönlendirilir}
 \label{fig:B.demux-1to4}
 \end{figure}
 
 \subsubsection{Kod çözücüden tekleyiciye dönüşüm}
-Etkinleştirme girişli bir kod çözücü, etkinleştirme girişi sabit 1 yerine veri girişi olarak kullanıldığında tekleyiciye dönüşür. Kod çözücünün her çıkışı, seçim sinyalinin gösterdiği konumda etkinleştirme değerini, kalan konumlarda 0 üretir. Etkinleştirme yerine $G$ verildiğinde seçili çıkış $G$ değerini, diğerleri 0 değerini taşır; bu tam olarak tekleyici davranışıdır. Yapısal eşdeğerlik, mikroişlemci tasarımında veri yönlendirme birimlerinin kod çözücü ile tekleyici işlevini ortak donanımda sürdürmesini sağlar.
+Etkinleştirme girişli bir kod çözücü, etkinleştirme girişi sabit 1 yerine veri girişi olarak kullanıldığında tekleyiciye dönüşür. Kod çözücünün her çıkışı, seçim sinyalinin gösterdiği konumda etkinleştirme değerini, kalan konumlarda 0 üretir. Etkinleştirme yerine $G$ verildiğinde seçili çıkış $G$ değerini, ötekiler 0 değerini taşır; bu tam olarak tekleyici davranışıdır. Yapısal eşdeğerlik, mikroişlemci tasarımında veri yönlendirme birimlerinin kod çözücü ile tekleyici işlevini ortak donanımda sürdürmesini sağlar.
 
 
-\begin{ornek}[B.13]
+\begin{ornek}
+\label{orn:bb-trafik-lambasi-denetleyicisi}
 \index{trafik lambası denetleyicisi}
 \index{birleşik devre!trafik lambası tasarımı}
 \textbf{Birleşik Devre Tasarımı: Trafik Lambası Denetleyicisi.}
@@ -2357,7 +2366,8 @@ $S_1$ & $S_0$ & KG Yeşil & KG Sarı & KG Kırmızı & DB Kırmızı & DB Sarı 
 \end{tabular}
 \end{table}
 
-\textbf{Çözüm.} Tablodaki her çıkış sütunu Karno haritasıyla (veya doğrudan mini terimleri okuyarak) sadeleştirilir. Sonuç şu altı yalın ifadedir:
+\cozum
+Tablodaki her çıkış sütunu Karno haritasıyla (veya doğrudan mini terimleri okuyarak) sadeleştirilir. Sonuç şu altı yalın ifadedir:
 
 \[
 \begin{aligned}
@@ -2432,13 +2442,13 @@ $S_1$ & $S_0$ & KG Yeşil & KG Sarı & KG Kırmızı & DB Kırmızı & DB Sarı 
 \end{tikzpicture}
 \end{center}
 
-Çıkışlar yalnızca o anki $S_1 S_0$ girişine bağlıdır; zamanlayıcının durumları hangi zaman aralıklarında ürettiği bu devrenin ilgi alanı dışındadır. Tasarım sadece birleşik kısmı kapsar; durumlar arası geçişi yöneten zamanlayıcı bir ardışıl devre olduğundan ileride ardışıl tasarım örneklerinde ele alınacaktır.
+Çıkışlar yalnızca o anki $S_1 S_0$ girişine bağlıdır; zamanlayıcının durumları hangi zaman aralıklarında ürettiği bu devrenin ilgi alanı dışındadır. Tasarım sadece birleşik kısmı kapsar; durumlar arası geçişi yöneten zamanlayıcı bir ardışık devre olduğundan ileride ardışık tasarım örneklerinde ele alınacaktır.
 \end{ornek}
 
 
 \section{Flip-Floplar}
 
-Şimdiye kadar incelenen mantık kapıları, kod çözücüler, çoklayıcılar ve toplayıcılar \textbf{birleşik} (İngilizcesi: \textit{combinational}) devrelerdir. Çıkışları yalnızca o andaki girişlere bağlıdır ve bellek tutmazlar. Oysa bir bilgisayarın çalışması için verilerin saklanması gerekir. Yazmaçlar bir buyruğun sonucunu tutar, program sayacı bir sonraki buyruğun adresini hatırlar. Veri saklayabilen devrelere \textbf{ardışıl} (İngilizcesi: \textit{sequential}) devreler denir ve bunların temel yapı taşı \textbf{flip-flop}tur.
+Şimdiye kadar incelenen mantık kapıları, kod çözücüler, çoklayıcılar ve toplayıcılar \textbf{birleşik} (İngilizcesi: \textit{combinational}) devrelerdir. Çıkışları yalnızca o andaki girişlere bağlıdır ve bellek tutmazlar. Oysa bir bilgisayarın çalışması için verilerin saklanması gerekir. Yazmaçlar bir buyruğun sonucunu tutar, program sayacı bir sonraki buyruğun adresini hatırlar. Veri saklayabilen devrelere \textbf{ardışık} (İngilizcesi: \textit{sequential}) devreler denir ve bunların temel yapı taşı \textbf{flip-flop}tur.
 
 Flip-flop, mantık kapılarından oluşmuş ve bir bit bilgi saklayabilen bir devredir. Dört temel flip-flop türü bulunmaktadır: RS, D, T ve JK. Bu bölümde her birinin yapısı, doğruluk tablosu ve kullanım alanları açıklanmaktadır.
 
@@ -2449,22 +2459,24 @@ RS (\emph{Reset-Set}) flip-flopu, çapraz bağlanmış iki VEYA DEĞİL kapısı
 
 \begin{figure}[H]
 \centering
+\begin{minipage}[c]{5.4cm}
+\centering
 \begin{tikzpicture}[circuit logic US, huge circuit symbols, scale=0.85, transform shape]
   % İki NOR kapısı (yan yana dikey eksende)
   \node[nor gate US, draw, thick, fill=blokgri] (nor1) at (0, 1.2) {};
   \node[nor gate US, draw, thick, fill=blokgri] (nor2) at (0, -1.2) {};
 
   % S girişi (NOR1 üst input)
-  \draw (nor1.input 1) -- ++(-2, 0) node[left, font=\small] {$S$};
+  \draw[<-] (nor1.input 1) -- ++(-1.5, 0) node[left, font=\small] {$S$};
   % R girişi (NOR2 alt input)
-  \draw (nor2.input 2) -- ++(-2, 0) node[left, font=\small] {$R$};
+  \draw[<-] (nor2.input 2) -- ++(-1.5, 0) node[left, font=\small] {$R$};
 
   % NOR1 çıkışı: junction'tan sonra Q etiketine
-  \draw (nor1.output) -- ++(1, 0) coordinate (qtap) -- ++(1.5, 0) node[right, font=\small] {$Q$};
+  \draw[->] (nor1.output) -- ++(1, 0) coordinate (qtap) -- ++(1.1, 0) node[right, font=\small] {$Q$};
   \fill (qtap) circle (1.5pt);
 
   % NOR2 çıkışı: junction'tan sonra ̄Q etiketine (qbartap qtap'ın sağında, dikey hatlar çakışmasın)
-  \draw (nor2.output) -- ++(1.4, 0) coordinate (qbartap) -- ++(1.1, 0) node[right, font=\small] {$\overline{Q}$};
+  \draw[->] (nor2.output) -- ++(1.4, 0) coordinate (qbartap) -- ++(0.7, 0) node[right, font=\small] {$\overline{Q}$};
   \fill (qbartap) circle (1.5pt);
 
   % Çapraz feedback: ikisi de NOR'ların üstünden dolaşır, farklı yataylarda
@@ -2473,14 +2485,9 @@ RS (\emph{Reset-Set}) flip-flopu, çapraz bağlanmış iki VEYA DEĞİL kapısı
   % ̄Q → NOR1.input 2 (sol bus x=-1.5)
   \draw (qbartap) |- (-1.5, 0.5) |- (nor1.input 2);
 \end{tikzpicture}
-\caption{RS Flip-flop}
-\label{fig:B.24}
-\end{figure}
-
-\begin{table}[H]
+\end{minipage}\hspace{0.8cm}%
+\begin{minipage}[c]{8.2cm}
 \centering
-\caption{RS Flip-flop doğruluk tablosu}
-\label{tab:B.12}
 \begin{tabular}{cc|cc|l}
 \toprule
 $S$ & $R$ & $Q$ & $\overline{Q}$ & \textbf{Açıklama} \\
@@ -2491,9 +2498,12 @@ $S$ & $R$ & $Q$ & $\overline{Q}$ & \textbf{Açıklama} \\
 1 & 1 & -- & -- & Kararsız durum \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{minipage}
+\caption{RS Flip-flop ve doğruluk tablosu}
+\label{fig:B.24}
+\end{figure}
 
-RS flip-flopun çalışma prensibi Tablo~\ref{tab:B.12}'de özetlenmiştir: $S = 0$ ve $R = 0$ olduğunda flip-flop mevcut durumunu korur. $S = 1$ ve $R = 0$ olduğunda çıkış $Q = 1$ olur (kur). $S = 0$ ve $R = 1$ olduğunda çıkış $Q = 0$ olur (sıfırla). $S = 1$ ve $R = 1$ durumu ise kararsız durumdur ve kaçınılması gereken bir durumdur; çünkü her iki çıkış da aynı anda 0 olur ve bu durum flip-flopun doğru çalışmasını engeller.
+RS flip-flopun çalışma prensibi Şekil~\ref{fig:B.24}'daki tabloda özetlenmiştir: $S = 0$ ve $R = 0$ olduğunda flip-flop mevcut durumunu korur. $S = 1$ ve $R = 0$ olduğunda çıkış $Q = 1$ olur (kur). $S = 0$ ve $R = 1$ olduğunda çıkış $Q = 0$ olur (sıfırla). $S = 1$ ve $R = 1$ durumu ise kararsız durumdur ve kaçınılması gereken bir durumdur; çünkü her iki çıkış da aynı anda 0 olur ve bu durum flip-flopun doğru çalışmasını engeller.
 
 RS flip-flop, VEYA DEĞİL kapıları yerine VE DEĞİL kapıları ile de oluşturulabilir. VE DEĞİL kapıları ile yapılan RS flip-flopunda girişler etkin-düşük olarak çalışır.
 
@@ -2504,35 +2514,32 @@ D (\emph{Data}) flip-flopu, tek bir veri girişi ($D$) ve bir saat girişi olan 
 
 \begin{figure}[H]
 \centering
+\begin{minipage}[c]{5.2cm}
+\centering
 \begin{tikzpicture}[scale=1]
   % Flip-flop kutusu
   \node[flipflop, minimum width=2.2cm, minimum height=2.8cm] (ff) at (0,0) {};
   \node[font=\footnotesize\bfseries] at (0, 1.0) {D FF};
 
   % D girişi
-  \draw (ff.west |- 0,0.4) -- ++(-1.2,0) node[left] {\footnotesize $D$};
+  \draw[<-] (ff.west |- 0,0.4) -- ++(-0.7,0) node[left] {\footnotesize $D$};
   \node[ffgiris, right] at ([xshift=2pt]ff.west |- 0,0.4) {$D$};
 
   % Saat girişi (üçgen sembolü ile)
-  \draw (ff.west |- 0,-0.4) -- ++(-1.2,0) node[left] {\footnotesize Saat};
+  \draw[<-] (ff.west |- 0,-0.4) -- ++(-0.7,0) node[left] {\footnotesize Saat};
   \draw ([xshift=2pt]ff.west |- 0,-0.55) -- ++(0.2,0.15) -- ++(-0.2,0.15);
 
   % Q çıkışı
-  \draw (ff.east |- 0,0.4) -- ++(1.2,0) node[right] {\footnotesize $Q$};
+  \draw[->] (ff.east |- 0,0.4) -- ++(0.7,0) node[right] {\footnotesize $Q$};
   \node[ffcikis, left] at ([xshift=-2pt]ff.east |- 0,0.4) {$Q$};
 
   % Q̅ çıkışı
-  \draw (ff.east |- 0,-0.4) -- ++(1.2,0) node[right] {\footnotesize $\overline{Q}$};
+  \draw[->] (ff.east |- 0,-0.4) -- ++(0.7,0) node[right] {\footnotesize $\overline{Q}$};
   \node[ffcikis, left] at ([xshift=-2pt]ff.east |- 0,-0.4) {$\overline{Q}$};
 \end{tikzpicture}
-\caption{D Flip-flop}
-\label{fig:B.25}
-\end{figure}
-
-\begin{table}[H]
+\end{minipage}\hspace{0.8cm}%
+\begin{minipage}[c]{9.4cm}
 \centering
-\caption{D Flip-flop doğruluk tablosu — tam (sol) ve özet (sağ)}
-\label{tab:B.13}
 \begin{tabular}{cc|c}
 \toprule
 $Q(t)$ & $D$ & $Q(t+1)$ \\
@@ -2552,9 +2559,12 @@ $D$ & $Q(t+1)$ \\
 1 & 1 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{minipage}
+\caption[D Flip-flop ve doğruluk tablosu]{D Flip-flop ve doğruluk tablosu. Tablonun tamı solda, özeti sağda.}
+\label{fig:B.25}
+\end{figure}
 
-Tablo~\ref{tab:B.13}'te D flip-flopunun doğruluk tablosu, Şekil~\ref{fig:B.d-zamanlama}'da ise zamanlama diyagramı gösterilmiştir. Saat sinyalinin her yükselen kenarında (okla işaretli) $D$ girişindeki değer $Q$ çıkışına aktarılır; kenarlar arasında $D$ ne kadar değişirse değişsin, $Q$ sabit kalır.
+Şekil~\ref{fig:B.25}'de D flip-flopunun doğruluk tablosu, Şekil~\ref{fig:B.d-zamanlama}'de ise zamanlama diyagramı gösterilmiştir. Saat sinyalinin her yükselen kenarında (okla işaretli) $D$ girişindeki değer $Q$ çıkışına aktarılır; kenarlar arasında $D$ ne kadar değişirse değişsin, $Q$ sabit kalır.
 
 \begin{figure}[H]
 \centering
@@ -2626,9 +2636,11 @@ Tablo~\ref{tab:B.13}'te D flip-flopunun doğruluk tablosu, Şekil~\ref{fig:B.d-z
 
 \subsection{T Flip-flop}
 
-T (\emph{Toggle}) flip-flopu, tek bir girişi ($T$) olan flip-flop türüdür (Şekil~\ref{fig:B.26}). $T = 1$ olduğunda flip-flopun durumu tersine döner (toggle), $T = 0$ olduğunda mevcut durum korunur (Tablo~\ref{tab:B.14}). T flip-flopu özellikle sayaç devrelerinde yaygın olarak kullanılır.
+T (\emph{Toggle}) flip-flopu, tek bir girişi ($T$) olan flip-flop türüdür (Şekil~\ref{fig:B.26}). $T = 1$ olduğunda flip-flopun durumu tersine döner (toggle), $T = 0$ olduğunda mevcut durum korunur. T flip-flopu özellikle sayaç devrelerinde yaygın olarak kullanılır.
 
 \begin{figure}[H]
+\centering
+\begin{minipage}[c]{5.2cm}
 \centering
 \begin{tikzpicture}[scale=1]
   % Flip-flop kutusu
@@ -2636,29 +2648,24 @@ T (\emph{Toggle}) flip-flopu, tek bir girişi ($T$) olan flip-flop türüdür (�
   \node[font=\footnotesize\bfseries] at (0, 1.0) {T FF};
 
   % T girişi
-  \draw (ff.west |- 0,0.4) -- ++(-1.2,0) node[left] {\footnotesize $T$};
+  \draw[<-] (ff.west |- 0,0.4) -- ++(-0.7,0) node[left] {\footnotesize $T$};
   \node[ffgiris, right] at ([xshift=2pt]ff.west |- 0,0.4) {$T$};
 
   % Saat girişi
-  \draw (ff.west |- 0,-0.4) -- ++(-1.2,0) node[left] {\footnotesize Saat};
+  \draw[<-] (ff.west |- 0,-0.4) -- ++(-0.7,0) node[left] {\footnotesize Saat};
   \draw ([xshift=2pt]ff.west |- 0,-0.55) -- ++(0.2,0.15) -- ++(-0.2,0.15);
 
   % Q çıkışı
-  \draw (ff.east |- 0,0.4) -- ++(1.2,0) node[right] {\footnotesize $Q$};
+  \draw[->] (ff.east |- 0,0.4) -- ++(0.7,0) node[right] {\footnotesize $Q$};
   \node[ffcikis, left] at ([xshift=-2pt]ff.east |- 0,0.4) {$Q$};
 
   % Q̅ çıkışı
-  \draw (ff.east |- 0,-0.4) -- ++(1.2,0) node[right] {\footnotesize $\overline{Q}$};
+  \draw[->] (ff.east |- 0,-0.4) -- ++(0.7,0) node[right] {\footnotesize $\overline{Q}$};
   \node[ffcikis, left] at ([xshift=-2pt]ff.east |- 0,-0.4) {$\overline{Q}$};
 \end{tikzpicture}
-\caption{T Flip-flop}
-\label{fig:B.26}
-\end{figure}
-
-\begin{table}[H]
+\end{minipage}\hspace{0.8cm}%
+\begin{minipage}[c]{9.4cm}
 \centering
-\caption{T Flip-flop doğruluk tablosu — tam (sol) ve özet (sağ)}
-\label{tab:B.14}
 \begin{tabular}{cc|c}
 \toprule
 $T$ & $Q(t)$ & $Q(t+1)$ \\
@@ -2678,14 +2685,19 @@ $T$ & $Q(t+1)$ \\
 1 & $\overline{Q(t)}$ \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{minipage}
+\caption[T Flip-flop ve doğruluk tablosu]{T Flip-flop ve doğruluk tablosu. Tablonun tamı solda, özeti sağda.}
+\label{fig:B.26}
+\end{figure}
 
 
 \subsection{JK Flip-flop}
 
-JK flip-flopu, RS flip-flopun geliştirilmiş halidir (Şekil~\ref{fig:B.27}). İki girişi ($J$ ve $K$) vardır. RS flip-floptaki kararsız durum ($S = R = 1$) problemi JK flip-flopunda çözülmüştür. $J = K = 1$ olduğunda flip-flopun durumu tersine döner (Tablo~\ref{tab:B.15}).
+JK flip-flopu, RS flip-flopun geliştirilmiş halidir (Şekil~\ref{fig:B.27}). İki girişi ($J$ ve $K$) vardır. RS flip-floptaki kararsız durum ($S = R = 1$) problemi JK flip-flopunda çözülmüştür. $J = K = 1$ olduğunda flip-flopun durumu tersine döner.
 
 \begin{figure}[H]
+\centering
+\begin{minipage}[c]{5.4cm}
 \centering
 \begin{tikzpicture}[scale=1]
   % Flip-flop kutusu
@@ -2693,33 +2705,28 @@ JK flip-flopu, RS flip-flopun geliştirilmiş halidir (Şekil~\ref{fig:B.27}). �
   \node[font=\footnotesize\bfseries] at (0, 1.2) {JK FF};
 
   % J girişi
-  \draw (ff.west |- 0,0.6) -- ++(-1.2,0) node[left] {\footnotesize $J$};
+  \draw[<-] (ff.west |- 0,0.6) -- ++(-0.7,0) node[left] {\footnotesize $J$};
   \node[ffgiris, right] at ([xshift=2pt]ff.west |- 0,0.6) {$J$};
 
   % K girişi
-  \draw (ff.west |- 0,-0.6) -- ++(-1.2,0) node[left] {\footnotesize $K$};
+  \draw[<-] (ff.west |- 0,-0.6) -- ++(-0.7,0) node[left] {\footnotesize $K$};
   \node[ffgiris, right] at ([xshift=2pt]ff.west |- 0,-0.6) {$K$};
 
   % Saat girişi
-  \draw (ff.west |- 0,0) -- ++(-1.2,0) node[left] {\footnotesize Saat};
+  \draw[<-] (ff.west |- 0,0) -- ++(-0.7,0) node[left] {\footnotesize Saat};
   \draw ([xshift=2pt]ff.west |- 0,-0.15) -- ++(0.2,0.15) -- ++(-0.2,0.15);
 
   % Q çıkışı
-  \draw (ff.east |- 0,0.5) -- ++(1.2,0) node[right] {\footnotesize $Q$};
+  \draw[->] (ff.east |- 0,0.5) -- ++(0.7,0) node[right] {\footnotesize $Q$};
   \node[ffcikis, left] at ([xshift=-2pt]ff.east |- 0,0.5) {$Q$};
 
   % Q̅ çıkışı
-  \draw (ff.east |- 0,-0.5) -- ++(1.2,0) node[right] {\footnotesize $\overline{Q}$};
+  \draw[->] (ff.east |- 0,-0.5) -- ++(0.7,0) node[right] {\footnotesize $\overline{Q}$};
   \node[ffcikis, left] at ([xshift=-2pt]ff.east |- 0,-0.5) {$\overline{Q}$};
 \end{tikzpicture}
-\caption{JK Flip-flop}
-\label{fig:B.27}
-\end{figure}
-
-\begin{table}[H]
+\end{minipage}\hspace{0.8cm}%
+\begin{minipage}[c]{8.2cm}
 \centering
-\caption{JK Flip-flop doğruluk tablosu}
-\label{tab:B.15}
 \begin{tabular}{cc|c|l}
 \toprule
 $J$ & $K$ & $Q(t+1)$ & \textbf{Açıklama} \\
@@ -2730,7 +2737,10 @@ $J$ & $K$ & $Q(t+1)$ & \textbf{Açıklama} \\
 1 & 1 & $\overline{Q(t)}$ & Tersle \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{minipage}
+\caption{JK Flip-flop ve doğruluk tablosu}
+\label{fig:B.27}
+\end{figure}
 
 JK flip-flopun çalışma prensibi şu şekildedir: $J = 0$ ve $K = 0$ olduğunda flip-flop mevcut durumunu korur. $J = 0$ ve $K = 1$ olduğunda çıkış $Q = 0$ olur (sıfırla). $J = 1$ ve $K = 0$ olduğunda çıkış $Q = 1$ olur (kur). $J = 1$ ve $K = 1$ olduğunda ise çıkış tersine döner ve $Q(t+1) = \overline{Q(t)}$ olur. Bu özellik JK flip-flopu RS flip-flopundan ayıran en önemli farktır.
 
@@ -2761,7 +2771,7 @@ En basit yazmaç türü olan \textbf{koşut yüklemeli yazmaç}ta tüm bitler ay
     \draw[->] (q\i) -- ++(0, -0.7) node[below] {$Q_{\idx}$};
     % Saat girişi: alt-sol kenardan ortak saat hattına
     \coordinate (clk\i) at ([xshift=-0.35cm]d\i.south);
-    \draw (clk\i) -- (clk\i |- 0, -2.5);
+    \draw[<-] (clk\i) -- (clk\i |- 0, -2.5);
     \fill (clk\i |- 0, -2.5) circle (1.5pt);
   }
   % Ortak saat hattı
@@ -2779,7 +2789,7 @@ En basit yazmaç türü olan \textbf{koşut yüklemeli yazmaç}ta tüm bitler ay
 Uygulamada yazmaçlara genellikle bir ``yükleme etkinleştirme'' (İngilizcesi: \textit{load enable}) denetim sinyali eklenir. Bu sinyal etkin düşük ya da etkin yüksek olarak tasarlanabilir; sinyal etkin değilken yazmaç, saat vuruşlarına karşın mevcut değerini korur, etkin olduğunda ise yeni veri yüklenir. Bu sayede yazmaç yalnızca istenildiğinde güncellenir.
 
 \subsection{Kaydırmalı Yazmaç}
-\index{kaydırmalı yazmaç}
+\index{kaydırmalı yazmaç}\index{shift register}
 
 Kaydırmalı yazmaç (İngilizcesi: \textit{shift register}), her saat vuruşunda saklanan bit dizisini bir konum sağa ya da sola kaydıran bir yazmaçtır (Şekil~\ref{fig:kaydirmali-yazmac}). Her D flip-flopunun çıkışı ($Q$), bir sonraki (sağa kaydırmada) ya da bir önceki (sola kaydırmada) flip-flopun girişine ($D$) bağlanır.
 
@@ -2794,7 +2804,7 @@ Kaydırmalı yazmaçlar çarpma (sola kaydırma $= \times 2$) ve bölme (sağa k
     \node[dff] (d\i) at (2.5*\i, 0) {D FF};
     % Saat girişi alt-sol kenardan
     \coordinate (clk\i) at ([xshift=-0.35cm]d\i.south);
-    \draw (clk\i) -- (clk\i |- 0, -2.7);
+    \draw[<-] (clk\i) -- (clk\i |- 0, -2.7);
     \fill (clk\i |- 0, -2.7) circle (1.5pt);
     % Q etiketi alt-sağ kenardan
     \coordinate (q\i) at ([xshift=0.35cm]d\i.south);
@@ -2816,10 +2826,11 @@ Kaydırmalı yazmaçlar çarpma (sola kaydırma $= \times 2$) ve bölme (sağa k
 \label{fig:kaydirmali-yazmac}
 \end{figure}
 
-\begin{ornek}[B.14]
+\begin{ornek}
+\label{orn:bb-bitlik-bir-kaydirmali-yazmacta-baslangic}
 4 bitlik bir kaydırmalı yazmaçta başlangıç değeri $1011$ olsun. Sağa üç kez kaydırma yapıldığında ve boşalan en soldaki bite 0 yazıldığında sırayla hangi değerler elde edilir?
 
-\textbf{Çözüm:}
+\cozum
 Başlangıç değeri yazmaç girişine yüklenir; ardından her saat vuruşunda tüm bitler bir konum sağa kaydırılır ve soldaki boşalan bite 0 atanır.
 
 \begin{table}[H]
@@ -2845,7 +2856,7 @@ Başlangıç değeri $1011_2 = 11_{10}$ idi. Her sağa kaydırma ikiye bölmeye 
 \label{sec:sayaclar}
 \index{sayaç}
 
-Sayaç (İngilizcesi: \textit{counter}), her saat vuruşunda değerini belirli bir düzende artıran ya da azaltan ardışıl devredir. Bir sayaç, temelde bir yazmaç ile bu yazmacın değerini güncelleyen birleşik mantığın birleşimidir. Sayaçlar, işlemcilerde program sayacı (İngilizcesi: \textit{program counter}) olarak, zamanlama devrelerinde, bellek adresleme birimlerinde ve olay sayma işlemlerinde kullanılır. RISC-V'teki program sayacı, her saat çevriminde 4 artırılan (dallanma durumunda ise hedef adres yüklenen) tipik bir sayaç uygulamasıdır.
+Sayaç (İngilizcesi: \textit{counter}), her saat vuruşunda değerini belirli bir düzende artıran ya da azaltan ardışık devredir. Bir sayaç, temelde bir yazmaç ile bu yazmacın değerini güncelleyen birleşik mantığın birleşimidir. Sayaçlar, işlemcilerde program sayacı (İngilizcesi: \textit{program counter}) olarak, zamanlama devrelerinde, bellek adresleme birimlerinde ve olay sayma işlemlerinde kullanılır. RISC-V'teki program sayacı, her saat çevriminde 4 artırılan (dallanma durumunda ise hedef adres yüklenen) tipik bir sayaç uygulamasıdır.
 
 \subsection{Eşzamanlı İkili Sayaç}
 \index{eşzamanlı sayaç}
@@ -2856,11 +2867,11 @@ Eşzamanlı (İngilizcesi: \textit{synchronous}) sayaçta tüm flip-floplar ayn�
 T_0 = 1, \qquad T_1 = Q_0, \qquad T_2 = Q_0 \cdot Q_1, \qquad T_i = \prod_{j=0}^{i-1} Q_j
 \]
 
-\begin{ornek}[B.15]
+\begin{ornek}
+\label{orn:bb-bitlik-eszamanli-yukari-sayacin-sayma}
 3 bitlik eşzamanlı yukarı sayacın sayma dizisi aşağıda çıkarılır.
 
-\textbf{Çözüm:}
-
+\cozum
 \begin{table}[H]
 \centering
 \begin{tabular}{c|ccc}
@@ -2896,10 +2907,10 @@ Eşzamansız (İngilizcesi: \textit{asynchronous} veya \textit{ripple}) sayaçta
   \node[flipflop, minimum width=2.2cm, minimum height=2.8cm] (ff0) at (0,0) {};
   \node[font=\footnotesize\bfseries] at (0, 0.85) {T FF};
   % T=1 girisi
-  \draw[thick] (ff0.west |- 0,0.45) -- ++(-1.0,0) node[left] {\footnotesize $T{=}1$};
+  \draw[thick, <-] (ff0.west |- 0,0.45) -- ++(-0.7,0) node[left] {\footnotesize $T{=}1$};
   \node[ffgiris, right] at ([xshift=2pt]ff0.west |- 0,0.45) {$T$};
   % Saat girisi (CLK)
-  \draw[thick] (ff0.west |- 0,-0.45) -- ++(-1.0,0) node[left] {\footnotesize Saat};
+  \draw[thick, <-] (ff0.west |- 0,-0.45) -- ++(-0.7,0) node[left] {\footnotesize Saat};
   \draw ([xshift=2pt]ff0.west |- 0,-0.60) -- ++(0.22,0.15) -- ++(-0.22,0.15);
   % Q cikisi (kisa, T=1 etiketinden uzak)
   \draw (ff0.east |- 0,0.45) -- ++(0.4,0) coordinate (q0wire);
@@ -2910,7 +2921,7 @@ Eşzamansız (İngilizcesi: \textit{asynchronous} veya \textit{ripple}) sayaçta
   \node[flipflop, minimum width=2.2cm, minimum height=2.8cm] (ff1) at (4.5,0) {};
   \node[font=\footnotesize\bfseries] at (4.5, 0.85) {T FF};
   % T=1 girisi
-  \draw[thick] (ff1.west |- 0,0.45) -- ++(-1.0,0) node[left] {\footnotesize $T{=}1$};
+  \draw[thick, <-] (ff1.west |- 0,0.45) -- ++(-0.7,0) node[left] {\footnotesize $T{=}1$};
   \node[ffgiris, right] at ([xshift=2pt]ff1.west |- 0,0.45) {$T$};
   % Saat girisi (Q0'dan)
   \draw[thick] (ff1.west |- 0,-0.45) -- ++(-1.0,0);
@@ -2926,7 +2937,7 @@ Eşzamansız (İngilizcesi: \textit{asynchronous} veya \textit{ripple}) sayaçta
   \node[flipflop, minimum width=2.2cm, minimum height=2.8cm] (ff2) at (9.0,0) {};
   \node[font=\footnotesize\bfseries] at (9.0, 0.85) {T FF};
   % T=1 girisi
-  \draw[thick] (ff2.west |- 0,0.45) -- ++(-1.0,0) node[left] {\footnotesize $T{=}1$};
+  \draw[thick, <-] (ff2.west |- 0,0.45) -- ++(-0.7,0) node[left] {\footnotesize $T{=}1$};
   \node[ffgiris, right] at ([xshift=2pt]ff2.west |- 0,0.45) {$T$};
   % Saat girisi (Q1'den)
   \draw[thick] (ff2.west |- 0,-0.45) -- ++(-1.0,0);
@@ -2934,7 +2945,7 @@ Eşzamansız (İngilizcesi: \textit{asynchronous} veya \textit{ripple}) sayaçta
   % Q1 -> CLK2 baglantisi (dikey-yatay)
   \draw[okstil] (q1wire) |- (ff2.west |- 0,-0.45);
   % Q cikisi
-  \draw[okstil] (ff2.east |- 0,0.45) -- ++(1.2,0) node[right] {\footnotesize $Q_2$};
+  \draw[okstil] (ff2.east |- 0,0.45) -- ++(0.7,0) node[right] {\footnotesize $Q_2$};
   \node[ffcikis, left] at ([xshift=-2pt]ff2.east |- 0,0.45) {$Q$};
   \node[below=0.5cm] at (ff2.south) {$Q_2$};
 
@@ -3026,11 +3037,11 @@ Eşzamansız (İngilizcesi: \textit{asynchronous} veya \textit{ripple}) sayaçta
     \node[font=\small] at ({8*\cyclew}, -8.8) {$0$};
 
 \end{tikzpicture}
-\caption[3-bit eşzamansız sayacın dalga formu]{Şekil~\ref{fig:B.eszsiz-sayac}'deki sayacın dalga formu: $Q_0$ her saat düşen kenarında, $Q_1$ ve $Q_2$ ise bir önceki bitin düşen kenarında terslenir. Onluk sayım 0'dan 7'ye yükselir, sonra başa döner.}
+\caption[3-bit eşzamansız sayacın dalga formu]{Şekil~\ref{fig:B.eszsiz-sayac}'teki sayacın dalga formu: $Q_0$ her saat düşen kenarında, $Q_1$ ve $Q_2$ ise bir önceki bitin düşen kenarında terslenir. Onluk sayım 0'dan 7'ye yükselir, sonra başa döner.}
 \label{fig:B.eszsiz-zamanlama}
 \end{figure}
 
-Her flip-flopun tetiklenmesi bir önceki aşamanın çıkışına bağlı olduğundan, yayılma gecikmesi zincir boyunca birikerek artar; bu durum Şekil~\ref{fig:B.eszsiz-zamanlama}'daki dalga formunda açıkça görülmektedir. Yüksek hız gerektiren uygulamalarda bu nedenle eşzamanlı sayaçlar kullanılır.
+Her flip-flopun tetiklenmesi bir önceki aşamanın çıkışına bağlı olduğundan, yayılma gecikmesi zincir boyunca birikerek artar; bu durum Şekil~\ref{fig:B.eszsiz-zamanlama}'teki dalga formunda açıkça görülmektedir. Yüksek hız gerektiren uygulamalarda bu nedenle eşzamanlı sayaçlar kullanılır.
 
 
 % =====================================================
@@ -3053,7 +3064,7 @@ Sonlu durum makineleri, çıkışların nasıl belirlendiğine göre iki temel m
 
 \subsection{İki Model Arasındaki Farklar}
 
-Mealy ve Moore makinelerinin temel farkları Tablo~\ref{tab:B.moore-mealy}'de özetlenmiştir. İki modelin zamanlama davranışı ise Şekil~\ref{fig:B.moore-mealy-zamanlama}'de karşılaştırılmaktadır.
+Mealy ve Moore makinelerinin temel farkları Tablo~\ref{tab:B.moore-mealy}'te özetlenmiştir. İki modelin zamanlama davranışı ise Şekil~\ref{fig:B.moore-mealy-zamanlama}'te karşılaştırılmaktadır.
 
 \begin{table}[H]
 \centering
@@ -3068,7 +3079,7 @@ Mealy ve Moore makinelerinin temel farkları Tablo~\ref{tab:B.moore-mealy}'de ö
 Durum sayısı & Genellikle daha fazla & Genellikle daha az \\
 Çıkış kararlılığı & Daha kararlı & Titreşime açık \\
 Tepki hızı & Bir çevrim gecikmeli & Anında tepki \\
-Durum diyagramında çıkış & Durumun içinde & Geçiş okları üzerinde \\
+Durum çizgesinde çıkış & Durumun içinde & Geçiş okları üzerinde \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -3183,14 +3194,14 @@ Durum diyagramında çıkış & Durumun içinde & Geçiş okları üzerinde \\
 \label{fig:B.moore-mealy-zamanlama}
 \end{figure}
 
-\subsection{Blok Diyagramları}
+\subsection{Blok Şemaları}
 
-İki modelin donanım yapısını karşılaştırmak, aralarındaki farkı anlamak açısından faydalıdır. Şekil~\ref{fig:B.moore-mealy-blok}'da her iki modelin blok diyagramı yan yana gösterilmektedir.
+İki modelin donanım yapısını karşılaştırmak, aralarındaki farkı anlamak açısından faydalıdır. Şekil~\ref{fig:B.moore-mealy-blok}'da her iki modelin blok şeması yan yana gösterilmektedir.
 
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
-    blok/.style={draw, thick, minimum width=2.8cm, minimum height=1.2cm, align=center, fill=blue!8},
+    blok/.style={draw, thick, minimum width=2.8cm, minimum height=1.2cm, align=center, fill=white},
     >=Stealth
 ]
 % Mealy makinesi (üstte, yıl sırası: Mealy 1955 önce)
@@ -3224,13 +3235,13 @@ Durum diyagramında çıkış & Durumun içinde & Geçiş okları üzerinde \\
 % Saat: alt-sağ tarafından kutuya (geri besleme okundan ayrı)
 \draw[->, thick] (4.6,-4.5) node[below, font=\small] {Saat} -- ([xshift=0.6cm]reg2.south);
 \end{tikzpicture}
-\caption[Mealy ve Moore makinelerinin blok diyagramları]{Mealy ve Moore makinelerinin blok diyagramları. Saat ortak senkronizasyon sinyalidir; her saat vuruşunda durum yazmaçları yenilenir. Mealy makinesinde giriş sinyali (kesikli kırmızı ok) çıkış mantığını doğrudan etkiler; Moore'da ise çıkışlar yalnızca duruma bağlıdır.}
+\caption[Mealy ve Moore makinelerinin blok şemaları]{Mealy ve Moore makinelerinin blok şemaları. Saat ortak senkronizasyon sinyalidir; her saat vuruşunda durum yazmaçları yenilenir. Mealy makinesinde giriş sinyali (kesikli kırmızı ok) çıkış mantığını doğrudan etkiler; Moore'da ise çıkışlar yalnızca duruma bağlıdır.}
 \label{fig:B.moore-mealy-blok}
 \end{figure}
 
-\subsection{Durum Diyagramı Gösterimi}
+\subsection{Durum Çizgesi Gösterimi}
 
-İki modelin durum diyagramları farklı biçimde çizilir:
+İki modelin durum çizgeleri farklı biçimde çizilir:
 
 \begin{itemize}
     \item \textbf{Moore makinesinde}: Çıkış, durumun \emph{içine} yazılır (durum adı / çıkış). Geçiş okları üzerinde yalnızca giriş koşulu bulunur.
@@ -3243,32 +3254,32 @@ Durum diyagramında çıkış & Durumun içinde & Geçiş okları üzerinde \\
 \centering
 \begin{tikzpicture}[node distance=3cm, >=Stealth]
 % Mealy (SOLDA, yıl sırası: 1955 önce)
-\node[font=\bfseries] at (2.5, 2.6) {Mealy};
-\node[durum, minimum size=1.5cm] (a) at (0,0) {$A$};
-\node[durum, minimum size=1.5cm] (b) at (5,0) {$B$};
+\node[font=\bfseries] at (2.5, 2.3) {Mealy};
+\node[durum, minimum size=1.4cm, inner sep=1pt] (a) at (0,0) {$A$};
+\node[durum, minimum size=1.4cm, inner sep=1pt] (b) at (5,0) {$B$};
 
-\draw[durumok] (a) to node[above, font=\small] {1 / 0} (b);
-\draw[durumok, bend left=30] (b) to node[below, font=\small] {0 / 0} (a);
-\draw[->, >=Stealth, thick, loop above, looseness=8] (a) to node[above, font=\small] {0 / 0} (a);
-\draw[->, >=Stealth, thick, loop above, looseness=8] (b) to node[above, font=\small] {1 / 1} (b);
+\draw[durumok] (a) to node[above, font=\scriptsize] {1 / 0} (b);
+\draw[durumok, bend left=30] (b) to node[below, font=\scriptsize] {0 / 0} (a);
+\draw[->, >=Stealth, thick, loop above, looseness=6] (a) to node[above, font=\scriptsize] {0 / 0} (a);
+\draw[->, >=Stealth, thick, loop above, looseness=6] (b) to node[above, font=\scriptsize] {1 / 1} (b);
 % Mealy kutusu
-\draw[rounded corners=8pt, thick, gray!50] (-1, -3.2) rectangle (6, 3.2);
+\draw[rounded corners=8pt, thick, gray!50] (-1, -2.75) rectangle (6, 2.75);
 
 % Moore (SAĞDA, yıl sırası: 1956 sonra)
-\node[font=\bfseries] at (10.5, 2.6) {Moore};
-\node[durum, minimum size=1.5cm] (s0) at (8,0) {$S_0$ / 0};
-\node[durum, minimum size=1.5cm] (s1) at (10.5,0) {$S_1$ / 0};
-\node[durum, minimum size=1.5cm] (s2) at (13,0) {$S_2$ / 1};
+\node[font=\bfseries] at (10.5, 2.3) {Moore};
+\node[durum, minimum size=1.4cm, inner sep=1pt] (s0) at (8,0) {$S_0$ / 0};
+\node[durum, minimum size=1.4cm, inner sep=1pt] (s1) at (10.5,0) {$S_1$ / 0};
+\node[durum, minimum size=1.4cm, inner sep=1pt] (s2) at (13,0) {$S_2$ / 1};
 
-\draw[durumok] (s0) to node[above, font=\small] {1} (s1);
-\draw[durumok] (s1) to node[above, font=\small] {1} (s2);
+\draw[durumok] (s0) to node[above, font=\scriptsize] {1} (s1);
+\draw[durumok] (s1) to node[above, font=\scriptsize] {1} (s2);
 % S_2 → S_0: derin alt eğri (S_1 → S_0 oku üzerinden)
-\draw[durumok, bend left=70] (s2) to node[below, font=\small] {0} (s0);
-\draw[durumok, bend left=30] (s1) to node[below, font=\small] {0} (s0);
-\draw[->, >=Stealth, thick, loop above, looseness=8] (s0) to node[above, font=\small] {0} (s0);
-\draw[->, >=Stealth, thick, loop above, looseness=8] (s2) to node[above, font=\small] {1} (s2);
+\draw[durumok, bend left=70] (s2) to node[below, font=\scriptsize] {0} (s0);
+\draw[durumok, bend left=30] (s1) to node[below, font=\scriptsize] {0} (s0);
+\draw[->, >=Stealth, thick, loop above, looseness=6] (s0) to node[above, font=\scriptsize] {0} (s0);
+\draw[->, >=Stealth, thick, loop above, looseness=6] (s2) to node[above, font=\scriptsize] {1} (s2);
 % Moore kutusu (Mealy ile aynı boy)
-\draw[rounded corners=8pt, thick, gray!50] (7, -3.2) rectangle (14, 3.2);
+\draw[rounded corners=8pt, thick, gray!50] (7, -2.75) rectangle (14, 2.75);
 \end{tikzpicture}
 \caption[Ardışık iki `1' algılamanın Mealy ve Moore karşılaştırması]{Ardışık iki `1' algılama: Mealy (2 durum, solda) ve Moore (3 durum, sağda) karşılaştırması}
 \label{fig:B.moore-mealy-ornek}
@@ -3285,16 +3296,16 @@ Bu örnekte görüldüğü gibi, Mealy makinesi aynı davranışı daha az durum
 \end{itemize}
 
 % =====================================================
-\subsection{Ardışıl Devre Tasarımı Adımları}
-\index{ardışıl devre tasarımı}
+\subsection{Ardışık Devre Tasarımı Adımları}
+\index{ardışık devre tasarımı}
 
-Ardışıl devre tasarımı sistematik bir süreçtir; aşağıdaki adımlarla gerçekleştirilir:
+Ardışık devre tasarımı sistematik bir süreçtir; aşağıdaki adımlarla gerçekleştirilir:
 
 \begin{enumerate}
   \item \textbf{Problemin tanımı:} Tasarlanacak devrenin işlevi sözlü olarak tanımlanır; girişler, çıkışlar ve istenen davranış belirlenir.
   \item \textbf{Durumların belirlenmesi:} Davranışı gerçekleştirmek için gereken minimum durum kümesi çıkarılır. Her durum, devrenin ``bellek''inde tutulan farklı bir geçmişi temsil eder.
   \item \textbf{Durum geçiş tablosu:} Her durum--giriş çifti için bir sonraki durum ve çıkış değerleri yazılır. Mealy makinesinde çıkışlar geçişlere, Moore makinesinde durumlara bağlıdır.
-  \item \textbf{Durum diyagramı:} Tablo görsel olarak çizilir; durumlar düğüm, geçişler ok olur. Bu adım hataları görsel doğrulamayı kolaylaştırır.
+  \item \textbf{Durum çizgesi:} Tablo görsel olarak çizilir; durumlar düğüm, geçişler ok olur. Bu adım hataları görsel doğrulamayı kolaylaştırır.
   \item \textbf{Durum kodlaması:} Her duruma ikilik bir kod atanır. $n$ durum için $\lceil \log_2 n \rceil$ flip-flop yeterlidir. Kodlama seçimi sonraki adımdaki sadeleştirmeyi etkiler.
   \item \textbf{Flip-flop seçimi ve uyarma denklemleri:} D, T ya da JK flip-flopu seçilir; her flip-flopun girişi için durum geçiş tablosundan denklem türetilir.
   \item \textbf{Boole sadeleştirme:} Flip-flop ve çıkış denklemleri Karno haritası ya da Boole cebri ile en yalın biçimine indirgenir.
@@ -3303,9 +3314,10 @@ Ardışıl devre tasarımı sistematik bir süreçtir; aşağıdaki adımlarla g
 
 Bu adımlar aşağıdaki örnekte bir içecek otomatı makinesi üzerinden gösterilmektedir.
 
-\begin{ornek}[B.16]
+\begin{ornek}
+\label{orn:bb-otomat-makinesi}
 \index{otomat makinesi}
-\index{ardışıl devre!otomat tasarımı}
+\index{ardışık devre!otomat tasarımı}
 \index{Mealy durum makinesi!örnek}
 \index{durum makinesi!otomat}
 \textbf{Tasarım Örneği: İçecek Otomatı Makinesi.} Bu örnekte basit bir içecek otomatı makinesi tasarlanmaktadır. Makine 1~TL ve 2~TL kabul eder; içecek fiyatı 3~TL'dir. Yeterli para atıldığında içecek verilir ve para üstü varsa iade edilir. Tasarım bir Mealy durum makinesi olarak gerçekleştirilir. İçecek verme ve para üstü çıkışları, mevcut durumun yanı sıra atılan paraya (girişe) de bağlıdır; örneğin aynı S2 durumunda 1~TL atılırsa yalnızca içecek verilir, 2~TL atılırsa hem içecek hem para üstü verilir.
@@ -3349,28 +3361,28 @@ S1 & 0 & 1 & S3 & & 1 & 0 \\
 S2 & 0 & 0 & S2 & & 0 & 0 \\
 S2 & 1 & 0 & S3 & & 1 & 0 \\
 S2 & 0 & 1 & S3 & & 1 & 1 \\
-S3 & --- & --- & S0 & & 0 & 0 \\
+S3 & -- & -- & S0 & & 0 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \noindent S3 durumunda içecek verilir ve makine S0'a döner. S2'den İkiTL ile geçişte para üstü (1~TL) iade edilir.
 
-\textbf{Adım 3: Durum diyagramı.}
-\index{durum diyagramı}
+\textbf{Adım 3: Durum çizgesi.}
+\index{durum çizgesi}
 
-Durum geçiş tablosu, aşağıdaki Mealy durum diyagramına dönüştürülür; geçiş etiketleri ``giriş/çıkış'' biçimindedir.
+Durum geçiş tablosu, aşağıdaki Mealy durum çizgesine dönüştürülür; geçiş etiketleri ``giriş/çıkış'' biçimindedir.
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[>=stealth, thick, font=\small,
-    state/.style={draw, circle, minimum size=1.4cm, inner sep=1pt, align=center}]
+\begin{tikzpicture}[>=Stealth, thick, font=\small,
+    state/.style={durum, minimum size=1.4cm, inner sep=1pt}]
 
 % Durumlar (yatay düzen)
-\node[state]         (S0) at ( 0,    0) {S0\\{\tiny 0 TL}};
-\node[state]         (S1) at ( 4.2,  0) {S1\\{\tiny 1 TL}};
-\node[state]         (S2) at ( 8.4,  0) {S2\\{\tiny 2 TL}};
-\node[state, double] (S3) at (12.6,  0) {S3\\{\tiny İçecek}};
+\node[state]         (S0) at ( 0,    0) {S0\\{\scriptsize 0 TL}};
+\node[state]         (S1) at ( 4.2,  0) {S1\\{\scriptsize 1 TL}};
+\node[state]         (S2) at ( 8.4,  0) {S2\\{\scriptsize 2 TL}};
+\node[state, double] (S3) at (12.6,  0) {S3\\{\scriptsize İçecek}};
 
 % Komşu durumlar arası düz geçişler
 \draw[->] (S0) -- node[above] {\scriptsize BirTL/00} (S1);
@@ -3385,10 +3397,10 @@ Durum geçiş tablosu, aşağıdaki Mealy durum diyagramına dönüştürülür;
 \draw[->] (S2) to[bend right=30] node[below] {\scriptsize İkiTL/11} (S3);
 
 % S3 -> S0 (uzun alt kavis: sıfırlama)
-\draw[->] (S3) to[bend right=55] node[below] {\scriptsize ---/00 (sıfırla)} (S0);
+\draw[->] (S3) to[bend right=55] node[below] {\scriptsize --/00 (sıfırla)} (S0);
 
 \end{tikzpicture}
-\caption*{Otomat makinesi Mealy durum diyagramı. Geçiş etiketleri ``giriş/çıkış'' biçimindedir; giriş (BirTL,\,İkiTL), çıkış (İçecekVer,\,ParaÜstü). Para girişi olmayan saat tıklarında durum değişmez; bu kendi-üstü geçişler görsel sadelik için çizilmemiştir.}
+\caption*{Otomat makinesi Mealy durum çizgesi. Geçiş etiketleri ``giriş/çıkış'' biçimindedir; giriş (BirTL,\,İkiTL), çıkış (İçecekVer,\,ParaÜstü). Para girişi olmayan saat tıklarında durum değişmez; bu kendi-üstü geçişler görsel sadelik için çizilmemiştir.}
 \end{figure}
 
 \textbf{Adım 4--5: Durum kodlaması ve flip-flop denklemleri.}
@@ -3423,7 +3435,7 @@ $Q_1$ & $Q_0$ & BirTL & İkiTL & $D_1$ & $D_0$ & İçecekVer & ParaÜstü \\
 \end{tabular}
 \end{table}
 
-\textbf{Adım 6--7: Boole sadeleştirme — Karno haritaları.}
+\textbf{Adım 6--7: Karno haritalarıyla Boole sadeleştirme.}
 \index{Karno haritası!durum makinesi}
 
 Dört değişken ($Q_1, Q_0$, BirTL, İkiTL) üzerinden 2$\times$4 Karno haritaları çizilir; aşağıdaki dört harita sırasıyla $D_1$, $D_0$, İçecekVer ve ParaÜstü içindir. S3 ($Q_1 Q_0 = 11$) durumundan çıkışlar için önemsenmeyen (X) satırı kullanılır.
@@ -3542,22 +3554,25 @@ D_0          &= \overline{Q_0} \cdot \text{BirTL}
 
 Bu örnekte flip-floplar, durum makinesi kavramı ve birleşik mantık birlikte çalışmaktadır. Flip-floplar durumu saklar, birleşik devre ise sonraki durumu ve çıkışları hesaplar.
 
-İşlemci tasarımında kullanılan denetim birimleri de özünde birer durum makinesidir. Bölüm~\ref{chap:islemci-tasarimi}'da göreceğimiz tek vuruşluk ve çok vuruşluk işlemci denetim birimleri, burada öğrendiğimiz ardışıl tasarım ilkelerinin doğrudan uygulamalarıdır.
+İşlemci tasarımında kullanılan denetim birimleri de özünde birer durum makinesidir. Bölüm~\ref{chap:islemci-tasarimi}'da göreceğimiz tek vuruşluk ve çok vuruşluk işlemci denetim birimleri, burada öğrendiğimiz ardışık tasarım ilkelerinin doğrudan uygulamalarıdır.
 
 \end{ornek}
 
-\begin{ornek}[B.17]
+\begin{ornek}
+\label{orn:bb-durum-makinesi-yarisma-sistemi}
 \index{durum makinesi!yarışma sistemi}
-\index{ardışıl devre!yarışma sistemi}
+\index{ardışık devre!yarışma sistemi}
 \index{JK flip-flop!tasarım örneği}
-\textbf{Tasarım Örneği: Yarışma Sistemi.} Daha kapsamlı bir örnek olarak iki yarışmacı (A ve B) arasındaki son iki sorunun cevaplarını izleyen bir yarışma sistemi tasarlansın. Sistemin çıkışları aşağıdaki tabloda gösterilmiştir:
+\textbf{Tasarım Örneği: Yarışma Sistemi.} Daha kapsamlı bir örnek olarak bir bilgi yarışmasının puan göstergesi tasarlansın. Yarışmada A ve B adlı iki yarışmacı vardır ve her soruyu ikisi de yanıtlar. Her soru bir saat vuruşuna karşılık gelir. Sistemin $A$ ve $B$ adında iki girişi vardır. Yarışmacı soruyu doğru yanıtladıysa kendi girişi 1, yanlış yanıtladıysa 0 olur. Örneğin $AB = 10$, soruyu A'nın doğru, B'nin yanlış yanıtladığını gösterir.
+
+Sistem her sorunun ardından yalnızca \emph{son iki soruya} bakar. Bu iki soruda A'nın ve B'nin verdiği doğru yanıt sayılarını karşılaştırır ve sonucu 3 bitlik çıkışla bildirir. Daha eski sorular hesaba katılmaz. Çıkışın alabileceği beş değer aşağıdaki tabloda gösterilmiştir:
 
 \begin{table}[H]
 \centering
 \caption*{A ve B'nin doğru sayılarına göre çıktı tablosu}
 \begin{tabular}{l|c}
 \toprule
-\textbf{Durum} & \textbf{Çıkış} \\
+\textbf{Son iki sorunun sonucu} & \textbf{Çıkış} \\
 \midrule
 Eşit & 000 \\
 A, B'den 2 fazla doğru & 001 \\
@@ -3568,35 +3583,41 @@ B, A'dan 2 fazla doğru & 100 \\
 \end{tabular}
 \end{table}
 
-Sistem üç durumda bulunabilir:
+Örneğin son iki sorunun yanıtları sırasıyla $AB = 10$ ve $AB = 11$ ise A iki, B bir doğru yanıt vermiştir ve çıkış 010 olur. Ardından gelen soruda $AB = 00$ görülürse son iki soru artık $AB = 11$ ve $AB = 00$ olur, iki yarışmacının da birer doğrusu vardır ve çıkış 000'a döner.
+
+Son iki soruyu karşılaştırabilmek için sistemin bir önceki sorunun sonucunu hatırlaması yeterlidir. Durum bu bilgiyi tutar ve üç değer alabilir:
 \begin{itemize}
-    \item Eşit durumu: $xy = 00$
-    \item A önde durumu: $xy = 01$
-    \item B önde durumu: $xy = 10$
+    \item Eşit ($xy = 00$). Önceki soruyu ikisi de doğru ya da ikisi de yanlış yanıtladı.
+    \item A önde ($xy = 01$). Önceki soruyu yalnızca A doğru yanıtladı.
+    \item B önde ($xy = 10$). Önceki soruyu yalnızca B doğru yanıtladı.
 \end{itemize}
+Çıkış hem duruma (önceki soru) hem girişlere (şimdiki soru) bağlıdır. Sonraki durum ise yalnızca girişlere bağlıdır, çünkü bir sonraki soruda hatırlanması gereken tek şey şimdiki sorunun sonucudur.
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[node distance=2.8cm]
+\begin{tikzpicture}[>=Stealth]
   % Durumlar
-  \node[durum, minimum size=1.4cm, align=center] (esit) {\footnotesize Eşit\\\tiny $xy{=}00$};
-  \node[durum, minimum size=1.4cm, align=center, below right of=esit, xshift=0.5cm] (bonde) {\footnotesize B Önde\\\tiny $xy{=}10$};
-  \node[durum, minimum size=1.4cm, align=center, below left of=esit, xshift=-0.5cm] (aonde) {\footnotesize A Önde\\\tiny $xy{=}01$};
+  \node[durum, minimum size=1.5cm, inner sep=1pt] (esit) at (0,0) {\footnotesize Eşit\\\scriptsize $xy{=}00$};
+  \node[durum, minimum size=1.5cm, inner sep=1pt] (bonde) at (3.1,-2.8) {\footnotesize B Önde\\\scriptsize $xy{=}10$};
+  \node[durum, minimum size=1.5cm, inner sep=1pt] (aonde) at (-3.1,-2.8) {\footnotesize A Önde\\\scriptsize $xy{=}01$};
 
   % Kendine geçişler
-  \draw[->, >=Stealth, thick, loop above, looseness=8] (esit) to node[above, font=\footnotesize] {$AB{=}00,11$} (esit);
-  \draw[->, >=Stealth, thick, loop left, looseness=8] (aonde) to node[left, font=\footnotesize] {$AB{=}10,11$} (aonde);
-  \draw[->, >=Stealth, thick, loop right, looseness=8] (bonde) to node[right, font=\footnotesize] {$AB{=}01,11$} (bonde);
+  \draw[->, thick, loop above, looseness=6] (esit) to node[above, font=\scriptsize] {$AB{=}00,11$} (esit);
+  \draw[->, thick, loop left, looseness=6] (aonde) to node[left, font=\scriptsize] {$AB{=}10$} (aonde);
+  \draw[->, thick, loop right, looseness=6] (bonde) to node[right, font=\scriptsize] {$AB{=}01$} (bonde);
 
-  % Eşit ↔ A Önde (zıt yönlerdeki büküm fiziksel olarak farklı taraflara düşer)
-  \draw[durumok, bend left=20] (esit) to node[above, sloped, font=\footnotesize] {$AB{=}10$} (aonde);
-  \draw[durumok, bend left=20] (aonde) to node[above, sloped, font=\footnotesize] {$AB{=}00,01$} (esit);
+  % Eşit ↔ A Önde (her etiket kendi okunun dış yanında durur)
+  \draw[durumok, bend left=20] (esit) to node[below, sloped, font=\scriptsize] {$AB{=}10$} (aonde);
+  \draw[durumok, bend left=20] (aonde) to node[above, sloped, font=\scriptsize] {$AB{=}00,11$} (esit);
 
   % Eşit ↔ B Önde
-  \draw[durumok, bend left=20] (esit) to node[above, sloped, font=\footnotesize] {$AB{=}01$} (bonde);
-  \draw[durumok, bend left=20] (bonde) to node[above, sloped, font=\footnotesize] {$AB{=}00,10$} (esit);
+  \draw[durumok, bend left=20] (esit) to node[above, sloped, font=\scriptsize] {$AB{=}01$} (bonde);
+  \draw[durumok, bend left=20] (bonde) to node[below, sloped, font=\scriptsize] {$AB{=}00,11$} (esit);
+  % A Önde ↔ B Önde (önde olan yanlış, öteki doğru yanıtlarsa üstünlük el değiştirir)
+  \draw[durumok, bend left=12] (aonde) to node[above, font=\scriptsize] {$AB{=}01$} (bonde);
+  \draw[durumok, bend left=12] (bonde) to node[below, font=\scriptsize] {$AB{=}10$} (aonde);
 \end{tikzpicture}
-\caption*{Yarışma örneği durum şeması}
+\caption*{Yarışma örneği durum çizgesi}
 \end{figure}
 
 Aşağıdaki tablo, her durum--giriş çifti için sonraki durumu ve çıkışları göstermektedir.
@@ -3614,13 +3635,13 @@ $x$ & $y$ & $A$ & $B$ & $x(t+1)$ & $y(t+1)$ & $\text{Ç}_2$ & $\text{Ç}_1$ & $\
 0 & 0 & 1 & 0 & 0 & 1 & 0 & 1 & 0 \\
 0 & 0 & 1 & 1 & 0 & 0 & 0 & 0 & 0 \\
 0 & 1 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\
-0 & 1 & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+0 & 1 & 0 & 1 & 1 & 0 & 0 & 0 & 0 \\
 0 & 1 & 1 & 0 & 0 & 1 & 0 & 0 & 1 \\
-0 & 1 & 1 & 1 & 0 & 1 & 0 & 1 & 0 \\
+0 & 1 & 1 & 1 & 0 & 0 & 0 & 1 & 0 \\
 1 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 1 \\
 1 & 0 & 0 & 1 & 1 & 0 & 1 & 0 & 0 \\
-1 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\
-1 & 0 & 1 & 1 & 1 & 0 & 0 & 1 & 1 \\
+1 & 0 & 1 & 0 & 0 & 1 & 0 & 0 & 0 \\
+1 & 0 & 1 & 1 & 0 & 0 & 0 & 1 & 1 \\
 1 & 1 & X & X & X & X & X & X & X \\
 \bottomrule
 \end{tabular}
@@ -3658,13 +3679,13 @@ $x$ & $y$ & $A$ & $B$ & $x(t+1)$ & $y(t+1)$ & $\text{Ç}_2$ & $\text{Ç}_1$ & $\
 0 & 0 & 1 & 0 & 0 & 1 & 0 & 1 & 0 & 0 & X & 1 & X \\
 0 & 0 & 1 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & X & 0 & X \\
 0 & 1 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & X & X & 1 \\
-0 & 1 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & X & X & 1 \\
+0 & 1 & 0 & 1 & 1 & 0 & 0 & 0 & 0 & 1 & X & X & 1 \\
 0 & 1 & 1 & 0 & 0 & 1 & 0 & 0 & 1 & 0 & X & X & 0 \\
-0 & 1 & 1 & 1 & 0 & 1 & 0 & 1 & 0 & 0 & X & X & 0 \\
+0 & 1 & 1 & 1 & 0 & 0 & 0 & 1 & 0 & 0 & X & X & 1 \\
 1 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 1 & X & 1 & 0 & X \\
 1 & 0 & 0 & 1 & 1 & 0 & 1 & 0 & 0 & X & 0 & 0 & X \\
-1 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & X & 1 & 0 & X \\
-1 & 0 & 1 & 1 & 1 & 0 & 0 & 1 & 1 & X & 0 & 0 & X \\
+1 & 0 & 1 & 0 & 0 & 1 & 0 & 0 & 0 & X & 1 & 1 & X \\
+1 & 0 & 1 & 1 & 0 & 0 & 0 & 1 & 1 & X & 1 & 0 & X \\
 1 & 1 & 0 & 0 & X & X & X & X & X & X & X & X & X \\
 1 & 1 & 0 & 1 & X & X & X & X & X & X & X & X & X \\
 1 & 1 & 1 & 0 & X & X & X & X & X & X & X & X & X \\
@@ -3678,6 +3699,8 @@ Her bir çıkış fonksiyonu ve flip-flop girişleri Karno haritası ile sadele�
 % --- TikZ makrosu: Karno haritası (sayaç bölümü, 4 değişken) ---
 \newcommand{\sayackarno}[5]{%%
 \begin{tikzpicture}[scale=0.6]
+    % Yedi haritanın ızgarası alt alta ve yan yana aynı hizada dursun diye ortak sınır kutusu
+    \useasboundingbox (-3.7,-1.3) rectangle (7.7,4.8);
     \draw[thick] (0,0) grid (4,4);
     \node[above left, font=\footnotesize] at (0, 4) {$xy$\textbackslash\,$AB$};
     \node[above, font=\footnotesize] at (0.5, 4) {00};
@@ -3768,44 +3791,46 @@ Her bir çıkış fonksiyonu ve flip-flop girişleri Karno haritası ile sadele�
 \subcaptionbox{$J_x$}{%%
 \sayackarno%%
   {\node at (0.5,3.5) {0}; \node at (1.5,3.5) {1}; \node at (2.5,3.5) {0}; \node at (3.5,3.5) {0};}%%
-  {\node at (0.5,2.5) {0}; \node at (1.5,2.5) {0}; \node at (2.5,2.5) {0}; \node at (3.5,2.5) {0};}%%
+  {\node at (0.5,2.5) {0}; \node at (1.5,2.5) {1}; \node at (2.5,2.5) {0}; \node at (3.5,2.5) {0};}%%
   {\node[gray] at (0.5,1.5) {X}; \node[gray] at (1.5,1.5) {X}; \node[gray] at (2.5,1.5) {X}; \node[gray] at (3.5,1.5) {X};}%%
   {\node[gray] at (0.5,0.5) {X}; \node[gray] at (1.5,0.5) {X}; \node[gray] at (2.5,0.5) {X}; \node[gray] at (3.5,0.5) {X};}%%
-  {% Grup: ȳ·Ā·B — sütun 01, satır 00+10 sarmalı (2 hücre, X yardımıyla genişler)
-   % Üst yarı (satır 00): açık kenarlı üstten
-   \draw[ultra thick, sinyalkirmizi, opacity=0.6] (1.05,3.95) -- (1.05,3.05) -- (1.95,3.05) -- (1.95,3.95);
-   % Alt yarı (satır 10): açık kenarlı alttan
-   \draw[ultra thick, sinyalkirmizi, opacity=0.6] (1.05,0.05) -- (1.05,0.95) -- (1.95,0.95) -- (1.95,0.05);
-   \node[sinyalkirmizi, anchor=west, font=\footnotesize] (labJxr) at (5, 2) {$\overline{y} \cdot \overline{A} \cdot B$};
-   \draw[thick, sinyalkirmizi, opacity=0.7] (1.95, 3) -| (labJxr.west);}%%
+  {% Grup: Ā·B — sütun 01, bütün satırlar (X yardımıyla)
+   \draw[rounded corners=3pt, ultra thick, sinyalkirmizi, opacity=0.6] (1.05,0.05) rectangle (1.95,3.95);
+   \node[sinyalkirmizi, anchor=west, font=\footnotesize] (labJxr) at (5, 2) {$\overline{A} \cdot B$};
+   \draw[thick, sinyalkirmizi, opacity=0.7] (1.95, 2) -- (labJxr.west);}%%
 }
+\end{figure}
 
-\bigskip
+\begin{figure}[H]
+\ContinuedFloat
+\centering
 % --- Satır 3: Kx, Jy ---
 \subcaptionbox{$K_x$}{%%
 \sayackarno%%
   {\node[gray] at (0.5,3.5) {X}; \node[gray] at (1.5,3.5) {X}; \node[gray] at (2.5,3.5) {X}; \node[gray] at (3.5,3.5) {X};}%%
   {\node[gray] at (0.5,2.5) {X}; \node[gray] at (1.5,2.5) {X}; \node[gray] at (2.5,2.5) {X}; \node[gray] at (3.5,2.5) {X};}%%
   {\node[gray] at (0.5,1.5) {X}; \node[gray] at (1.5,1.5) {X}; \node[gray] at (2.5,1.5) {X}; \node[gray] at (3.5,1.5) {X};}%%
-  {\node at (0.5,0.5) {1}; \node at (1.5,0.5) {0}; \node at (2.5,0.5) {0}; \node at (3.5,0.5) {1};}%%
-  {% Grup: B̄ — sütun 00+10 sarmalı (yatay sarma; sol grubun solu, sağ grubun sağı açık)
-   % Sol yarı (sütun 00): sol kenar açık
+  {\node at (0.5,0.5) {1}; \node at (1.5,0.5) {0}; \node at (2.5,0.5) {1}; \node at (3.5,0.5) {1};}%%
+  {% Grup 1 kırmızı: B̄ — sütun 00+10 sarmalı (sol grubun solu, sağ grubun sağı açık)
    \draw[ultra thick, sinyalkirmizi, opacity=0.6] (-0.05,3.95) -- (0.95,3.95) -- (0.95,0.05) -- (-0.05,0.05);
-   % Sağ yarı (sütun 10): sağ kenar açık
    \draw[ultra thick, sinyalkirmizi, opacity=0.6] (3.95,3.95) -- (3.05,3.95) -- (3.05,0.05) -- (3.95,0.05);
    \node[sinyalkirmizi, anchor=west, font=\footnotesize] (labKxr) at (5, 2) {$\overline{B}$};
-   \draw[thick, sinyalkirmizi, opacity=0.7] (3.95, 2) -- (labKxr.west);}%%
+   \draw[thick, sinyalkirmizi, opacity=0.7] (3.95, 2) -- (labKxr.west);
+   % Grup 2 mavi: A — sütun 11+10, bütün satırlar
+   \draw[rounded corners=3pt, ultra thick, sinyalmavi, opacity=0.6] (2.12,0.14) rectangle (3.86,3.86);
+   \node[sinyalmavi, anchor=north, font=\footnotesize] (labKxb) at (2.6, -0.5) {$A$};
+   \draw[thick, sinyalmavi, opacity=0.7] (2.6, 0.14) -- (2.6, -0.4);}%%
 }\hfill
 \subcaptionbox{$J_y$}{%%
 \sayackarno%%
   {\node at (0.5,3.5) {0}; \node at (1.5,3.5) {0}; \node at (2.5,3.5) {0}; \node at (3.5,3.5) {1};}%%
   {\node[gray] at (0.5,2.5) {X}; \node[gray] at (1.5,2.5) {X}; \node[gray] at (2.5,2.5) {X}; \node[gray] at (3.5,2.5) {X};}%%
   {\node[gray] at (0.5,1.5) {X}; \node[gray] at (1.5,1.5) {X}; \node[gray] at (2.5,1.5) {X}; \node[gray] at (3.5,1.5) {X};}%%
-  {\node at (0.5,0.5) {0}; \node at (1.5,0.5) {0}; \node at (2.5,0.5) {0}; \node at (3.5,0.5) {0};}%%
-  {% Grup: x̄·A·B̄ — sütun 10, satır 00+01 (2 hücre, X yardımıyla)
-   \draw[rounded corners=3pt, ultra thick, sinyalkirmizi, opacity=0.6] (3.05,2.05) rectangle (3.95,3.95);
-   \node[sinyalkirmizi, anchor=west, font=\footnotesize] (labJyr) at (5, 3) {$\overline{x} \cdot A \cdot \overline{B}$};
-   \draw[thick, sinyalkirmizi, opacity=0.7] (3.95, 3) -- (labJyr.west);}%%
+  {\node at (0.5,0.5) {0}; \node at (1.5,0.5) {0}; \node at (2.5,0.5) {0}; \node at (3.5,0.5) {1};}%%
+  {% Grup: A·B̄ — sütun 10, bütün satırlar (X yardımıyla)
+   \draw[rounded corners=3pt, ultra thick, sinyalkirmizi, opacity=0.6] (3.05,0.05) rectangle (3.95,3.95);
+   \node[sinyalkirmizi, anchor=west, font=\footnotesize] (labJyr) at (5, 2) {$A \cdot \overline{B}$};
+   \draw[thick, sinyalkirmizi, opacity=0.7] (3.95, 2) -- (labJyr.west);}%%
 }
 
 \bigskip
@@ -3813,27 +3838,31 @@ Her bir çıkış fonksiyonu ve flip-flop girişleri Karno haritası ile sadele�
 \subcaptionbox{$K_y$}{%%
 \sayackarno%%
   {\node[gray] at (0.5,3.5) {X}; \node[gray] at (1.5,3.5) {X}; \node[gray] at (2.5,3.5) {X}; \node[gray] at (3.5,3.5) {X};}%%
-  {\node at (0.5,2.5) {1}; \node at (1.5,2.5) {1}; \node at (2.5,2.5) {0}; \node at (3.5,2.5) {0};}%%
+  {\node at (0.5,2.5) {1}; \node at (1.5,2.5) {1}; \node at (2.5,2.5) {1}; \node at (3.5,2.5) {0};}%%
   {\node[gray] at (0.5,1.5) {X}; \node[gray] at (1.5,1.5) {X}; \node[gray] at (2.5,1.5) {X}; \node[gray] at (3.5,1.5) {X};}%%
   {\node[gray] at (0.5,0.5) {X}; \node[gray] at (1.5,0.5) {X}; \node[gray] at (2.5,0.5) {X}; \node[gray] at (3.5,0.5) {X};}%%
-  {% Grup: Ā — sütun 00+01 (tüm satırlar, X yardımıyla)
+  {% Grup 1 kırmızı: Ā — sütun 00+01, bütün satırlar
    \draw[rounded corners=3pt, ultra thick, sinyalkirmizi, opacity=0.6] (-0.05,0.05) rectangle (1.95,3.95);
-   \node[sinyalkirmizi, anchor=west, font=\footnotesize] (labKyr) at (5, 2) {$\overline{A}$};
-   \draw[thick, sinyalkirmizi, opacity=0.7] (1.95, 2) -- (labKyr.west);}%%
-}
-\caption*{Sayaç tasarımı Karno haritaları}
+   \node[sinyalkirmizi, anchor=east, font=\footnotesize] (labKyr) at (-1.5, 2) {$\overline{A}$};
+   \draw[thick, sinyalkirmizi, opacity=0.7] (-0.05, 2) -- (labKyr.east);
+   % Grup 2 mavi: B — sütun 01+11, bütün satırlar
+   \draw[rounded corners=3pt, ultra thick, sinyalmavi, opacity=0.6] (1.14,0.14) rectangle (2.86,3.86);
+   \node[sinyalmavi, anchor=west, font=\footnotesize] (labKyb) at (5, 2) {$B$};
+   \draw[thick, sinyalmavi, opacity=0.7] (2.86, 2) -- (labKyb.west);}%%
+}\hfill\hspace*{6.84cm}% tek harita sol sütunla aynı hizada
+\caption*{Yarışma sistemi Karno haritaları}
 \end{figure}
 
 Karno haritalarından elde edilen sadeleştirilmiş ifadeler şunlardır:
 
 \[
 \begin{aligned}
-J_x &= \overline{y} \cdot \overline{A} \cdot B &\qquad K_x &= \overline{B} \\
-J_y &= \overline{x} \cdot A \cdot \overline{B} &\qquad K_y &= \overline{A}
+J_x &= \overline{A} \cdot B &\qquad K_x &= A + \overline{B} \\
+J_y &= A \cdot \overline{B} &\qquad K_y &= \overline{A} + B
 \end{aligned}
 \]
 
-Flip-flop giriş ifadeleri oldukça yalındır. $x$ flip-flopu yalnızca B doğru yanıtladığında kurulur ($J_x = \overline{y}\,\overline{A}\,B$) ve B yanlış yanıtladığında sıfırlanır ($K_x = \overline{B}$). Benzer şekilde $y$ flip-flopu yalnızca A doğru yanıtladığında kurulur ($J_y = \overline{x}\,A\,\overline{B}$) ve A yanlış yanıtladığında sıfırlanır ($K_y = \overline{A}$).
+Flip-flop giriş ifadeleri oldukça yalındır ve şimdiki durumu içermez. Durum yalnızca bir önceki sorunun sonucunu tuttuğundan, sonraki durumu o anki yanıtlar tek başına belirler. $x$ flip-flopu soruyu yalnızca B doğru yanıtladığında kurulur ($J_x = \overline{A}\,B$), öteki bütün yanıtlarda sıfırlanır ($K_x = A + \overline{B}$). Benzer şekilde $y$ flip-flopu soruyu yalnızca A doğru yanıtladığında kurulur ($J_y = A\,\overline{B}$), öteki bütün yanıtlarda sıfırlanır ($K_y = \overline{A} + B$).
 
 \[
 \begin{aligned}
@@ -3856,32 +3885,39 @@ Bu ifadeler doğrudan mantık kapılarıyla gerçekleştirilir. JK flip-floplar�
 \section{Yanılgılar ve Tuzaklar}
 \label{sec:yanilgilar-tuzaklar-sayisal-tasarim}
 
-Sayısal tasarım konuları öğrencilere soyut ve kesin görünse de uygulamaya geçildiğinde sezgiyi yanıltacak pek çok durum ortaya çıkar\index{yanılgılar ve tuzaklar}. Karno haritasında gözden kaçan bir gruplama, kurulum-tutma süresi ihlali ya da önemsenmeyen hücrelerin yanlış işlenmesi; bunların hepsi simülasyonda değil gerçek donanımda kendini gösteren hatalardır. Bu bölümde sayısal tasarımda en sık karşılaşılan yanılgıları ve tuzakları somut örneklerle inceliyoruz.
+Sayısal tasarım konuları öğrencilere soyut ve kesin görünse de uygulamaya geçildiğinde sezgiyi yanıltacak pek çok durum ortaya çıkar\index{yanılgılar ve tuzaklar}. Karno haritasında gözden kaçan bir gruplama, kurulum-tutma süresi ihlali ya da önemsenmeyen hücrelerin yanlış işlenmesi; bunların hepsi benzetimde değil gerçek donanımda kendini gösteren hatalardır. Bu bölümde sayısal tasarımda en sık karşılaşılan yanılgıları ve tuzakları somut örneklerle inceliyoruz.
 
-\yanilgi{Karno haritası 4'ten fazla değişken için de yeterlidir}
+\begin{yanilgi}{Karno haritası 4'ten fazla değişken için de yeterlidir}
 İki, üç ve dört değişkenli fonksiyonlarda Karno haritası görsel gruplamayla en küçük ifadeye kolayca ulaşmayı sağlar. Ancak beş değişkenden itibaren hücreler iki katmanlı ya da üç boyutlu düzene geçer; gözle yapılan gruplama hem hataya açık hem de zaman alıcı olur. Altı ve daha fazla değişkende Quine-McCluskey algoritması ya da ikili karar diyagramları (BDD) tutarlı ve sistematik bir çözüm sunar. ``Harita büyütülürse yine de çalışır'' anlayışı, karmaşık sadeleştirme görevlerinde gözden kaçan örtük terimlere ve fazladan kapı sayısına yol açar.
+\end{yanilgi}
 
-\tuzak{Önemsenmeyen hücreleri sadeleştirmede kullanmamak}
+\begin{tuzak}{Önemsenmeyen hücreleri sadeleştirmede kullanmamak}
 Karno haritasında önemsenmeyen (X) hücreler, o giriş kombinasyonu gerçekte oluşmayacağından çıkışın ne olduğunun önem taşımadığı durumları gösterir. Bu hücreler hem 0 hem de 1 olarak atanabilir; gruplamalarda X hücrelerini 1 kabul etmek daha büyük gruplar oluşturmayı ve böylece daha az terimli bir Boole ifadesi elde etmeyi sağlar. Yalnızca 1 hücrelerini gruplayıp X'leri yok saymak, ulaşılabilecek en yalın ifadeden daha karmaşık bir devre üretir. Öte yandan X hücrelerini 1 alarak kapatılmış bir grubu oluşturmak ve sonra aynı X'leri 0 sayarak çakışan başka bir grup oluşturmak tutarsızlığa yol açar; her X hücresi için tutarlı bir atama yapılmalıdır.
+\end{tuzak}
 
-\yanilgi{Mealy makinesi her zaman Moore makinesinden daha az durum kullanır}
+\begin{yanilgi}{Mealy makinesi her zaman Moore makinesinden daha az durum kullanır}
 Mealy modelinde çıkışlar hem mevcut duruma hem de anlık girişe bağlı olduğundan bazı Moore durumları birleştirilebilir; bu da daha az durum anlamına gelebilir. Ancak bu ilişki evrensel değildir. Bazı belirtimlerde Moore ve Mealy makinesinin durum sayısı eşit olabilir, hatta Mealy'nin girişe bağımlı çıkış üretmesi kaçınılmaz gecikmeler ya da geçici saçma çıkış (\emph{glitch}) sorunları doğurabilir. Moore makinesi çıkışları yalnızca mevcut duruma bağlı olduğundan saat kenarında kararlı değer üretir; bu özellik çıkış sinyalinin doğrudan başka flip-floplara beslendiği tasarımlarda tercih edilir. ``Az durum her zaman daha iyi'' yaklaşımı, çıkış kararlılığı gereksinimini göz ardı eder.
+\end{yanilgi}
 
-\tuzak{Yayılım gecikmesini göz ardı ederek saat sıklığını belirlemek}
-Bir ardışıl devrenin maksimum saat sıklığı, kaynak flip-flop çıkışından hedef flip-flop girişine uzanan en uzun birleşik mantık yolu ve flip-flop'un kurulum süresiyle sınırlıdır:
+\begin{tuzak}{Yayılım gecikmesini göz ardı ederek saat sıklığını belirlemek}
+Bir ardışık devrenin maksimum saat sıklığı, kaynak flip-flop çıkışından hedef flip-flop girişine uzanan en uzun birleşik mantık yolu ve flip-flop'un kurulum süresiyle sınırlıdır:
 \[
 T_{\text{saat}} \geq t_{c\text{-}q} + t_{\text{birleşik,maks}} + t_{\text{kurulum}}
 \]
-Bu eşitsizlik sağlanmazsa hedef flip-flop veriyi doğru saat kenarında yakalayamaz ve durum bozulur. Simülasyonda ideal (sıfır gecikmeli) kapılarla çalışan bir devre, FPGA ya da ASIC gerçeklemesinde zamanlama hatası verebilir. Sentez araçlarının ürettiği zamanlama raporunda kayma payı (\emph{slack}) değeri negatifse bu tuzağa düşülmüş demektir.
+Bu eşitsizlik sağlanmazsa hedef flip-flop veriyi doğru saat kenarında yakalayamaz ve durum bozulur. Benzetimde ideal (sıfır gecikmeli) kapılarla çalışan bir devre, FPGA ya da ASIC gerçeklemesinde zamanlama hatası verebilir. Sentez araçlarının ürettiği zamanlama raporunda kayma payı (\emph{slack}) değeri negatifse bu tuzağa düşülmüş demektir.
+\end{tuzak}
 
-\yanilgi{Eşzamansız (dalgalı) sayaç her zaman eşzamanlı sayaçtan daha basit ve hızlıdır}
+\begin{yanilgi}{Eşzamansız (dalgalı) sayaç her zaman eşzamanlı sayaçtan daha basit ve hızlıdır}
 Eşzamansız sayaçta her flip-flop bir öncekinin $Q$ çıkışını saat girişi olarak alır; bu durum devre şemasını görece yalın tutar. Ancak her flip-flopun saat-çıkış gecikmesi ($t_{c\text{-}q}$) kümülatif olarak birikerek yayılır. $n$-bitlik dalgalı sayaçta en yüksek bitin kararlı değere ulaşması $n \times t_{c\text{-}q}$ gecikme ister. Eşzamanlı sayaçta tüm flip-floplar aynı saate bağlı olduğundan bu gecikme sabit ve kısa tutulur; birleşik mantık katmanı biraz karmaşıklaşsa da çok daha yüksek saat sıklığına erişilebilir. Geniş sayaçlarda eşzamansız yapı saat sıklığını ciddi biçimde sınırlar.
+\end{yanilgi}
 
-\tuzak{Kurulum ve tutma süresi ihlalini yalnızca kurulum süresine indirgeyerek değerlendirmek}
-Zamanlama analizinde kurulum süresi ($t_{\text{su}}$) ile tutma süresi ($t_{\text{hold}}$) birlikte dikkate alınmalıdır. Kurulum süresi, saat kenarından önce girişin ne kadar süre kararlı kalması gerektiğini tanımlar; tutma süresi ise saat kenarından \emph{sonra} girişin ne kadar süre sabit tutulması gerektiğini belirtir. Tutma süresi ihlali, kaynak flip-floptan hedef flip-flopa giden kombinasyonel yolun çok kısa olmasından kaynaklanır; bu durum iki flip-flop arasına kasıtlı gecikme eklenerek giderilir. Zamanlama kapatma (\emph{timing closure}) çalışmalarında tutma süresi ihlali kurulum ihlali kadar sık karşılaşılır ve statik zamanlama analizi her iki kısıtı da en kötü durum için ayrı ayrı değerlendirir.
+\begin{tuzak}{Kurulum ve tutma süresi ihlalini yalnızca kurulum süresine indirgeyerek değerlendirmek}
+Zamanlama analizinde kurulum süresi ($t_{\text{su}}$) ile tutma süresi ($t_{\text{hold}}$) birlikte dikkate alınmalıdır. Kurulum süresi, saat kenarından önce girişin ne kadar süre kararlı kalması gerektiğini tanımlar; tutma süresi ise saat kenarından \emph{sonra} girişin ne kadar süre sabit tutulması gerektiğini belirtir. Tutma süresi ihlali, kaynak flip-floptan hedef flip-flopa giden birleşik mantık yolunun çok kısa olmasından kaynaklanır; bu durum iki flip-flop arasına kasıtlı gecikme eklenerek giderilir. Zamanlama kapatma (\emph{timing closure}) çalışmalarında tutma süresi ihlali kurulum ihlali kadar sık karşılaşılır ve statik zamanlama analizi her iki kısıtı da en kötü durum için ayrı ayrı değerlendirir.
+\end{tuzak}
 
-\tuzak{K-haritasında kenar sarma gruplarını kaçırmak}
+\begin{tuzak}{K-haritasında kenar sarma gruplarını kaçırmak}
 Karno haritası torus (halka) topolojisinde düzenlenmiştir. Sol kenar sağ kenarla, üst kenar alt kenarla bitişiktir. Bu sayede köşe ve kenar hücreleri de komşu sayılır; örneğin 4-değişkenli haritanın dört köşesi tek bir grup oluşturabilir. Bu gruplamayı görmezden gelmek, daha küçük ve ayrık gruplar seçmeye yol açar; sonuç olarak gereksiz fazla terimli bir Boole ifadesi ve daha çok kapı kullanan bir devre üretilir. Kenar hücrelerini mutlaka kontrol etmek ve haritayı iki yönde de ``sararak'' grupları değerlendirmek doğru alışkanlıktır.
+\end{tuzak}
 
 \section*{Özet}
 \addcontentsline{toc}{section}{Özet}
@@ -3896,9 +3932,9 @@ Karno haritası, Boole fonksiyonlarının görsel sadeleştirilmesi için kullan
 
 Birleşik devrelerin yapı taşları arasında kod çözücüler, kodlayıcılar, çoklayıcılar ve toplayıcılar yer alır. Bir kod çözücü $n$ bitlik girişi $2^n$ çıkıştan tam olarak birine yönlendirir; kodlayıcı ise tersini yapar. Çoklayıcı, $2^n$ girişten birini seçim sinyaline göre tek çıkışa aktarır. Toplayıcılar ise ikilik toplama işlemini donanımda gerçekleştirir. Yarım toplayıcı elde girişini görmez; tam toplayıcı elde girişini de hesaba katar; dalgalı elde toplayıcı tam toplayıcıları zincirleyerek çok bitli toplamayı üretir. Önceden elde üreten toplayıcılar bu gecikmeyi kısaltır.
 
-Flip-floplar tek bitlik bilgi depolayan ardışıl devre elemanlarıdır. RS, D, T ve JK flip-flopları farklı tetikleme ve tutma davranışları sergiler; hepsinde ortak olan nokta, durum değişiminin saat sinyaliyle eşzamanlanmasıdır. Birden fazla flip-flop bir araya geldiğinde yazmaç oluşur. Koşut yüklemeli yazmaçlar tüm bitleri aynı anda alırken, kaydırma yazmaçları veriyi seri olarak kaydırır. Sayaçlar ise her saat vuruşunda değerini artıran ya da azaltan özel yazmaçlardır; eşzamanlı sayaçlarda tüm flip-floplar aynı anda güncellenir, eşzamansız sayaçlarda ise değişim dalgalanarak ilerler.
+Flip-floplar tek bitlik bilgi depolayan ardışık devre elemanlarıdır. RS, D, T ve JK flip-flopları farklı tetikleme ve tutma davranışları sergiler; hepsinde ortak olan nokta, durum değişiminin saat sinyaliyle eşzamanlanmasıdır. Birden fazla flip-flop bir araya geldiğinde yazmaç oluşur. Koşut yüklemeli yazmaçlar tüm bitleri aynı anda alırken, kaydırmalı yazmaçlar veriyi seri olarak kaydırır. Sayaçlar ise her saat vuruşunda değerini artıran ya da azaltan özel yazmaçlardır; eşzamanlı sayaçlarda tüm flip-floplar aynı anda güncellenir, eşzamansız sayaçlarda ise değişim dalgalanarak ilerler.
 
-Ardışıl devrelerin en genel modeli durum makineleridir. Mealy modelinde çıkışlar hem mevcut duruma hem de o andaki girişe bağlıdır; Moore modelinde çıkışlar yalnızca mevcut duruma bağlıdır. Mealy makinesi daha az durumla daha hızlı tepki verebilir, Moore makinesi ise çıkışların saat sinyaliyle eşzamanlanması sayesinde daha kararlı bir davranış sergiler. Durum makinesi tasarımı sistematik adımlardan oluşur: önce durumlar ve geçişler tanımlanır, ardından durum tablosu oluşturulur, flip-flop türü seçilir, Karno haritasıyla geçiş ve çıkış denklemleri sadeleştirilir ve son olarak devre gerçekleştirilir.
+Ardışık devrelerin en genel modeli durum makineleridir. Mealy modelinde çıkışlar hem mevcut duruma hem de o andaki girişe bağlıdır; Moore modelinde çıkışlar yalnızca mevcut duruma bağlıdır. Mealy makinesi daha az durumla daha hızlı tepki verebilir, Moore makinesi ise çıkışların saat sinyaliyle eşzamanlanması sayesinde daha kararlı bir davranış sergiler. Durum makinesi tasarımı sistematik adımlardan oluşur: önce durumlar ve geçişler tanımlanır, ardından durum tablosu oluşturulur, flip-flop türü seçilir, Karno haritasıyla geçiş ve çıkış denklemleri sadeleştirilir ve son olarak devre gerçekleştirilir.
 
 Bu ekte öğrendiğimiz yapı taşları, Bölüm~\ref{chap:islemci-tasarimi}'daki işlemci tasarımında doğrudan karşımıza çıkacak. Denetim birimi bir durum makinesidir; yazmaç öbeği flip-floplardan oluşur; veri yolundaki AMB birleşik mantık kapılarıyla kurulur. Günümüz yongalarında bu temel devrelerin milyarlarca kopyası nanometre ölçeğinde bir araya gelir; ancak her birinin davranışı bu ekte gördüğümüz basit kapı ve flip-flop kurallarıyla tam olarak açıklanabilir.
 
@@ -3933,7 +3969,7 @@ Aşağıdaki Boole fonksiyonlarını Karno haritası kullanarak sadeleştirin:
 \end{alistirma}
 
 \begin{alistirma}[\orta]
-Quine--McCluskey algoritmasını kullanarak $F(a,b,c,d) = \Sigma(0, 2, 3, 5, 7, 8, 10, 11, 13, 15)$ fonksiyonunu sadeleştirin. Aşama~1'de asal kapsayanları, Aşama~2'de temel asal kapsayanları belirleyin ve en yalın ifadeyi elde edin.
+Quine--McCluskey algoritmasını kullanarak $F(a,b,c,d) = \Sigma(0,\allowbreak 2,\allowbreak 3,\allowbreak 5,\allowbreak 7,\allowbreak 8,\allowbreak 10,\allowbreak 11,\allowbreak 13,\allowbreak 15)$ fonksiyonunu sadeleştirin. Aşama~1'de asal kapsayanları, Aşama~2'de temel asal kapsayanları belirleyin ve en yalın ifadeyi elde edin.
 \end{alistirma}
 
 \begin{alistirma}[\orta]
@@ -3949,7 +3985,7 @@ Bir tam toplayıcının iki yarım toplayıcı ve bir VEYA kapısı kullanılara
 \end{alistirma}
 
 \begin{alistirma}[\orta]
-4 bitlik dalgalı elde toplayıcısı kullanarak $A = 1001$ ile $B = 0111$ sayılarını toplayın. Her basamaktaki $A_i$, $B_i$, $C_i$, $S_i$ ve $C_{i+1}$ değerlerini tablo halinde gösterin. Sonucu hem ikilik hem de onluk tabanda doğrulayın.
+4 bitlik dalgalı elde toplayıcısı kullanarak $A = 1001$ ile $B = 0111$ sayılarını toplayın. Her basamaktaki $A_i$, $B_i$, $C_i$, $S_i$ ve $C_{i+1}$ değerlerini tablo hâlinde gösterin. Sonucu hem ikilik hem de onluk tabanda doğrulayın.
 \end{alistirma}
 
 \begin{alistirma}[\orta]
@@ -3973,5 +4009,5 @@ Dalgalı elde toplayıcısının en kötü durum gecikmesi neden $O(n)$ ile oran
 \end{alistirma}
 
 \begin{alistirma}[\zor]
-Bir trafik ışığı denetleyicisi tasarlayın. İki yönlü bir kavşakta Kuzey--Güney (KG) ve Doğu--Batı (DB) yönleri için kırmızı, sarı ve yeşil ışıkları denetleyen bir durum makinesi oluşturun. Geçerli durumları, geçişleri ve her durumdaki çıkışları belirleyerek durum diyagramını çizin.
+Bir trafik ışığı denetleyicisi tasarlayın. İki yönlü bir kavşakta Kuzey--Güney (KG) ve Doğu--Batı (DB) yönleri için kırmızı, sarı ve yeşil ışıkları denetleyen bir durum makinesi oluşturun. Geçerli durumları, geçişleri ve her durumdaki çıkışları belirleyerek durum çizgesini çizin.
 \end{alistirma}

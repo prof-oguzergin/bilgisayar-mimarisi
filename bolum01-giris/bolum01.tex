@@ -3,26 +3,22 @@
 % =============================================================
 \chapter{Bilgisayar Mimarisine Giriş}
 \label{chap:giris}
-\bolumfoto[Yaklaşık 1500 yıldır ayakta duran Ayasofya, çağının en ileri mühendislik bilgisiyle inşa edilmiştir. Bilgisayar mimarisi de benzer bir mühendislik disiplinidir: sınırlı kaynaklarla en yüksek başarımı elde etmeye çalışır.]{gorseller/bolum01-ayasofya.jpg}{Ayasofya -- İstanbul}
+\bolumfoto[Yaklaşık 1500 yıldır ayakta duran Ayasofya, çağının en ileri mühendislik bilgisiyle inşa edilmiştir. Bilgisayar mimarisi de benzer bir mühendislik disiplinidir. Sınırlı kaynaklarla en yüksek başarımı elde etmeye çalışır.]{gorseller/bolum01-ayasofya.jpg}{Ayasofya -- İstanbul}
 
-\begin{tcolorbox}[
-    colback=blokyesil!15,
-    colframe=sinyalyesil!60!black,
-    title={\textbf{Öğrenme Hedefleri}},
-    fonttitle=\bfseries,
-    rounded corners,
-    boxrule=0.8pt
-]
+\begin{tcolorbox}[seritli={sinyalyesil!60!black}, title={Öğrenme Hedefleri}]
 Bu bölümü tamamladığınızda aşağıdakileri yapabileceksiniz:
 \begin{itemize}[nosep, leftmargin=*]
     \item Bilgisayar tarihinin beş neslini ve her neslin ayırt edici teknolojisini açıklamak.
     \item Moore Yasası ve Dennard ölçeklemesinin ne olduğunu ve neden sona erdiğini tartışmak.
     \item Bir bilgisayarın beş ana bileşenini sıralamak ve her birinin işlevini tanımlamak.
     \item Yonga üretim sürecini (fotolitografi, dağlama, kaplama) ana hatlarıyla betimlemek.
+    \item Plaka verimini ve kırmık maliyetini hesaplamak, alanın maliyete etkisini yorumlamak.
     \item Üst düzey dilden makine koduna uzanan derleme zincirini açıklamak.
+    \item Von Neumann ile Harvard mimarilerini karşılaştırmak ve değiştirilmiş Harvard modelinin neden yaygınlaştığını açıklamak.
     \item RISC ile CISC tasarım felsefelerini karşılaştırmak.
     \item RISC-V buyruk kümesinin neden tercih edildiğini gerekçelendirmek.
     \item Güç duvarının mimari tasarıma etkisini ve heterojen hesaplama kavramını tartışmak.
+    \item Bozukluk, hata ve arıza kavramlarını ayırt etmek; MTTF, MTBF, FIT ve kullanılabilirlik değerlerini hesaplamak.
 \end{itemize}
 \end{tcolorbox}
 
@@ -40,7 +36,7 @@ Bu bölümde önce bilgisayarların tarihsel gelişimini, ardından bir bilgisay
 \section{Bilgisayarların Gelişimi}
 \label{sec:bilgisayar-gelisimi}
 
-Abaküsle başlayan hesap yapma gereksinimi, önce mekanik, sonra da elektronik hesap makineleriyle karşılanmaya çalışıldı. Bilinen anlamda ilk mekanik hesap makinesini Blaise Pascal\index{Pascal, Blaise} 1642'de tasarladı. Pascal, toplama ve çıkarma işlemlerini yapabilen bu makineyi vergi tahsildarı babasına yardım etmek amacıyla geliştirdi. Şekil~\ref{fig:pascal-makine}'de Pascal'ın yaptığı bu ilk makinenin bir resmi görülüyor.
+Abaküsle başlayan hesap yapma gereksinimi, önce mekanik, sonra da elektronik hesap makineleriyle karşılanmaya çalışıldı. İlk mekanik hesap makinelerinden birini Blaise Pascal\index{Pascal, Blaise} 1642'de tasarladı. Pascal, toplama ve çıkarma işlemlerini yapabilen bu makineyi vergi tahsildarı babasına yardım etmek amacıyla geliştirdi. Şekil~\ref{fig:pascal-makine}'de Pascal'ın yaptığı bu ilk makinenin bir resmi görülüyor.
 
 \begin{figure}[H]
 \centering
@@ -53,25 +49,25 @@ Abaküsle başlayan hesap yapma gereksinimi, önce mekanik, sonra da elektronik 
 
 Bu gelişmelere koşut olarak Alan Turing\index{Turing, Alan} 1936'da yayımladığı makalesinde~\cite{turing1936}, sonradan \emph{Turing makinesi}\index{Turing makinesi} olarak anılacak soyut hesaplama modelini tanımlayarak hesaplanabilirliğin\index{hesaplanabilirlik} teorik temelini attı. Bu model, bir algoritma ile çözülebilecek her problemin basit bir bant, okuma/yazma kafası ve sonlu durum tablosundan oluşan bir makineyle çözülebileceğini gösteriyordu. Turing makinesi kavramı, bilgisayar biliminin kurucu taşlarından biri olarak kabul edilir ve günümüzde bile algoritma karmaşıklığı ve hesaplanabilirlik kuramının temelini oluşturur.
 
-2.~Dünya Savaşı döneminde hesaplama ihtiyacı iyice arttı ve birçok öncü makine üretildi. Turing, İngiltere'de Bletchley Park'ta\index{Bletchley Park} Alman Enigma\index{Enigma} şifre makinesinin kırılması için elektro-mekanik Bombe\index{Bombe} makinesini tasarladı. İngilizler daha sonra daha gelişmiş şifrelerin çözümü için Colossus\index{Colossus}'u geliştirdi. Aynı dönemde IBM ile çalışan Howard H.~Aiken\index{Aiken, Howard H.} 1944'te rölelerden oluşan Mark~I\index{Mark I}'i tasarladı. Bilgisayar tarihinin sonraki dönüm noktaları aşağıda nesiller halinde ele alınıyor.
+2.~Dünya Savaşı döneminde hesaplama gereksinimi iyice arttı ve birçok öncü makine üretildi. Turing, İngiltere'de Bletchley Park'ta\index{Bletchley Park} Alman Enigma\index{Enigma} şifre makinesinin kırılması için elektro-mekanik Bombe\index{Bombe} makinesini tasarladı. İngilizler daha sonra daha gelişmiş şifrelerin çözümü için Colossus\index{Colossus}'u geliştirdi. Aynı dönemde IBM ile çalışan Howard H.~Aiken\index{Aiken, Howard H.} 1944'te rölelerden oluşan Mark~I\index{Mark I}'i tasarladı. Bilgisayar tarihinin sonraki dönüm noktaları aşağıda nesiller hâlinde ele alınıyor.
 
 \subsubsection*{Birinci Nesil: Vakum Tüpleri (1940'lar--1950'ler)}
-Günümüz bilgisayarlarının atası sayılan ENIAC\index{ENIAC} (Electronic Numerical Integrator And Computer), 1945'te Pennsylvania Üniversitesi'nde tamamlandı. Yaklaşık 18.000 vakum tüpü\index{vakum tüpü} kullanan, 30~tonluk ve yaklaşık 150~kW güç tüketen bu dev makine yalnızca dört işlem ve basit karşılaştırma yapabiliyordu. Kısa süre sonra Von Neumann'ın\index{Von Neumann} teorik katkılarıyla tasarlanan EDVAC\index{EDVAC}, programı ve veriyi aynı bellekte saklayarak çığır açtı. Birinci nesil bilgisayarlar makine dili\index{makine dili} ile programlanıyordu. Vakum tüplerinin kısa ömrü, büyük boyutu ve yüksek ısı üretimi en önemli sınırlılıkları oluşturuyordu.
+Günümüz bilgisayarlarının atası sayılan ENIAC\index{ENIAC} (Electronic Numerical Integrator And Computer), 1945'te Pennsylvania Üniversitesi'nde tamamlandı. Yaklaşık 18.000 vakum tüpü\index{vakum tüpü} kullanan, 30~tonluk ve yaklaşık 150~kW güç tüketen bu dev makine dört işlemi, karekök almayı ve basit karşılaştırmaları yapabiliyordu. Kısa süre sonra Von Neumann'ın\index{Von Neumann} teorik katkılarıyla tasarlanan EDVAC\index{EDVAC}, programı ve veriyi aynı bellekte saklayarak çığır açtı. Birinci nesil bilgisayarlar makine dili\index{makine dili} ile programlanıyordu. Vakum tüplerinin kısa ömrü, büyük boyutu ve yüksek ısı üretimi en önemli sınırlılıkları oluşturuyordu.
 
 \subsubsection*{İkinci Nesil: Transistörler (1950'ler--1960'lar)}
 1947'de Bell Laboratuvarları'nda William Shockley, John Bardeen ve Walter Brattain tarafından icat edilen transistör\index{transistör}, vakum tüplerinin yerini aldı. Transistörler çok daha küçük, güvenilir ve ucuzdu. Güç tüketimleri de düşüktü. Bu dönemde çevirici dil\index{çevirici dil} (Assembly\index{Assembly}) kullanılmaya başlandı ve programlama önemli ölçüde kolaylaştı. Fortran ve COBOL gibi ilk üst düzey diller de bu nesilde ortaya çıktı.
 
 \subsubsection*{Üçüncü Nesil: Tümleşik Devreler (1960'lar--1970'ler)}
-Texas Instruments'ta Jack Kilby\index{Kilby, Jack}~\cite{kilby1964} ve Fairchild Semiconductor'da Robert Noyce\index{Noyce, Robert} birbirinden bağımsız olarak tümleşik devreyi\index{tümleşik devre} geliştirdi. Tüm bileşenlerin ve bağlantıların aynı yarıiletken malzeme üzerinde üretilmesi, devrelerin boyutunu ve maliyetini büyük ölçüde düşürdü. Bu dönemde işletim sistemleri\index{işletim sistemi} yaygınlaştı ve birden çok programın aynı belleği paylaşması mümkün hale geldi.
+Texas Instruments'ta Jack Kilby\index{Kilby, Jack}~\cite{kilby1964} ve Fairchild Semiconductor'da Robert Noyce\index{Noyce, Robert} birbirinden bağımsız olarak tümleşik devreyi\index{tümleşik devre} geliştirdi. Tüm bileşenlerin ve bağlantıların aynı yarıiletken malzeme üzerinde üretilmesi, devrelerin boyutunu ve maliyetini büyük ölçüde düşürdü. Bu dönemde işletim sistemleri\index{işletim sistemi} yaygınlaştı ve birden çok programın aynı belleği paylaşması mümkün hâle geldi.
 
 \subsubsection*{Dördüncü Nesil: Mikroişlemciler (1970'ler--2000'ler)}
 1971'de Intel'in 4004\index{Intel 4004} yongası, işlemcinin tüm bileşenlerini tek bir tümleşik devre üzerinde toplayan ilk \emph{mikroişlemci}\index{mikroişlemci} oldu. Moore yasasının\index{Moore yasası} öngördüğü transistör artışı sayesinde işlemciler hızla güçlendi. Kişisel bilgisayarlar\index{kişisel bilgisayar} (PC) 1970'lerin ortasında ortaya çıktı (Altair 8800, 1975; Apple II, 1977) ve 1981'de IBM PC'nin piyasaya sürülmesiyle bilgisayarlar geniş kitlelere ulaştı. Bu nesil boyunca saat sıklığı sürekli artırılarak başarım kazanımı sağlandı.
 
 \subsubsection*{Beşinci Nesil: Çok Çekirdekli ve Heterojen Mimariler (2000'ler--günümüz)}
-2000'li yılların ortalarından itibaren güç duvarı\index{güç duvarı} ve Dennard ölçeklemesinin\index{Dennard ölçeklemesi} sona ermesi saat sıklığını artırma stratejisini sürdürülemez kıldı. Tasarımcılar, tek bir yonga üzerine birden çok çekirdek\index{çok çekirdekli} yerleştirerek başarım artışını koşut hesaplamaya kaydırdı. Günümüzde MİB\index{MİB} çekirdeklerinin yanına GPU\index{GPU}, NPU\index{NPU} ve diğer özelleşmiş hızlandırıcılar eklenerek \emph{heterojen} mimariler oluşturuluyor. Açık kaynaklı RISC-V\index{RISC-V} buyruk kümesi mimarisi de bu dönemin önemli gelişmeleri arasında yer alıyor.
+2000'li yılların ortalarından itibaren güç duvarı\index{güç duvarı} ve Dennard ölçeklemesinin\index{Dennard ölçeklemesi} sona ermesi saat sıklığını artırma stratejisini sürdürülemez kıldı. Tasarımcılar, tek bir yonga üzerine birden çok çekirdek\index{çok çekirdekli} yerleştirerek başarım artışını koşut hesaplamaya kaydırdı. Günümüzde MİB\index{MİB} çekirdeklerinin yanına GPU\index{GPU}, NPU\index{NPU} ve öteki özelleşmiş hızlandırıcılar eklenerek \emph{heterojen} mimariler oluşturuluyor. Açık standartlı RISC-V\index{RISC-V} buyruk kümesi mimarisi de bu dönemin önemli gelişmeleri arasında yer alıyor.
 
 \begin{bilginot}[Robert Dennard ve Dennard Ölçeklemesi]
-IBM araştırmacısı Robert Dennard\index{Dennard, Robert}, 1974'te yayımladığı makalede~\cite{dennard1974} transistör boyutlarının küçültülmesinin etkilerini inceledi. Dennard'ın ortaya koyduğu ölçekleme kuralına göre transistörler küçüldükçe çalışma gerilimleri ve akımları da orantılı biçimde azalır; dolayısıyla birim alan başına güç tüketimi yaklaşık sabit kalır. Bu ilke sayesinde 1970'lerden 2000'lerin başına kadar her yeni üretim teknolojisiyle hem daha fazla transistör sığdırılabildi hem de saat sıklığı artırılabildi; çünkü ek transistörler fazladan güç tüketmiyordu. Ancak 90~nm düğümünden (2004) itibaren sızıntı akımları\index{sızıntı akımı} belirginleşmeye başladı. Küçülen her düğümde daha da büyüyen bu akımlar Dennard ölçeklemesinin geçerliliğini yitirmesine yol açtı. Bu dönüm noktası, işlemci tasarımında saat sıklığı yarışının sona ermesine ve çok çekirdekli mimarilere geçişe yol açtı.
+IBM araştırmacısı Robert Dennard\index{Dennard, Robert}, 1974'te yayımladığı makalede~\cite{dennard1974} transistör boyutlarının küçültülmesinin etkilerini inceledi. Dennard'ın ortaya koyduğu ölçekleme kuralına göre transistörler küçüldükçe çalışma gerilimleri ve akımları da orantılı biçimde azalır; dolayısıyla birim alan başına güç tüketimi yaklaşık sabit kalır. Bu ilke sayesinde 1970'lerden 2000'lerin başına kadar her yeni üretim teknolojisiyle hem daha fazla transistör sığdırılabildi hem de saat sıklığı artırılabildi; çünkü ek transistörler fazladan güç tüketmiyordu. Ancak 90~nm düğümünden (2004) itibaren sızıntı akımları\index{sızıntı akımı} belirginleşmeye başladı. Küçülen her düğümde daha da büyüyen bu akımlar Dennard ölçeklemesinin geçerliliğini yitirmesine neden oldu. Bu dönüm noktası, işlemci tasarımında saat sıklığı yarışının sona ermesine ve çok çekirdekli mimarilere geçişe yol açtı.
 \end{bilginot}
 
 \begin{terimnotu}
@@ -80,12 +76,14 @@ IBM araştırmacısı Robert Dennard\index{Dennard, Robert}, 1974'te yayımladı
 \textbf{yazılım} (\emph{software})\,: \emph{Yazılmak} (to be written) fiilinin edilgen biçiminden \emph{-ım} ekiyle. Donanımın üzerinde çalışan ``yazılmış'' programlar.
 
 \textbf{yonga} (\emph{chip})\,: \emph{Yontmak} (to carve, to whittle) fiilinin kökü \emph{yon-} ve \emph{-ga} ekiyle. Ağaçtan yontularak çıkarılan ince parça demektir. İngilizce \emph{chip} de ``koparılan küçük parça'' anlamındadır. Paketlenmiş tümleşik devreyi ifade eder.
+\end{terimnotu}
 
+\begin{terimnotu}
 \textbf{kırmık} (\emph{die})\,: \emph{Kırmak} (to break) fiilinden \emph{-ık} ekiyle. Silisyum dilimden (wafer) kesilerek ``kırılıp'' ayrılan, henüz paketlenmemiş yarıiletken parçasıdır.
 
 \textbf{bellek} (\emph{memory})\,: \emph{Bellemek} (to memorize) fiilinden \emph{-ek} araç yapım ekiyle. ``Belleme aracı'' demektir. Yazar Nurullah Ataç'ın önerisiyle Türkçeye kazandırılmış, Arapça kökenli \emph{hafıza} sözcüğünün yerini almıştır.
 
-\textbf{tümleşik devre} (\emph{integrated circuit})\,: \emph{Tümleşmek} (to integrate, to merge into a whole) fiilinden. Tüm bileşenlerin tek bir ``bütün'' haline getirildiği devre.
+\textbf{tümleşik devre} (\emph{integrated circuit})\,: \emph{Tümleşmek} (to integrate, to merge into a whole) fiilinden. Tüm bileşenlerin tek bir ``bütün'' hâline getirildiği devre.
 
 \textbf{merkezi işlem birimi (MİB)} (\emph{CPU, Central Processing Unit})\,: Bilgisayarın hesaplama ve denetim işlevlerini gerçekleştiren ana birim. \emph{Merkez} (center) ve \emph{işlemek} (to process) köklerinden. İngilizce \emph{CPU} kısaltması da yaygın biçimde kullanılır.
 \end{terimnotu}
@@ -108,7 +106,7 @@ Mikroişlemci & $\sim$1\,ns & $\sim$100\,W & Yonga \\
 \end{tabular}
 \end{center}
 
-Bu tabloda çarpıcı bir örüntü görülür. Anahtarlama hızı her nesilde yaklaşık 10 kat artarken, sistem boyutu odadan tek bir yongaya küçülmüştür. Güç tüketimi ise beşinci nesilde artık düşürülemez hale gelmiştir. Bu durum, ``güç duvarı'' kavramının ortaya çıkmasına yol açmıştır.
+Bu tabloda çarpıcı bir örüntü görülür. Anahtarlama hızı her nesilde yaklaşık 10 kat artarken, sistem boyutu odadan tek bir yongaya küçülmüştür. Güç tüketimi ise beşinci nesilde artık düşürülemez hâle gelmiştir. Bu durum, ``güç duvarı'' kavramının ortaya çıkmasına yol açmıştır.
 \end{karsilastirma}
 
 \subsection{Moore Yasası ve Transistör Artışı}
@@ -140,9 +138,9 @@ Pentium II & 1997 & 233--400 MHz& 7,5M   & Pentium Pro mimarisi + MMX \\
 Pentium III& 1999 & 500 MHz    & 9,5M    & Güç tasarrufu seviyeleri \\
 Pentium 4  & 2000 & 1,5 GHz    & 42M     & NetBurst mikromimari; derin boru hattı \\
 Pentium D  & 2005 & 3,2 GHz    & 230M    & İlk 2 çekirdekli masaüstü \\
-Core 2 Duo & 2006 & 2,93 GHz   & 291M    & Pentium M'in gelişmiş hali \\
+Core 2 Duo & 2006 & 2,93 GHz   & 291M    & Pentium M'in gelişmiş hâli \\
 Quad Core  & 2007 & $>$3 GHz   & 582M    & İki tane Core 2 Duo \\
-Xeon       & 2009 & 2,26 GHz   & 781M    & Ölçeklenebilirlik odaklı \\
+Xeon       & 2009 & 2,26 GHz   & 731M    & Ölçeklenebilirlik odaklı \\
 Sandy Bridge & 2011 & 3,4 GHz   & 1,16 milyar & AVX, tümleşik GPU \\
 Haswell    & 2013 & 3,5 GHz    & 1,4 milyar  & AVX2, FMA3 \\
 Skylake    & 2015 & 4,0 GHz    & 1,75 milyar & DDR4 desteği \\
@@ -156,9 +154,9 @@ Raptor Lake& 2022 & 5,8 GHz    & ${\sim}$26 milyar & 8P+16E çekirdek \\
 
 Intel'in kurucularından Gordon Moore\index{Moore, Gordon} 1965 yılında bir gözlem ortaya koydu~\cite{moore1965}: Bir yonga üzerindeki transistör sayısı yaklaşık her iki yılda bir ikiye katlanıyor. Moore bu öngörüyü ilk olarak her yıl ikiye katlanma biçiminde ifade etmiş, 1975'te ise süreyi yaklaşık iki yıla revize etmiştir. ``Moore Yasası''\index{Moore yasası} olarak bilinen bu kural, Newton yasaları gibi değişmez bir fizik yasası değil, gözleme dayalı ampirik bir eğilimdir. Buna karşın yarıiletken endüstrisi on yıllar boyunca bu eğilimi bir geliştirme hedefi olarak benimsemiş ve tasarım yol haritalarını buna göre şekillendirmiştir. Tablodaki veriler incelendiğinde, 1971'den 2022'ye kadar transistör sayısının yaklaşık 10 milyon kat arttığı görülür. Bu büyüme hızı, insan uygarlığının başka hiçbir teknoloji alanında gözlemlenmemiştir. Şekil~\ref{fig:moore-yasasi}'de bu büyümenin logaritmik ölçekteki grafiği verilmiştir.
 
-\begin{figure}[H]
+\begin{figure}[!htb]
 \centering
-\begin{tikzpicture}[>=Stealth, x=0.22cm, y=1.15cm]
+\begin{tikzpicture}[>=Stealth, x=0.228cm, y=0.60cm]
     % Eksen aralıkları: X -> 1970-2025, Y -> log10 ölçeği (10^3 ile 10^11 arası)
     % Y konumu: log10(transistör) - 3  =>  10^3->0, 10^4->1, ..., 10^11->8
 
@@ -208,35 +206,35 @@ Intel'in kurucularından Gordon Moore\index{Moore, Gordon} 1965 yılında bir g�
 
     % Noktalar ve etiketler
     \filldraw[sinyalmavi] (1971, 0.362) circle (2.5pt)
-        node[above right, font=\scriptsize] {4004};
+        node[above, xshift=-4pt, font=\scriptsize] {4004};
     \filldraw[sinyalmavi] (1974, 0.778) circle (2.5pt)
-        node[above right, font=\scriptsize] {8080};
+        node[below right, font=\scriptsize] {8080};
     \filldraw[sinyalmavi] (1978, 1.462) circle (2.5pt)
-        node[above right, font=\scriptsize] {8086};
+        node[below right, font=\scriptsize] {8086};
     \filldraw[sinyalmavi] (1982, 2.127) circle (2.5pt)
-        node[above right, font=\scriptsize] {80286};
+        node[below right, font=\scriptsize] {80286};
     \filldraw[sinyalmavi] (1985, 2.439) circle (2.5pt)
-        node[above left, font=\scriptsize] {80386};
+        node[below right, font=\scriptsize] {80386};
     \filldraw[sinyalmavi] (1989, 3.079) circle (2.5pt)
-        node[above right, font=\scriptsize] {80486};
+        node[below right, font=\scriptsize] {80486};
     \filldraw[sinyalmavi] (1993, 3.491) circle (2.5pt)
-        node[above right, font=\scriptsize] {Pentium};
+        node[below right, font=\scriptsize] {Pentium};
     \filldraw[sinyalmavi] (1999, 3.978) circle (2.5pt)
-        node[above left, font=\scriptsize] {Pentium III};
+        node[below right, font=\scriptsize] {Pentium III};
     \filldraw[sinyalmavi] (2000, 4.623) circle (2.5pt)
         node[right, font=\scriptsize] {Pentium 4};
     \filldraw[sinyalmavi] (2006, 5.464) circle (2.5pt)
-        node[above left, font=\scriptsize] {Core 2 Duo};
+        node[above left, font=\scriptsize, fill=white, inner sep=1pt, outer sep=2pt] {Core 2 Duo};
     \filldraw[sinyalmavi] (2007, 5.765) circle (2.5pt)
         node[below right, font=\scriptsize] {Quad Core};
     \filldraw[sinyalmavi] (2011, 6.064) circle (2.5pt)
-        node[above left, font=\scriptsize] {Sandy Bridge};
+        node[above left, font=\scriptsize, fill=white, inner sep=1pt, outer sep=2pt] {Sandy Bridge};
     \filldraw[sinyalmavi] (2013, 6.146) circle (2.5pt)
         node[below right, font=\scriptsize] {Haswell};
     \filldraw[sinyalmavi] (2017, 6.477) circle (2.5pt)
         node[below right, font=\scriptsize] {Coffee Lake};
     \filldraw[sinyalmavi] (2021, 7.0) circle (2.5pt)
-        node[above left, font=\scriptsize] {Alder Lake};
+        node[below right, font=\scriptsize] {Alder Lake};
     \filldraw[sinyalmavi] (2022, 7.415) circle (2.5pt)
         node[right, font=\scriptsize] {Raptor Lake};
 
@@ -254,10 +252,11 @@ Intel'in kurucularından Gordon Moore\index{Moore, Gordon} 1965 yılında bir g�
 \end{figure}
 
 \begin{bilginot}[Moore Yasası'nın Geleceği]
-Moore Yasası, yarım yüzyılı aşkın bir süre endüstrinin yol haritasını belirledi. Ancak transistör boyutları atom ölçeğine yaklaştıkça (3~nm ve altı) fiziksel sınırlar belirginleşiyor. Dennard ölçeklemesinin de sona ermesiyle birlikte saat sıklığını artırma stratejisi sürdürülemez hale geldi ve tasarımcılar çok çekirdekli ve heterojen mimarilere yöneldi. Günümüzde başarım artışı, tek çekirdeğin hızlandırılması yerine koşut hesaplama ve özel amaçlı hızlandırıcılarla (GPU, TPU, NPU) sağlanıyor.
+Moore Yasası, yarım yüzyılı aşkın bir süre endüstrinin yol haritasını belirledi. Ancak transistör boyutları atom ölçeğine yaklaştıkça (3~nm ve altı) fiziksel sınırlar belirginleşiyor. Dennard ölçeklemesinin de sona ermesiyle birlikte saat sıklığını artırma stratejisi sürdürülemez hâle geldi ve tasarımcılar çok çekirdekli ve heterojen mimarilere yöneldi. Günümüzde başarım artışı, tek çekirdeğin hızlandırılması yerine koşut hesaplama ve özel amaçlı hızlandırıcılarla (GPU, TPU, NPU) sağlanıyor.
 \end{bilginot}
 
-\begin{ornek}[1.1]
+\bolunmesin
+\begin{ornek}
 \label{orn:moore-hesaplama}
 Moore yasasına göre transistör sayısı her 2 yılda ikiye katlanmaktadır.
 \begin{enumerate}[(a)]
@@ -265,8 +264,7 @@ Moore yasasına göre transistör sayısı her 2 yılda ikiye katlanmaktadır.
 \item Gerçek değer (Apple M4, 2024: $\sim$28 milyar) ile karşılaştırın.
 \end{enumerate}
 
-\textbf{Çözüm:}
-
+\cozum
 (a) 1971'den 2024'e kadar 53 yıl $= 26{,}5$ ikiye katlama dönemi geçmiştir:
 \[
 N = 2300 \times 2^{26{,}5} \approx 2300 \times 94{,}9 \times 10^{6} \approx 218 \times 10^{9} \approx 218 \text{ milyar}
@@ -360,10 +358,10 @@ Giriş aygıtlarının hızları birbirinden çok farklıdır. Bir klavye saniye
 Yapay zekânın yaygınlaşmasıyla birlikte \emph{hoparlör}\index{hoparlör} de en az ekran kadar önemli bir çıkış aygıtı hâline gelmiştir. Yapay zekâ destekli konuşma sentezi (\emph{text-to-speech}) teknolojileri artık insandan ayırt edilemeyecek kadar doğal ses üretebiliyor. Akıllı hoparlörler, araç içi asistanlar ve giyilebilir aygıtlar gibi ekranı küçük ya da hiç olmayan sistemlerde ses, birincil çıkış kanalı olarak öne çıkıyor. Böylece giriş tarafında mikrofon ve kamera, çıkış tarafında ise hoparlör ve ekran birlikte çalışarak insanla bilgisayar arasında çok biçimli (\emph{multimodal})\index{çok biçimli etkileşim} bir etkileşim ortamı oluşturuyor.
 
 \subsubsection*{Ana kart}
-Bilgisayarın bileşenlerini birbirine bağlayan ve uyumlu çalışmalarını sağlayan donanıma \emph{ana kart}\index{ana kart} denir. Ana kart üzerinde işlemci yuvası, bellek yuvaları, giriş/çıkış denetleyicileri, genişleme yuvaları ve çeşitli bağlantı arabirimleri bulunur. Bileşenler arasındaki veri akışı, ana kart üzerindeki \emph{yol}\index{yol} (\emph{bus}) adı verilen iletişim hatları aracılığıyla sağlanır. Çağdaş ana kartlarda yüksek hızlı bileşenler için ayrı bir kuzey köprüsü, düşük hızlı bileşenler için ise güney köprüsü kullanılırdı. Günümüzde bu işlevlerin çoğu doğrudan işlemci içine entegre edilmiştir.
+Bilgisayarın bileşenlerini birbirine bağlayan ve uyumlu çalışmalarını sağlayan donanıma \emph{ana kart}\index{ana kart} denir. Ana kart üzerinde işlemci yuvası, bellek yuvaları, giriş/çıkış denetleyicileri, genişleme yuvaları ve çeşitli bağlantı arabirimleri bulunur. Bileşenler arasındaki veri akışı, ana kart üzerindeki \emph{yol}\index{yol} (\emph{bus}) adı verilen iletişim hatları aracılığıyla sağlanır. Eski ana kartlarda yüksek hızlı bileşenler için ayrı bir kuzey köprüsü, düşük hızlı bileşenler için ise güney köprüsü kullanılırdı. Günümüzde bu işlevlerin çoğu doğrudan işlemcinin içine taşınmıştır.
 
 \subsubsection*{Bilgisayar türleri}
-Yukarıda tanımlanan bileşenler ve onları birbirine bağlayan ana kart, farklı biçim ve boyutlarda bir araya gelebilir. Masaüstü bilgisayarlar bu bileşenleri ayrı parçalar hâlinde büyük bir kasada barındırırken, dizüstü bilgisayarlar aynı bileşenleri katlanabilir ince bir gövdeye sığdırır. Akıllı telefonlarda ise işlemci, bellek ve birçok denetleyici tek bir yonga üzerinde (\emph{System on Chip}, SoC\index{SoC}) bütünleştirilir. Sunucularda yüksek başarım ve güvenilirlik ön plandadır. Gömülü sistemlerde ise düşük güç tüketimi ve küçük boyut öne çıkar. Şekil~\ref{fig:bilgisayar-turleri}'te bu farklı bilgisayar türlerinin örnekleri gösterilmektedir.
+Yukarıda tanımlanan bileşenler ve onları birbirine bağlayan ana kart, farklı biçim ve boyutlarda bir araya gelebilir. Masaüstü bilgisayarlar bu bileşenleri ayrı parçalar hâlinde büyük bir kasada barındırırken, dizüstü bilgisayarlar aynı bileşenleri katlanabilir ince bir gövdeye sığdırır. Akıllı telefonlarda ise işlemci, bellek ve birçok denetleyici tek bir yonga üzerinde bütünleştirilir. Bu tasarıma \emph{tek yongada sistem}\index{Tek Yongada Sistem}\index{SoC} (\emph{System on Chip}, SoC) adı verilir. Sunucularda yüksek başarım ve güvenilirlik ön plandadır. Gömülü sistemlerde ise düşük güç tüketimi ve küçük boyut öne çıkar. Şekil~\ref{fig:bilgisayar-turleri}'te bu farklı bilgisayar türlerinin örnekleri gösterilmektedir.
 
 \begin{figure}[H]
 \centering
@@ -418,7 +416,7 @@ Yukarıda tanımlanan bileşenler ve onları birbirine bağlayan ana kart, farkl
 Sayılan sistemlerin her biri özünde bir bilgisayardır ve Şekil~\ref{fig:bes-bilesen}'te gösterilen beş bileşeni eksiksiz barındırır. Onları farklı kılan şey giriş ve çıkış aygıtlarıdır. Geleneksel bir bilgisayarda giriş aygıtı klavye ve fare, çıkış aygıtı ise monitör ve hoparlördür. Oysa bir insansı robotta giriş aygıtları stereo kameralar (gözler), mikrofonlar (kulaklar), LiDAR\index{LiDAR}, kuvvet/tork algılayıcıları ve eklem konum algılayıcılarıdır. Çıkış aygıtları ise bacak ve kol eklemlerini hareket ettiren elektrik motorları ve sürücüleridir (\emph{actuator})\index{eyleyici}. Bir sürücüsüz araçta da durum farklı değildir. Kameralar, radar\index{radar}, LiDAR ve ultrasonik algılayıcılar\index{ultrasonik algılayıcı} giriş sağlarken, direksiyon motoru, gaz ve fren denetleyicileri çıkış aygıtlarını oluşturur.
 
 \subsubsection*{Gerçek zamanlılık gereksinimi}
-Çevreyle etkileşen sistemlerde en önemli mimari kısıt \emph{gerçek zamanlılık}\index{gerçek zamanlı sistem} (\emph{real-time}) gereksinimidir. Bir masaüstü bilgisayarda fare tıklamasına verilen yanıtın birkaç milisaniye gecikmesi fark edilmeyebilir; ancak saatte 100\,km hızla giden bir sürücüsüz aracın çevreyi algılayıp karar vermesi için yalnızca birkaç on milisaniye süresi vardır. Bu nedenle bu tür sistemlerdeki işlemciler, saniyede milyonlarca algılayıcı verisini birleştirmeli (\emph{sensor fusion})\index{algılayıcı birleştirme}, yapay zekâ modelleriyle çevreyi yorumlamalı ve eyleyicilere komut göndermeli. Tüm bunları kesin zaman sınırları içinde yapmalıdır. Bu gereksinim, özel yapay zekâ hızlandırıcılarının (GPU, NPU, TPU gibi) bu platformlara entegre edilmesinin temel nedenidir ve Bölüm~\ref{chap:gpu-hizlandiricilar}'de ayrıntılı olarak ele alınacaktır.
+Çevreyle etkileşen sistemlerde en önemli mimari kısıt \emph{gerçek zamanlılık}\index{gerçek zamanlı sistem} (\emph{real-time}) gereksinimidir. Bir masaüstü bilgisayarda fare tıklamasına verilen yanıtın birkaç milisaniye gecikmesi fark edilmeyebilir; ancak saatte 100\,km hızla giden bir sürücüsüz aracın çevreyi algılayıp karar vermesi için yalnızca birkaç on milisaniye süresi vardır. Bu nedenle bu tür sistemlerdeki işlemciler, saniyede milyonlarca algılayıcı verisini birleştirmeli (\emph{sensor fusion})\index{algılayıcı birleştirme}, yapay zekâ modelleriyle çevreyi yorumlamalı ve eyleyicilere komut göndermeli. Tüm bunları kesin zaman sınırları içinde yapmalıdır. Bu gereksinim, özel yapay zekâ hızlandırıcılarının (GPU, NPU, TPU gibi) bu platformlara katılmasının temel nedenidir ve Bölüm~\ref{chap:gpu-hizlandiricilar}'de ayrıntılı olarak ele alınacaktır.
 
 \subsubsection*{Bilgisayar mimarisi açısından önemi}
 Gerçek dünyayla etkileşen bilgisayarlar, mimari tasarımı birçok yönden zorlamaktadır. Algılayıcılardan gelen yüksek bant genişlikli veri akışları verimli giriş/çıkış alt sistemleri gerektirir; gerçek zamanlı yapay zekâ çıkarımı güçlü koşut işlem kapasitesi talep eder; enerji kaynağının sınırlı olması (pil) düşük güç tüketimini zorunlu kılar; güvenlik açısından can alıcı kararların deterministik zamanda tamamlanması gerekir. Bu gereksinimler, bilgisayar mimarisinin geleceğini şekillendiren en önemli itici güçlerden biri hâline gelmiştir.
@@ -433,7 +431,7 @@ Bilgisayarın beş ana bileşeni arasında bilgisayarın kalbi sayılan \emph{i�
 \label{sec:islemcinin-yapilisi}
 İlk olarak vakum tüpleri\index{vakum tüpü} kullanılarak yapılan işlemci daha sonra transistörlerle yapılmaya başlandı. Yapısı oldukça karmaşık olan işlemcinin yapımında milyonlarca, hatta milyarlarca transistör kullanılabiliyor. Örneğin Apple M4 yongasında yaklaşık 28 milyar, AMD EPYC işlemcisinde ise 50 milyardan fazla transistör bulunur. Bu denli büyük bir karmaşıklığı yönetmek için işlemci tasarımının değişik aşamaları birbirinden soyutlanır. \emph{Soyutlama}\index{soyutlama}, her katmandaki ayrıntıları bir üst katmandan gizleyerek karmaşıklığın denetlenmesini kolaylaştırır. Örneğin bir derleyici, işlemcinin içindeki transistör bağlantılarını bilmek zorunda değildir. Yalnızca buyruk kümesi düzeyindeki soyutlamayla çalışır. Benzer biçimde bir işlemci tasarımcısı, transistörlerin fiziksel üretim sürecini değil, mantık kapısı düzeyindeki davranışları temel alır. Şekil~\ref{fig:soyutlama-katmanlari}'da bilgisayar sistemindeki soyutlama katmanları gösterilmektedir.
 
-Bu katmanlı yapı yalnızca karmaşıklığı yönetmekle kalmaz, aynı zamanda farklı uzmanlık alanlarının bağımsız çalışmasını sağlar. Bir yazılım geliştiricisi işlemcinin iç yapısını bilmeden program yazabilir; bir donanım mühendisi de üzerinde hangi yazılımların çalışacağını önceden kestirmek zorunda kalmadan işlemci tasarlayabilir. Bu bağımsızlık, bilgisayar endüstrisinin hızlı gelişiminin temel taşlarından biridir. Örneğin aynı x86 buyruk kümesi mimarisi, 1978'deki 8086 işlemcisinden günümüzdeki milyarlarca transistörlük işlemcilere kadar korunmuş. Yazılımlar her yeni nesil donanımda yeniden yazılmadan çalışmaya devam etmiştir. Soyutlama katmanları arasındaki bu \emph{arayüz sözleşmesi}, ilerleyen bölümlerde ayrıntılı olarak ele alınacak olan buyruk kümesi mimarisi kavramının ta kendisidir.
+Bu katmanlı yapı yalnızca karmaşıklığı yönetmekle kalmaz, aynı zamanda farklı uzmanlık alanlarının bağımsız çalışmasını sağlar. Bir yazılım geliştiricisi işlemcinin iç yapısını bilmeden program yazabilir; bir donanım mühendisi de üzerinde hangi yazılımların çalışacağını önceden kestirmek zorunda kalmadan işlemci tasarlayabilir. Bu bağımsızlık, bilgisayar endüstrisinin hızlı gelişiminin temel taşlarından biridir. Örneğin aynı x86 buyruk kümesi mimarisi, 1978'deki 8086 işlemcisinden günümüzdeki milyarlarca transistörlük işlemcilere kadar korunmuştur. Yazılımlar her yeni nesil donanımda yeniden yazılmadan çalışmaya devam etmiştir. Soyutlama katmanları arasındaki bu \emph{arayüz sözleşmesi}, ilerleyen bölümlerde ayrıntılı olarak ele alınacak olan buyruk kümesi mimarisi kavramının ta kendisidir.
 
 \begin{figure}[H]
 \centering
@@ -481,7 +479,7 @@ Bu katmanlı yapı yalnızca karmaşıklığı yönetmekle kalmaz, aynı zamanda
 \label{sec:tumlesik-devreler}
 Bölüm~\ref{sec:bilgisayar-gelisimi}'de anlatıldığı gibi, tümleşik devrelerin\index{tümleşik devre} keşfi bilgisayar tarihinin dönüm noktalarından biridir. Tümleşik devredeki ana fikir, transistörler, dirençler, kapasitörler ve bunlar arasındaki bağlantıların tamamının aynı yarıiletken malzeme üzerine tek bir süreçle üretilmesidir. Böylece ayrık bileşenlerden oluşan devrelere kıyasla çok daha küçük, hızlı ve güvenilir yongalar\index{yonga} elde ediliyor.
 
-Tümleşik devreler, içerdikleri transistör sayısına göre sınıflandırılır: birkaç düzine transistör barındıran \emph{SSI}\index{SSI} (Small Scale Integration), birkaç yüz transistörlük \emph{MSI}\index{MSI}, on binlerce transistörlük \emph{LSI}\index{LSI} ve yüz binlerin üzerine çıkan \emph{VLSI}\index{VLSI} (Very Large Scale Integration: Çok Büyük Ölçekli Tümleştirme). Günümüzdeki işlemciler milyarlarca transistör içermekte olup artık ``ultra-VLSI'' olarak nitelendirilebilecek bir ölçektedir. Transistör boyutlarının küçülmesi, aynı alana daha fazla transistör sığdırılmasını sağlamış. Ancak beraberinde güç tüketimi, ısı yönetimi ve üretim maliyeti gibi yeni mühendislik zorlukları da getirmiştir.
+Tümleşik devreler, içerdikleri transistör sayısına göre sınıflandırılır: birkaç düzine transistör barındıran Küçük Ölçekli Tümleştirme (\emph{Small Scale Integration}, SSI)\index{SSI}, birkaç yüz transistörlük Orta Ölçekli Tümleştirme (\emph{Medium Scale Integration}, MSI)\index{MSI}, on binlerce transistörlük Büyük Ölçekli Tümleştirme (\emph{Large Scale Integration}, LSI)\index{LSI} ve yüz binlerin üzerine çıkan Çok Büyük Ölçekli Tümleştirme (\emph{Very Large Scale Integration}, VLSI)\index{VLSI}. Günümüzdeki işlemciler milyarlarca transistör içermekte olup artık ``ultra-VLSI'' olarak nitelendirilebilecek bir ölçektedir. Transistör boyutlarının küçülmesi, aynı alana daha fazla transistör sığdırılmasını sağlamış, ancak beraberinde güç tüketimi, ısı yönetimi ve üretim maliyeti gibi yeni mühendislik zorlukları da getirmiştir.
 
 Tümleşik devrelerin etkisi yalnızca boyut ve hız kazanımıyla sınırlı kalmamıştır. Ayrık bileşenlerle kurulan devrelerde her lehim noktası olası bir arıza kaynağıyken, tümleşik devrede bağlantılar fabrikada otomatik olarak oluşturulduğundan güvenilirlik büyük ölçüde artmıştır. Üstelik üretim miktarı arttıkça birim maliyet düşer. Günümüzde birkaç milyar transistör içeren bir işlemci yongası, enflasyon etkisi çıkarıldığında 1960'ların birkaç yüz transistörlük devresinden daha ucuza üretilebilmektedir. Bu maliyet--başarım ilişkisi, bilgisayarların yalnızca laboratuvar ve iş dünyasında değil, cep telefonlarından bulaşık makinelerine kadar günlük yaşamın her köşesinde yer almasını olanaklı kılmıştır.
 
@@ -651,9 +649,9 @@ Yapılması planlanan yonga öncelikle bilgisayar üzerinde plan olarak çizilir
 Yarıiletken yongaların temel malzemesi olan kimyasal element İngilizcede \emph{silicon} (Si, atom numarası~14), Türkçede ise \emph{silisyum} olarak adlandırılır. Günlük dilde sıkça karşılaşılan ``silikon'' sözcüğü ise İngilizce \emph{silicone} sözcüğünün karşılığıdır ve silisyum ile oksijenden türetilmiş sentetik bir polimeri ifade eder (mutfak kalıpları, conta malzemeleri vb.). Dolayısıyla yonga üretiminde kullanılan malzeme \emph{silisyum}, ABD'deki ünlü teknoloji vadisinin adı ise doğru çevirisiyle \emph{Silisyum Vadisi}'dir.
 \end{bilginot}
 
-Fotolitografi işlemi son derece hassas bir ortamda gerçekleştirilir. Üretim tesislerindeki \emph{temiz oda}\index{temiz oda} (\emph{cleanroom}) koşullarında havadaki toz partikül sayısı dış ortamdan on binlerce kat azdır; çünkü nanometre ölçeğindeki devrelerde tek bir toz tanesi bile yongayı kullanılamaz hâle getirebilir. Bu nedenle yonga üretim tesisleri (\emph{fab}\index{fab}), dünyada inşa edilen en pahalı endüstriyel yapılar arasında yer alır. Günümüzde ileri düğüm teknolojisine sahip bir fabrikanın maliyeti 20 milyar doları aşabilmektedir.
+Fotolitografi işlemi son derece hassas bir ortamda gerçekleştirilir. Üretim tesislerindeki \emph{temiz oda}\index{temiz oda} (\emph{cleanroom}) koşullarında havadaki toz parçacığı sayısı dış ortamdan on binlerce kat azdır; çünkü nanometre ölçeğindeki devrelerde tek bir toz tanesi bile yongayı kullanılamaz hâle getirebilir. Bu nedenle yonga üretim tesisleri (\emph{fab}\index{fab}), dünyada inşa edilen en pahalı endüstriyel yapılar arasında yer alır. Günümüzde ileri düğüm teknolojisine sahip bir fabrikanın maliyeti 20 milyar doları aşabilmektedir.
 
-Üretim sürecinin en kritik adımlarından biri, plaka üzerindeki deseni oluşturan fotolitografi basamağıdır. Günümüzde 5\,nm ve altı düğüm teknolojilerinde \emph{aşırı morötesi fotolitografi}\index{EUV} (EUV: Extreme Ultraviolet Lithography) kullanılmaktadır. EUV, 13{,}5\,nm dalga boylu ışık kullanarak geleneksel 193\,nm ArF lazerlerinin çözünürlük sınırlarını aşar ve daha ince hatların çizilmesini olanaklı kılar. Ancak EUV makineleri, içinde plazma kaynağı, vakum odaları ve çok katmanlı aynalar barındıran son derece karmaşık sistemlerdir. Dünyada yalnızca tek bir firma (ASML) bu makineleri üretebilmektedir.
+Üretim sürecinin en kritik adımlarından biri, plaka üzerindeki deseni oluşturan fotolitografi basamağıdır. \emph{Aşırı morötesi fotolitografi}\index{EUV} (EUV: Extreme Ultraviolet Lithography) seri üretime 7\,nm düğümüyle girmiş (Samsung 7LPP 2018, TSMC N7+ 2019), 5\,nm ve altındaki düğümlerde ise vazgeçilmez duruma gelmiştir. EUV, 13{,}5\,nm dalga boylu ışık kullanarak geleneksel 193\,nm ArF lazerlerinin çözünürlük sınırlarını aşar ve daha ince hatların çizilmesini olanaklı kılar. Ancak EUV makineleri, içinde plazma kaynağı, vakum odaları ve çok katmanlı aynalar barındıran son derece karmaşık sistemlerdir. Dünyada yalnızca tek bir firma (ASML) bu makineleri üretebilmektedir.
 
 \begin{figure}[H]
 \centering
@@ -759,6 +757,7 @@ Fotolitografi işlemi son derece hassas bir ortamda gerçekleştirilir. Üretim 
 
 Bir yonga üretim sürecinin en temel parametresi \emph{teknoloji düğümü}\index{teknoloji düğümü} (\emph{technology node}) olarak adlandırılan ve nanometre (nm) cinsinden ifade edilen boyuttur. Tarihsel olarak bu değer transistörün kapı uzunluğuna karşılık gelirdi; ancak günümüzde gerçek fiziksel boyutlarla doğrudan ilişkisi zayıflamış ve daha çok bir nesil göstergesi hâline gelmiştir. Her yeni teknoloji düğümüne geçişte transistör yoğunluğu yaklaşık iki katına çıkar, bu da aynı alana daha fazla transistör sığdırılmasını sağlar.
 
+
 \begin{table}[ht!]
 \centering
 \caption[Teknoloji düğümlerinin gelişimi]{Yıllar içinde teknoloji düğümlerinin gelişimi. Transistör yoğunlukları yaklaşık değerler olup üretim tesisine ve tasarıma göre değişir.}
@@ -778,12 +777,22 @@ Bir yonga üretim sürecinin en temel parametresi \emph{teknoloji düğümü}\in
 7\,nm    & 2018 & ${\sim}$91   & TSMC      & Apple A12, AMD Zen 2 \\
 5\,nm    & 2020 & ${\sim}$171  & TSMC      & Apple M1, A14 Bionic \\
 3\,nm    & 2022--2023 & ${\sim}$215 & TSMC, Samsung & Apple M3, A17 Pro \\
+2\,nm    & 2025 & ${\sim}$313 & TSMC & Apple A20 Pro (GAAFET) \\
 \bottomrule
 \multicolumn{5}{l}{\scriptsize MTr/mm$^2$\,=\,milyon transistör/mm$^2$; değerler üretici verilerine dayalı yaklaşık mantık yoğunluklarıdır.}
 \end{tabular}
 \end{table}
 
-Tablo~\ref{tab:teknoloji-dugumleri}'den görüldüğü üzere, 2004'ten 2022'ye kadar transistör yoğunluğu yaklaşık 150 kat artmıştır. Ancak bu kazanımlar bedelsiz değildir. Teknoloji düğümü küçüldükçe hem plaka maliyeti hem de \emph{maske seti}\index{maske seti} (\emph{mask set}) maliyeti dramatik biçimde artar. Maske seti, yonga üzerindeki her bir katmanın desenini plakaya aktarmak için kullanılan fotolitografi kalıplarının tamamıdır. Çağdaş bir işlemcide 80'den fazla maske katmanı bulunabilir ve her maske yüksek duyarlıkta üretilmek zorundadır. Tablo~\ref{tab:plaka-maliyetleri} bu maliyet artışını göstermektedir.
+Düğüm adı küçüldükçe değişen şey yalnızca ölçü değil, transistörün biçimidir. Bir alan etkili transistörde akım \textbf{kaynak}\index{kaynak (transistör)} ile \textbf{savak}\index{savak} arasındaki \textbf{kanal}\index{kanal (transistör)} üzerinden akar ve bu akımı ince bir yalıtkanla kanaldan ayrılmış olan \textbf{kapı}\index{kapı (transistör)} denetler. Kapının kanalı sardığı yüzey ne kadar genişse denetim o kadar güçlü olur. Şekil~\ref{fig:transistor-kusaklari} bu yüzeyin üç kuşak boyunca nasıl büyüdüğünü gösterir. Düzlemsel yapıda kapı kanala yalnızca üstten değer. FinFET'te kanal dikey bir \textbf{yüzgeç}\index{yüzgeç} hâline getirilir ve kapı onu üç yandan sarar. GAAFET'te kanal üst üste dizilmiş \textbf{nanolevhalara}\index{nanolevha} ayrılır ve kapı her levhayı dört yandan çevreler. Transistörler küçülürken sızıntı akımının artmasına karşı koyan asıl değişiklik budur. Yapı ile düğüm adı birebir örtüşmez. Tablo~\ref{tab:teknoloji-dugumleri}'deki 22\,nm satırında yer alan Ivy Bridge ilk FinFET ürünüdür, ama aynı adı taşıyan başka süreçler düzlemsel kalmıştır. 3\,nm satırında da iki yapı yan yanadır: TSMC'nin süreci FinFET, Samsung'un 2022'de üretime aldığı süreç ise GAAFET'tir. GAAFET'i bütün öncü üreticilerde ortak kılan düğüm 2\,nm'dir.
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=\textwidth]{gorseller/transistor-kusaklari.png}
+\caption[Transistör yapısının üç kuşağı]{Transistör yapısının üç kuşağı. Düzlemsel MOSFET'te kapı kanala yalnızca üstten değer; FinFET'te kanal dikey bir yüzgeçtir ve kapı onu üç yandan sarar; GAAFET'te kanal nanolevhalara ayrılır ve kapı her levhayı dört yandan çevreler. Üç çizim de aynı bakış açısıyla ve aynı renk koduyla hazırlanmıştır. Parça adları yalnızca ilk çizimde verilmiştir. Öteki iki çizimde aynı renkler aynı parçaları gösterir.}
+\label{fig:transistor-kusaklari}
+\end{figure}
+
+Tablo~\ref{tab:teknoloji-dugumleri}'den görüldüğü üzere, 2004'ten 2025'e kadar transistör yoğunluğu yaklaşık 200 kat artmıştır. Ancak bu kazanımlar bedelsiz değildir. Teknoloji düğümü küçüldükçe hem plaka maliyeti hem de \emph{maske seti}\index{maske seti} (\emph{mask set}) maliyeti çarpıcı biçimde artar. Maske seti, yonga üzerindeki her bir katmanın desenini plakaya aktarmak için kullanılan fotolitografi kalıplarının tamamıdır. Çağdaş bir işlemcide 80'den fazla maske katmanı bulunabilir ve her maske yüksek duyarlıkta üretilmek zorundadır. Tablo~\ref{tab:plaka-maliyetleri} bu maliyet artışını göstermektedir.
 
 \begin{table}[ht!]
 \centering
@@ -799,8 +808,10 @@ Tablo~\ref{tab:teknoloji-dugumleri}'den görüldüğü üzere, 2004'ten 2022'ye 
 7\,nm     & 9\,000--10\,000    & ${\sim}$30\,M   & Üst seviye taşınabilir, GPU \\
 5\,nm     & 16\,000--17\,000   & ${\sim}$50\,M   & En üst düzey işlemciler \\
 3\,nm     & 20\,000+           & ${\sim}$75\,M   & Son nesil yongalar \\
+2\,nm     & ${\sim}$30\,000       & --              & Öncü işlemciler, yapay zeka yongaları \\
 \bottomrule
-\multicolumn{4}{l}{\scriptsize M\,=\,milyon; maliyetler tahmini olup üretim tesisine ve hacme göre değişir.}
+\multicolumn{4}{l}{\scriptsize M\,=\,milyon; maliyetler tahmini olup üretim tesisine ve hacme göre değişir.} \\
+\multicolumn{4}{l}{\scriptsize 2\,nm maske seti için kamuya açık güvenilir bir maliyet verisi bulunmamaktadır.}
 \end{tabular}
 \end{table}
 
@@ -831,7 +842,7 @@ Verim yaklaşık olarak aşağıdaki denklemle modellenir:
 \end{equation}
 Bu denklemdeki kesirin paydasındaki değerin üssü ($N$) üretim sürecindeki kritik aşama sayısı ile ilişkilidir.
 
-Aynı verim modelinin endüstride yaygın kullanılan bir diğer biçimi, hata yoğunluğunun etkisini kritik aşamalara dağıtarak hesaplar:
+Aynı verim modelinin endüstride yaygın kullanılan bir başka biçimi, hata yoğunluğunun etkisini kritik aşamalara dağıtarak hesaplar:
 \begin{equation}
 \text{Verim} = \left(1 + \frac{\text{Birim alan başına hata sayısı} \times \text{Yonga alanı}}{\alpha}\right)^{-\alpha}
 \label{eq:verim-alfa}
@@ -844,13 +855,14 @@ Yeni bir teknoloji düğümü üretime girdiğinde verim genellikle düşüktür
 
 Verim verisi şirketler tarafından ticari sır olarak korunduğundan kesin rakamlar kamuya açıklanmaz; ancak genel eğilimler endüstri analistleri tarafından raporlanır. Örneğin TSMC'nin 7\,nm süreci (N7) 2018'de üretime girdiğinde verimlerin birkaç çeyrek dönem içinde \%80'in üzerine çıktığı tahmin edilmektedir. Denklem~\ref{eq:yonga-maliyet}'den görüldüğü üzere verim yarıya düşerse yonga maliyeti iki katına çıkar. Bu nedenle yonga üreticileri yeni düğümlerde verimi artırmak için büyük mühendislik yatırımları yapar.
 
-\begin{ornek}[1.2]
+\begin{ornek}
+\label{orn:b1-bir-yonga-tasarim-sirketi-akilli}
 Bir yonga tasarım şirketi, akıllı telefon işlemcisi için 3\,nm teknolojisini kullanmayı düşünüyor. Yonganın kırmık alanı 100\,mm$^2$ olacak. 300\,mm çaplı bir plakanın maliyeti 20\,000\,\$, maske setinin maliyeti 75\,M\,\$, olgun süreçteki verim \%75 olsun. Bir kırmığın üretim maliyetini ve maske seti payını iki farklı üretim hacmi için hesaplayın: (a)~100 milyon adet, (b)~1 milyon adet.
 
-\textbf{Çözüm:}\\
+\cozum
 Plaka alanı: $A_\text{plaka} = \pi \times 150^2 \approx 70\,686$\,mm$^2$.
 
-Plakadaki kırmık sayısı (yaklaşık): $70\,686 \div 100 \approx 706$ kırmık. Kenar kayıpları düşüldüğünde kullanılabilir kırmık sayısı yaklaşık 600'dür.
+Plakadaki kırmık sayısı (yaklaşık): $70\,686 \div 100 \approx 707$ kırmık. Kenar kayıpları düşüldüğünde kullanılabilir kırmık sayısı yaklaşık 600'dür.
 
 Verimli kırmık sayısı: $600 \times 0{,}75 = 450$ iyi kırmık/plaka.
 
@@ -871,15 +883,16 @@ Plaka başına kırmık maliyeti (Denklem~\ref{eq:yonga-maliyet}): $20\,000 \div
 Bu örnek, ileri teknoloji düğümlerinin neden yalnızca yüksek hacimli ürünlerde ekonomik olduğunu ve maske seti maliyetinin düşük hacimlerde baskın hâle geldiğini göstermektedir.
 \end{ornek}
 
-\begin{ornek}[1.3]
+\begin{ornek}
+\label{orn:b1-capi-300-olan-bir-silisyum}
 Çapı 300\,mm olan bir silisyum plakanın maliyeti 12\,000\,\$ olsun. Üretilecek kırmığın alanı 200\,mm$^2$, birim alan başına hata sayısı 0{,}03\,hata/mm$^2$ ve kritik aşama sayısı $N=12$ ise bir kırmığın maliyetini hesaplayın.
 
-\textbf{Çözüm:}\\
+\cozum
 Plaka alanı: $A_\text{plaka} = \pi \times 150^2 \approx 70\,686$\,mm$^2$.
 
 Plakadaki kırmık sayısı: $\displaystyle\frac{70\,686}{200} \approx 353$ kırmık.
 
-Verim: $\displaystyle\left(\frac{1}{1 + 0{,}03 \times 200}\right)^{12} = \left(\frac{1}{7}\right)^{12} \approx 7{,}3 \times 10^{-11}$. Bu son derece düşük bir verimdir!
+Verim: $\displaystyle\left(\frac{1}{1 + 0{,}03 \times 200}\right)^{12} = \left(\frac{1}{7}\right)^{12} \approx 7{,}2 \times 10^{-11}$. Bu son derece düşük bir verimdir!
 
 Gerçek üretimde birim alan başına hata sayısı çok daha düşüktür. Eğer hata yoğunluğu 0{,}001\,hata/mm$^2$ olsaydı:
 \[
@@ -887,20 +900,19 @@ Gerçek üretimde birim alan başına hata sayısı çok daha düşüktür. Eğe
 \]
 Bu durumda kırmık maliyeti: $\displaystyle\frac{12\,000}{353 \times 0{,}112} \approx 303$\,\$.
 
-Bu örnek, kırmık alanının ve hata yoğunluğunun maliyet üzerindeki dramatik etkisini açıkça gösteriyor.
+Bu örnek, kırmık alanının ve hata yoğunluğunun maliyet üzerindeki çarpıcı etkisini açıkça gösteriyor.
 \end{ornek}
 
-\begin{ornek}[1.4]
+\begin{ornek}
 \label{orn:verim-hesaplama}
-300\,mm çapında bir silisyum plakadan 100\,mm$^2$ büyüklüğünde kırmıklar (\emph{die}) kesilmektedir. Plaka başına hata yoğunluğu $d = 0{,}04$ hata/cm$^2$ ve üretim karmaşıklığı parametresi $\alpha = 4$ ise:
+300\,mm çapında bir silisyum plakadan 100\,mm$^2$ büyüklüğünde kırmıklar (\emph{die}) kesilmektedir. Birim alan başına hata yoğunluğu $d = 0{,}04$ hata/cm$^2$ ve üretim karmaşıklığı parametresi $\alpha = 4$ ise:
 \begin{enumerate}[(a)]
 \item Plakadan elde edilen yaklaşık kırmık sayısını hesaplayın.
 \item Kırmık verimini hesaplayın.
 \item Kırmık boyutu 50\,mm$^2$'ye küçültülürse verim nasıl değişir?
 \end{enumerate}
 
-\textbf{Çözüm:}
-
+\cozum
 (a) Plaka alanı $A_{\text{plaka}} = \pi \times (150)^2 \approx 70\,686$\,mm$^2$. Kırmık sayısı yaklaşık:
 \[
 N_{\text{kırmık}} \approx \frac{A_{\text{plaka}}}{A_{\text{kırmık}}} = \frac{70\,686}{100} \approx 707 \text{ kırmık}
@@ -918,23 +930,23 @@ V = \left(1 + \frac{d \times A_{\text{kırmık}}}{\alpha}\right)^{-\alpha} = \le
 V = \left(1 + \frac{0{,}04 \times 0{,}5}{4}\right)^{-4} = (1{,}005)^{-4} \approx 0{,}980 = \%98{,}0
 \]
 
-Kırmık boyutu yarıya düşünce verim \%96,1'den \%98,0'a yükselir ve plaka başına çalışan kırmık sayısı iki kattan fazla artar. Bu, Moore yasasını destekleyen ekonomik motivasyonun önemli bir parçasıdır: daha küçük transistör $\rightarrow$ daha küçük kırmık $\rightarrow$ daha yüksek verim $\rightarrow$ daha düşük birim maliyet.
+Kırmık boyutu yarıya düşünce verim \%96,1'den \%98,0'a yükselir ve plaka başına çalışan kırmık sayısı iki kattan fazla artar. Moore yasasını ayakta tutan ekonomik gerekçenin önemli bir parçası da budur. Daha küçük transistör daha küçük kırmık, daha küçük kırmık daha yüksek verim, daha yüksek verim de daha düşük birim maliyet demektir.
 \end{ornek}
 
 
 \section{Programların Çalıştırılması}
 \label{sec:program-calistirma}
 
-Şimdiye kadar bilgisayarın fiziksel bileşenlerini tanıdık: işlemci, bellek, giriş/çıkış aygıtları ve bunların bir yonga üzerinde nasıl üretildiği. Ancak donanım tek başına anlamsızdır. Onu yararlı kılan şey üzerinde çalışan programlardır. Bu bölümde donanımla yazılım arasındaki köprüyü inceleyeceğiz: programlar hangi dilde yazılır, belleğe nasıl yerleştirilir, işlemci tarafından nasıl yorumlanır ve bir bütün olarak nasıl yürütülür?
+Şimdiye kadar bilgisayarın fiziksel bileşenlerini tanıdık: işlemci, bellek, giriş/çıkış aygıtları ve bunları taşıyan yonganın üretim süreci. Ancak donanım tek başına anlamsızdır. Onu yararlı kılan şey üzerinde çalışan programlardır. Bu bölümde donanımla yazılım arasındaki köprüyü inceleyeceğiz: programlar hangi dilde yazılır, belleğe nasıl yerleştirilir, işlemci tarafından nasıl yorumlanır ve bir bütün olarak nasıl yürütülür?
 
 \subsection{Makine Dili ve Çevirici Dil}
 \label{subsec:makine-dili-cevirici}
 
 Bir programı makine üzerinde çalıştırmak için öncelikle makineyle aynı dilin konuşulması gerekir. Bilgisayarların alfabesi 1'ler ve 0'lardan oluşur. Bu alfabedeki harflerden oluşan sözcükler ise ikilik tabanda yazılmış sayılardır. Sözcüklerdeki 1 ya da 0 rakamlarından oluşan her bir basamağa \emph{ikili basamak} (İngilizce \emph{binary digit}, kısaca \emph{bit})\index{bit} denir. Sekiz bitin bir araya gelmesiyle bir \emph{bayt}\index{bayt} (\emph{byte}) oluşur. Bayt, bilgisayarların en temel adreslenebilir veri birimidir. Bilgisayarların anladığı sözcükler 1 ve 0'lardan oluştuğu için üst düzey dilde yazılanların bilgisayar tarafından anlaşılması bunların ikilik düzene çevrilmesiyle mümkün olur.
 
-\emph{Makine dili}\index{makine dili}, işlemcinin doğrudan anlayıp yürütebildiği tek dildir. Her makine dili buyruğu üç temel bilgi taşır: (1) yapılacak işlemi belirleyen \emph{işlem kodu}\index{işlem kodu} (\emph{opcode}), (2) işlemin üzerinde gerçekleştirileceği verilerin konumunu gösteren \emph{işlenen}\index{işlenen} (\emph{operand}) alanları ve (3) buyruğun biçimini tanımlayan ek denetim bitleri. Örneğin RISC-V\index{RISC-V} mimarisinde bir toplama buyruğu 32~bit genişliğindedir ve bu bitler arasında işlem kodu, kaynak yazmaçlarını belirten alanlar ve hedef yazmacı belirten alan yer alır. İlk bilgisayarlarda programcılar bu ikilik kodları elle yazıyordu. Yüzlerce satırlık bir programda tek bir bitin yanlış girilmesi saatlerce hata aramayı gerektiriyordu.
+\emph{Makine dili}\index{makine dili}, işlemcinin doğrudan anlayıp yürütebildiği tek dildir. Her makine dili buyruğu üç temel bilgi taşır: (1) yapılacak işlemi belirleyen \emph{işlem kodu}\index{işlem kodu} (\emph{opcode}), (2) işlemin üzerinde gerçekleştirileceği verilerin konumunu gösteren \emph{işlenen}\index{işlenen} (\emph{operand}) alanları ve (3) işlem kodunu tamamlayarak işlemi kesinleştiren ek alanlar. Örneğin RISC-V\index{RISC-V} mimarisinde bir toplama buyruğu 32~bit genişliğindedir ve bu bitler arasında işlem kodu, kaynak yazmaçlarını belirten alanlar ve sonuç yazmacını belirten alan yer alır. İlk bilgisayarlarda programcılar bu ikilik kodları elle yazıyordu. Yüzlerce satırlık bir programda tek bir bitin yanlış girilmesi saatlerce hata aramayı gerektiriyordu.
 
-Bu zorlukları aşmak için 1950'lerde \emph{çevirici dil}\index{çevirici dil} (\emph{Assembly}\index{Assembly}) geliştirildi. Çevirici dil, ikilik kodlar yerine insanların okuyabileceği kısa anımsatıcılar (\emph{mnemonic}) kullanır: \texttt{add} toplama, \texttt{sub} çıkarma, \texttt{lw} bellekten yükleme anlamına gelir. Her anımsatıcı, tam olarak bir makine buyruğuna karşılık düşer. Çevirici dilde yazılmış kaynak kodu, \emph{çevirici}\index{çevirici} (\emph{Assembler}) adı verilen bir program tarafından makine diline dönüştürülür. Bu dönüşüm bire bir olduğu için çevirici dil, makine diline en yakın programlama düzeyidir. Aşağıdaki örnek bu ilişkiyi somutlaştırır:
+Bu zorlukları aşmak için 1950'lerde \emph{çevirici dil}\index{çevirici dil} (\emph{Assembly}\index{Assembly}) geliştirildi. Çevirici dil, ikilik kodlar yerine insanların okuyabileceği kısa anımsatıcılar (\emph{mnemonic}) kullanır: \texttt{add} toplama, \texttt{sub} çıkarma, \texttt{lw} bellekten yükleme anlamına gelir. Her anımsatıcı, çoğu durumda tek bir makine buyruğuna karşılık düşer. Çevirici dilde yazılmış kaynak kodu, \emph{çevirici}\index{çevirici} (\emph{Assembler}) adı verilen bir program tarafından makine diline dönüştürülür. Bu dönüşüm neredeyse bire bir olduğu için çevirici dil, makine diline en yakın programlama düzeyidir. Aşağıdaki örnek bu ilişkiyi somutlaştırır:
 
 \begin{center}
 \footnotesize
@@ -943,13 +955,13 @@ Bu zorlukları aşmak için 1950'lerde \emph{çevirici dil}\index{çevirici dil}
 \textbf{Düzey} & \textbf{Gösterim} & \textbf{Açıklama} \\
 \midrule
 Çevirici dil & \texttt{add x5, x6, x7} & x6 ile x7'yi topla, sonucu x5'e yaz \\
-Makine dili (ikilik) & \texttt{0000000\,00111\,00110\,000\,00101\,0110011} & 32 bitlik R-tipi RISC-V buyruğu \\
+Makine dili (ikilik) & \texttt{0000000\,00111\,00110\,000\,00101\,0110011} & 32 bitlik R türü RISC-V buyruğu \\
 Makine dili (onaltılık) & \texttt{0x007302B3} & Aynı buyruğun onaltılık gösterimi \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Çevirici dilin en önemli avantajı, programcının kaynak ve hedef yazmaçlarını (\texttt{x5}, \texttt{x6}, \texttt{x7}) isimle görmesini sağlaması ve işlem kodlarını anlamlı kısaltmalarla temsil etmesidir. Bununla birlikte çevirici dil, mimariye özgüdür. Bir RISC-V işlemcisi için yazılmış çevirici dil kodu, x86 ya da ARM işlemcisinde çalışmaz. Bu sınırlama, ilerleyen alt bölümlerde ele alınacak üst düzey dillerin ve derleyicilerin geliştirilmesinin temel motivasyonlarından biri olmuştur.
+Çevirici dilin en önemli avantajı, programcının kaynak ve sonuç yazmaçlarını (\texttt{x5}, \texttt{x6}, \texttt{x7}) isimle görmesini sağlaması ve işlem kodlarını anlamlı kısaltmalarla temsil etmesidir. Bununla birlikte çevirici dil, mimariye özgüdür. Bir RISC-V işlemcisi için yazılmış çevirici dil kodu, x86 ya da ARM işlemcisinde çalışmaz. Bu sınırlama, ilerleyen alt bölümlerde ele alınacak üst düzey dillerin ve derleyicilerin geliştirilmesinin temel gerekçelerinden biri olmuştur.
 
 \subsection{Von Neumann ve Harvard Mimarileri}
 \label{subsec:vonneumann-harvard}
@@ -958,7 +970,7 @@ Buyruklar ve veriler bellekte nasıl saklanmalı? Bu soru, bilgisayar mimarisini
 
 \emph{Von Neumann mimarisi}\index{Von Neumann mimarisi}, John Von Neumann'ın 1945'te EDVAC tasarımı için kaleme aldığı raporda~\cite{vonneumann1945} ortaya koyduğu ilkelere dayanır. Bu mimaride buyruklar ve veriler tek bir ortak bellekte saklanır. İşlemci aynı yol üzerinden hem buyruğu getirir hem de veriyi okur/yazar. Ortak bellek kullanımının en büyük avantajı esnekliktir. Programlar veriyle aynı biçimde depolanabilir, kopyalanabilir ve değiştirilebilir. Bu sayede bir program başka bir programı belleğe yükleyebilir. İşletim sistemlerinin ve derleyicilerin çalışma ilkesi tam da budur. Ancak tek yoldan hem buyruk hem veri geçmesi kaçınılmaz bir yarışma yaratır. İşlemci aynı anda buyruğu getirip veriyi okuyamaz. Bu sınırlama \emph{Von Neumann darboğazı}\index{Von Neumann darboğazı} olarak bilinir ve günümüzde bile başarımı etkileyen temel sorunlardan biridir.
 
-\emph{Harvard mimarisi}\index{Harvard mimarisi} bu darboğazı ortadan kaldırmayı hedefler. İsmini 1944'te Howard Aiken'in Harvard Üniversitesi'nde tasarladığı Mark~I bilgisayarından alan bu yaklaşımda buyruklar ve veriler fiziksel olarak ayrı belleklerde tutulur ve her birinin kendi yolu vardır. İşlemci, aynı anda buyruk belleğinden bir sonraki buyruğu getirirken veri belleğinden de ihtiyaç duyduğu veriyi okuyabilir. Bu koşut erişim, özellikle gerçek zamanlı sinyal işleme gibi bant genişliğine duyarlı uygulamalarda belirgin bir başarım artışı sağlar. Dezavantajı ise esneklik kaybıdır. Buyruk ve veri belleklerinin boyutları tasarım zamanında belirlenmek zorundadır ve biri boşken diğeri doluysa kapasite israf edilir. İki yaklaşım Şekil~\ref{fig:vonneumann-harvard}'da karşılaştırmalı olarak gösterilmektedir.
+\emph{Harvard mimarisi}\index{Harvard mimarisi} bu darboğazı ortadan kaldırmayı hedefler. İsmini 1944'te Howard Aiken'in Harvard Üniversitesi'nde tasarladığı Mark~I bilgisayarından alan bu yaklaşımda buyruklar ve veriler fiziksel olarak ayrı belleklerde tutulur ve her birinin kendi yolu vardır. İşlemci, aynı anda buyruk belleğinden bir sonraki buyruğu getirirken veri belleğinden de gereksinim duyduğu veriyi okuyabilir. Bu koşut erişim, özellikle gerçek zamanlı sinyal işleme gibi bant genişliğine duyarlı uygulamalarda belirgin bir başarım artışı sağlar. Dezavantajı ise esneklik kaybıdır. Buyruk ve veri belleklerinin boyutları tasarım zamanında belirlenmek zorundadır ve biri boşken öteki doluysa kapasite israf edilir. İki yaklaşım Şekil~\ref{fig:vonneumann-harvard}'da karşılaştırmalı olarak gösterilmektedir.
 
 \begin{figure}[H]
 \centering
@@ -1012,15 +1024,15 @@ Günümüzde çoğu genel amaçlı işlemci, her iki yaklaşımın avantajların
 
 Bir buyruk kümesi mimarisi tasarlanırken temel bir soruyla karşılaşılır. Buyruklar ne kadar karmaşık olmalı? Tarihsel süreçte bu soruya iki farklı felsefe yanıt vermiştir.
 
-\emph{CISC}\index{CISC} (\emph{Complex Instruction Set Computer}: Karmaşık Buyruk Kümeli Bilgisayar) yaklaşımı, bir programı olabildiğince az sayıda buyrukla ifade etmeyi hedefler. Bunun için buyruk kümesi büyük tutulur ve buyruklar karmaşıktır. CISC mimarisinde tek bir buyruk, bellekten veri okuma, üzerinde işlem yapma ve sonucu belleğe yazma gibi birden fazla adımı bir arada gerçekleştirebilir. Bu yaklaşım, belleğin pahalı ve yavaş olduğu dönemlerde programları küçük tutmak amacıyla geliştirildi. Daha az buyruk demek daha az bellek kullanımı demekti. Intel'in x86\index{x86} ailesi, CISC felsefesinin en yaygın temsilcisidir.
+Karmaşık Buyruk Kümeli Bilgisayar (\emph{Complex Instruction Set Computer}, CISC)\index{CISC} yaklaşımı, bir programı olabildiğince az sayıda buyrukla ifade etmeyi hedefler. Bunun için buyruk kümesi büyük tutulur ve buyruklar karmaşıktır. CISC mimarisinde tek bir buyruk, bellekten veri okuma, üzerinde işlem yapma ve sonucu belleğe yazma gibi birden fazla adımı bir arada gerçekleştirebilir. Bu yaklaşım, belleğin pahalı ve yavaş olduğu dönemlerde programları küçük tutmak amacıyla geliştirildi. Daha az buyruk demek daha az bellek kullanımı demekti. Intel'in x86\index{x86} ailesi, CISC felsefesinin en yaygın temsilcisidir.
 
-\emph{RISC}\index{RISC} (\emph{Reduced Instruction Set Computer}: İndirgenmiş Buyruk Kümeli Bilgisayar) yaklaşımı ise 1980'lerde Berkeley ve Stanford üniversitelerindeki araştırmalardan doğdu. RISC felsefesinde her buyruk yalnızca bir temel işlem yapar, tüm buyruklar sabit uzunluktadır ve bellek erişimi yalnızca özel yükleme (\texttt{lw}) ve saklama (\texttt{sw}) buyruklarıyla gerçekleştirilir. Aritmetik işlemler doğrudan bellekteki veriler üzerinde değil, yazmaçlardaki\index{yazmaç} değerler üzerinde yapılır. Bu ayrım \emph{yükle-sakla mimarisi}\index{yükle-sakla mimarisi} (\emph{load-store architecture}) olarak bilinir. ARM\index{ARM} ve RISC-V\index{RISC-V}, RISC felsefesinin günümüzdeki önemli temsilcileridir.
+İndirgenmiş Buyruk Kümeli Bilgisayar (\emph{Reduced Instruction Set Computer}, RISC)\index{RISC} yaklaşımı ise 1980'lerde Berkeley ve Stanford üniversitelerindeki araştırmalardan doğdu. RISC felsefesinde her buyruk yalnızca bir temel işlem yapar, tüm buyruklar sabit uzunluktadır ve bellek erişimi yalnızca özel yükleme (\texttt{lw}) ve saklama (\texttt{sw}) buyruklarıyla gerçekleştirilir. Aritmetik işlemler doğrudan bellekteki veriler üzerinde değil, yazmaçlardaki\index{yazmaç} değerler üzerinde yapılır. Bu ayrım \emph{yükle-sakla mimarisi}\index{yükle-sakla mimarisi} (\emph{load-store architecture}) olarak bilinir. ARM\index{ARM} ve RISC-V\index{RISC-V}, RISC felsefesinin günümüzdeki önemli temsilcileridir.
 
 Farkı somut bir örnekle görelim. ``Bellekteki bir değeri bir yazmacın üstüne ekle'' işlemini düşünelim (bu işlem C dilinde \texttt{A = A + B[i]} gibi bir ifadeye karşılık gelir):
 
 \begin{center}
 \footnotesize
-\begin{tabular}{@{}p{3.2cm}p{5.5cm}p{5.5cm}@{}}
+\begin{tabular}{@{}p{3.2cm}p{5.2cm}p{6.5cm}@{}}
 \toprule
  & \textbf{CISC (x86 benzeri)} & \textbf{RISC (RISC-V benzeri)} \\
 \midrule
@@ -1063,10 +1075,11 @@ Program boyutu        & Büyük                  & Küçük \\
 \end{tabular}
 \end{table}
 
-Günümüzde bu iki felsefe arasındaki sınır eskisi kadar keskin değildir. Çağdaş x86 işlemcileri, karmaşık CISC buyruklarını donanım içinde basit \emph{mikro-işlemlere}\index{mikro-işlem} (\emph{micro-op}) böler ve bu mikro-işlemleri RISC benzeri bir boru hattında yürütür. Öte yandan RISC mimarileri de özelleşmiş buyruklar (vektör uzantıları, atomik işlemler gibi) ekleyerek buyruk kümelerini genişletmiştir. Sonuç olarak bugünün başarım farkları mimari felsefeden çok mikromimari tasarım kararlarına (önbellek boyutuna, boru hattı derinliğine, dal öngörücüsü kalitesine) bağlıdır.
+% Son satırda tek sözcük kalmasın, Bilgi Notu 1.5 bu sayfaya sığsın.
+\looseness=-1 Günümüzde bu iki felsefe arasındaki sınır eskisi kadar keskin değildir. Çağdaş x86 işlemcileri, karmaşık CISC buyruklarını donanım içinde basit \emph{mikro işlemlere}\index{mikro işlem} (\emph{micro-op}) böler ve bu mikro işlemleri RISC benzeri bir boru hattında yürütür. Öte yandan RISC mimarileri de özelleşmiş buyruklar (vektör uzantıları, atomik işlemler gibi) ekleyerek buyruk kümelerini genişletmiştir. Sonuç olarak bugünün başarım farkları mimari felsefeden çok mikromimari tasarım kararlarına (önbellek boyutuna, boru hattı derinliğine, dallanma öngörücüsü kalitesine) bağlıdır.
 
 \begin{bilginot}[RISC-V: Bu Kitabın Buyruk Kümesi]
-Bu kitapta buyruk kümesi mimarisi olarak açık kaynaklı \emph{RISC-V}\index{RISC-V} kullanılıyor. RISC\index{RISC}, \emph{Reduced Instruction Set Computer}\index{RISC!açılım} (İndirgenmiş Buyruk Kümeli Bilgisayar) kısaltmasıdır ve 1980'lerde Berkeley ile Stanford'da geliştirilen tasarım felsefesini ifade eder. Berkeley'de bu felsefe çerçevesinde art arda beş nesil işlemci tasarlandı: RISC-I\index{RISC-I} (1981), RISC-II\index{RISC-II} (1983), SOAR (1984), SPUR (1988) ve son olarak 2010'da başlayan proje. Beşinci nesil olduğu için adındaki ``V'' Romen rakamı 5'tir.
+Bu kitapta buyruk kümesi mimarisi olarak açık ve telifsiz \emph{RISC-V}\index{RISC-V} kullanılıyor. RISC\index{RISC}, İndirgenmiş Buyruk Kümeli Bilgisayar anlamına gelen \emph{Reduced Instruction Set Computer}\index{RISC!açılım} teriminin kısaltmasıdır ve 1980'lerde Berkeley ile Stanford'da geliştirilen tasarım felsefesini ifade eder. Berkeley'de bu felsefe çerçevesinde art arda beş nesil işlemci tasarlandı: RISC-I\index{RISC-I} (1981), RISC-II\index{RISC-II} (1983), SOAR (1984), SPUR (1988) ve son olarak 2010'da başlayan proje. Beşinci nesil olduğu için adındaki ``V'' Romen rakamı 5'tir.
 
 RISC-V ``\emph{risk beş}'' diye okunur (\emph{risk five}). ``risk-vee'' okuyuşu yanlıştır. Türkçe ek alırken son ses /ş/ sert ünsüz olduğundan sert ünsüz uyumu uygulanır: RISC-V'\emph{te}, RISC-V'\emph{ten}, RISC-V'\emph{in}, RISC-V'\emph{e}. RISC-V'in neden tercih edildiği, tescilli mimarilerle karşılaştırması ve endüstrideki yeri Bölüm~\ref{sec:neden-riscv}'da ayrıntılı olarak ele alınıyor.
 \end{bilginot}
@@ -1074,34 +1087,19 @@ RISC-V ``\emph{risk beş}'' diye okunur (\emph{risk five}). ``risk-vee'' okuyuş
 \subsection{Üst Düzey Diller ve Derleme Zinciri}
 \label{subsec:ust-duzey-diller}
 
-Mimari tasarımındaki gelişmeler ve buyrukların çeviricilerle makine koduna çevrilmesi kullanıcılara büyük kolaylık sağladı. Ancak bilimsel çalışmalar, modellemeler ve karmaşık problemler için daha karmaşık programlama yöntemlerine gereksinim duyuldu ve bu gereksinimi karşılamak için üst düzey diller oluşturuldu. Üst düzey dillerde neredeyse metin gibi okunup anlaşılabilecek kadar anlamlı yapılar kullanılır. Üst düzey bir dilde yazılmış kodları çevirici dile dönüştüren \emph{derleyici}\index{derleyici} (\emph{Compiler}) programlar yazıldı. Programcı \texttt{A = B + C;} yazdığında, derleyici bu kodu (\texttt{A}, \texttt{B}, \texttt{C} değişkenleri \texttt{x5}, \texttt{x6}, \texttt{x7} yazmaçlarına atanmış olsun) \texttt{add x5, x6, x7} haline getirir. Çevirici de bu buyruğu \texttt{0000\allowbreak 0000\allowbreak 0111\allowbreak 0011\allowbreak 0000\allowbreak 0010\allowbreak 1011\allowbreak 0011} (onaltılık \texttt{0x007302B3}) makine koduna çevirir. Şekil~\ref{fig:ust-duzey-cevrim}'da üst düzey bir dilde yazılmış bir programın nasıl en alt düzeye çevrildiği bir RISC-V\index{RISC-V} işlemcisi örneğiyle gösteriliyor.
+Mimari tasarımındaki gelişmeler ve buyrukların çeviricilerle makine koduna çevrilmesi kullanıcılara büyük kolaylık sağladı. Ancak bilimsel çalışmalar, modellemeler ve karmaşık problemler için daha karmaşık programlama yöntemlerine gereksinim duyuldu ve bu gereksinimi karşılamak için üst düzey diller oluşturuldu. Üst düzey dillerde neredeyse metin gibi okunup anlaşılabilecek kadar anlamlı yapılar kullanılır. Üst düzey bir dilde yazılmış kodları çevirici dile dönüştüren \emph{derleyici}\index{derleyici} (\emph{Compiler}) programlar yazıldı. Programcı \texttt{A = B + C;} yazdığında, derleyici bu kodu (\texttt{A}, \texttt{B}, \texttt{C} değişkenleri \texttt{x5}, \texttt{x6}, \texttt{x7} yazmaçlarına atanmış olsun) \texttt{add x5, x6, x7} hâline getirir. Çevirici de bu buyruğu \texttt{0000\allowbreak 0000\allowbreak 0111\allowbreak 0011\allowbreak 0000\allowbreak 0010\allowbreak 1011\allowbreak 0011} (onaltılık \texttt{0x007302B3}) makine koduna çevirir. Şekil~\ref{fig:ust-duzey-cevrim}'de üst düzey bir dilde yazılmış bir programın nasıl en alt düzeye çevrildiği bir RISC-V\index{RISC-V} işlemcisi örneğiyle gösteriliyor.
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[>=Stealth, node distance=1.8cm]
-    % Üst düzey program kutusu
-    \node[blok, fill=blokyesil, minimum width=7cm, minimum height=1.4cm] (ust)
-        {\textbf{Üst Düzey Program}\\[2pt]\texttt{A = B + C;}};
-
-    % Derleyici oku
-    \node[below=0.6cm of ust, font=\small\itshape, text=sinyalmavi] (derleyici) {Derleyici};
-
-    % Çevirici dil kutusu
-    \node[blok, fill=blokmavi, minimum width=7cm, minimum height=1.4cm, below=0.6cm of derleyici] (cevirici)
-        {\textbf{Çevirici Dil (Assembly)}\\[2pt]\texttt{add x5, x6, x7}};
-
-    % Çevirici oku
-    \node[below=0.6cm of cevirici, font=\small\itshape, text=sinyalmavi] (ceviriciprg) {Çevirici (Assembler)};
-
-    % Makine dili kutusu
-    \node[blok, fill=bloksari, minimum width=7cm, minimum height=1.4cm, below=0.6cm of ceviriciprg] (makine)
-        {\textbf{Makine Dili}\\[2pt]\texttt{0000\,0000\,0111\,0011\,0000\,0010\,1011\,0011}};
-
-    % Oklar
-    \draw[okstil, sinyalmavi] (ust) -- (derleyici);
-    \draw[okstil, sinyalmavi] (derleyici) -- (cevirici);
-    \draw[okstil, sinyalmavi] (cevirici) -- (ceviriciprg);
-    \draw[okstil, sinyalmavi] (ceviriciprg) -- (makine);
+\begin{tikzpicture}[>=Stealth]
+    \node[blok, fill=blokyesil, minimum width=3.6cm, minimum height=1.7cm] (ust) at (0,0)
+        {\textbf{Üst Düzey Program}\\[3pt]\texttt{A = B + C;}};
+    \node[blok, fill=blokmavi, minimum width=3.6cm, minimum height=1.7cm] (cevirici) at (5.9,0)
+        {\textbf{Çevirici Dil}\\[-1pt]{\footnotesize(\emph{Assembly})}\\[2pt]\texttt{add x5, x6, x7}};
+    \node[blok, fill=bloksari, minimum width=3.8cm, minimum height=1.7cm] (makine) at (12.0,0)
+        {\textbf{Makine Dili}\\[3pt]{\footnotesize\ttfamily 0000\,0000\,0111\,0011}\\[-2pt]{\footnotesize\ttfamily 0000\,0010\,1011\,0011}};
+    \draw[okstil, sinyalmavi] (ust) -- node[above, font=\small\itshape, text=sinyalmavi] {Derleyici} (cevirici);
+    \draw[okstil, sinyalmavi] (cevirici) -- node[above, font=\small\itshape, text=sinyalmavi, align=center] {Çevirici\\[-2pt](\emph{Assembler})} (makine);
 \end{tikzpicture}
 \caption{Bir üst düzey programın alt düzey denetim işaretlerine çevrim aşamaları}
 \label{fig:ust-duzey-cevrim}
@@ -1110,7 +1108,7 @@ Mimari tasarımındaki gelişmeler ve buyrukların çeviricilerle makine koduna 
 \subsection{Yazılım Katmanları}
 \label{subsec:yazilim-katmanlari}
 
-Üst düzey dillerin ortaya çıkması, programların yazılmasını ve okunmasını büyük ölçüde hızlandırdı. Farklı ihtiyaçlara uygun diller geliştirildi: bilimsel hesaplamalar için Fortran (1957), ticari uygulamalar için COBOL (1959), sistem programlama için C (1972), nesne yönelimli geliştirme için Java (1995) ve C++ (1985). Ancak tek başına bir programlama dili yeterli değildir. Dil yalnızca programları ifade etmenin bir yoludur. Programların çalışması için altlarında katmanlı bir yazılım altyapısı gerekir.
+Üst düzey dillerin ortaya çıkması, programların yazılmasını ve okunmasını büyük ölçüde hızlandırdı. Farklı gereksinimlere uygun diller geliştirildi: bilimsel hesaplamalar için Fortran (1957), ticari uygulamalar için COBOL (1959), sistem programlama için C (1972), nesne yönelimli geliştirme için Java (1995) ve C++ (1985). Ancak tek başına bir programlama dili yeterli değildir. Dil yalnızca programları ifade etmenin bir yoludur. Programların çalışması için altlarında katmanlı bir yazılım altyapısı gerekir.
 
 Yazılımlar kullanılma amaçlarına göre \emph{sistem yazılımları}\index{sistem yazılımı} ve \emph{uygulama yazılımları}\index{uygulama yazılımı} olmak üzere iki gruba ayrılır:
 
@@ -1163,44 +1161,38 @@ Bu katmanlı yapı, bilgisayar mimarisi açısından can alıcı bir sonuç doğ
 \subsection{Buyruk Yürütüm Döngüsü}
 \label{subsec:buyruk-yurutum-dongusu}
 
-Derleyici ve çevirici yoluyla makine diline çevrilen buyrukların yürütüm döngüsü Şekil~\ref{fig:buyruk-yurutum}'de veriliyor. İlk olarak programın saklandığı yerden sıradaki buyruk getirilir ve kullanılan buyruk kümesinin tanımlamalarına göre yapılacak işlem ve buyruğun büyüklüğü belirlenir. İşlenecek veriler bulundukları konumlardan okunur, verilerin üzerinde işlem yapılır, sonuçlar ya da durumlar daha sonra kullanılmak üzere saklanır ve bir sonraki buyruk bellekten getirilmek üzere, işlenen buyruğun bellekteki konumunun adresini tutan Program Sayacı\index{program sayacı} yazmacının değeri güncellenir. Programın son buyruğuna kadar bu döngü sürer.
+Derleyici ve çevirici yoluyla makine diline çevrilen buyrukların yürütüm döngüsü Şekil~\ref{fig:buyruk-yurutum}'te veriliyor. İlk olarak programın saklandığı yerden sıradaki buyruk getirilir ve kullanılan buyruk kümesinin tanımlamalarına göre yapılacak işlem ve buyruğun büyüklüğü belirlenir. İşlenecek veriler bulundukları konumlardan okunur, verilerin üzerinde işlem yapılır, sonuçlar ya da durumlar daha sonra kullanılmak üzere saklanır ve bir sonraki buyruk bellekten getirilmek üzere, işlenen buyruğun bellekteki konumunun adresini tutan Program Sayacı\index{program sayacı} yazmacının değeri güncellenir. Programın son buyruğuna kadar bu döngü sürer.
 
 \begin{figure}[H]
 \centering\vspace{-4pt}
-\begin{tikzpicture}[>=Stealth, node distance=1.8cm]
-    % Altıgen/dairesel yerleşim açıları: 90, 30, -30, -90, -150, 150
-    \def\radius{2.6cm}
-    % Düğümler
-    \node[akisislem, minimum width=2.5cm, inner sep=3pt] (cek) at (90:\radius)
+\begin{tikzpicture}[>=Stealth]
+    % İki sıra: üstte soldan sağa, altta sağdan sola
+    \node[akisislem, minimum width=2.5cm, inner sep=3pt] (cek) at (0,0.85)
         {Buyruğu Getir\\[-1pt]{\footnotesize\itshape (Fetch)}};
-    \node[akisislem, minimum width=2.5cm, inner sep=3pt] (coz) at (30:\radius)
+    \node[akisislem, minimum width=2.5cm, inner sep=3pt] (coz) at (3.6,0.85)
         {Buyruğu Çöz\\[-1pt]{\footnotesize\itshape (Decode)}};
-    \node[akisislem, minimum width=2.5cm, inner sep=3pt] (oku) at (-30:\radius)
+    \node[akisislem, minimum width=2.5cm, inner sep=3pt] (oku) at (7.2,0.85)
         {Verileri Oku\\[-1pt]{\footnotesize\itshape (Read)}};
-    \node[akisislem, minimum width=2.5cm, inner sep=3pt] (yurut) at (-90:\radius)
+    \node[akisislem, minimum width=2.5cm, inner sep=3pt] (yurut) at (7.2,-0.85)
         {İşlemi Yürüt\\[-1pt]{\footnotesize\itshape (Execute)}};
-    \node[akisislem, minimum width=2.5cm, inner sep=3pt] (yaz) at (-150:\radius)
+    \node[akisislem, minimum width=2.5cm, inner sep=3pt] (yaz) at (3.6,-0.85)
         {Sonucu Yaz\\[-1pt]{\footnotesize\itshape (Write Back)}};
-    \node[akisislem, minimum width=2.5cm, inner sep=3pt] (ps) at (150:\radius)
+    \node[akisislem, minimum width=2.5cm, inner sep=3pt] (ps) at (0,-0.85)
         {PS Güncelle\\[-1pt]{\footnotesize\itshape (Update PC)}};
-
-    % Oklar (saat yönünde)
     \draw[akisok, sinyalmavi] (cek) -- (coz);
     \draw[akisok, sinyalmavi] (coz) -- (oku);
     \draw[akisok, sinyalmavi] (oku) -- (yurut);
     \draw[akisok, sinyalmavi] (yurut) -- (yaz);
     \draw[akisok, sinyalmavi] (yaz) -- (ps);
     \draw[akisok, sinyalmavi] (ps) -- (cek);
-
-    % Ortadaki etiket
-    \node[font=\small\bfseries, text=sinyalmavi, align=center] at (0,0) {Buyruk\\Döngüsü};
+    \node[font=\small\bfseries, text=sinyalmavi] at (3.6,0) {Buyruk Döngüsü};
 \end{tikzpicture}\vspace{-4pt}
 \caption{Buyruk yürütüm döngüsü}
 \label{fig:buyruk-yurutum}
 \end{figure}
 
 \begin{bilginot}[Getir--Çöz--Yürüt ve Bulaşık Makinesi Benzetmesi]
-Bir bulaşık makinesini düşünün: kirli tabaklar konulur (getir), makine programını seçer (çöz) ve yıkama başlar (yürüt). Her seferinde tek bir tabak yıkamak yerine, birden çok tabağı sırayla makineye vermek verimliliği artırır. Tıpkı boru hattının (\emph{pipeline}) birden çok buyruğu çakıştırarak (\emph{overlap}) işlemesi gibi. Boru hattı kavramı Bölüm~7'de ayrıntılı olarak ele alınacaktır.
+Bir bulaşık makinesini düşünün: kirli tabaklar konulur (getir), makine programını seçer (çöz) ve yıkama başlar (yürüt). Her seferinde tek bir tabak yıkamak yerine, birden çok tabağı sırayla makineye vermek verimliliği artırır, tıpkı boru hattının (\emph{pipeline}) birden çok buyruğu çakıştırarak (\emph{overlap}) işlemesi gibi. Boru hattı kavramı Bölüm~\ref{chap:boruhatti}'de ayrıntılı olarak ele alınacaktır.
 \end{bilginot}
 
 \section{Bilgisayar Mimarisini Şekillendiren Etkenler}
@@ -1315,16 +1307,16 @@ Bu etkenler arasında \emph{geçmişe uyumluluk} özellikle güçlü bir kısıt
 Bilgisayar mimarisi alanında onlarca yıllık deneyimden süzülmüş dört temel tasarım ilkesi vardır. Bu ilkeleri kitap boyunca tekrar tekrar göreceğiz. Burada kısaca tanıyalım.
 
 \begin{enumerate}
-    \item \emph{Küçük olan hızlıdır.}\index{tasarım ilkeleri!küçük olan hızlıdır} Bir birim ne kadar küçükse içindeki teller o kadar kısa, sinyal gecikmesi o kadar düşük olur. Yazmaç öbeği, önbellek, çoklayıcı: hepsi gereksinimi karşılayacak en küçük boyutta tutulmalıdır.
+    \item \emph{Küçük olan hızlıdır.}\index{tasarım ilkeleri!küçük olan hızlıdır} Bir birim ne kadar küçükse içindeki teller o kadar kısa, sinyal gecikmesi o kadar düşük olur. Yazmaç öbeği, önbellek ve çoklayıcı gibi birimlerin hepsi gereksinimi karşılayacak en küçük boyutta tutulmalıdır.
     \item \emph{Olağan durumu hızlandır.}\index{tasarım ilkeleri!olağan durumu hızlandır} Nadir gerçekleşen durumlar için karmaşık donanım eklemek yerine, en sık karşılaşılan durumu hızlı kılmak toplam başarıma çok daha fazla katkı sağlar. Bu ilke, Bölüm~\ref{chap:basarim}'de ele alacağımız Amdahl Yasası ile doğrudan bağlantılıdır.
     \item \emph{İyi tasarım ödünleşme gerektirir.}\index{tasarım ilkeleri!ödünleşme} Her tasarım kararının bir getirisi, bir de bedeli vardır. Daha geniş bir veri yolu aktarım hızını artırır ama daha fazla silisyum alanı tüketir. Daha büyük bir önbellek bulma oranını yükseltir ama erişim süresini uzatır. Burada ``en iyi'' diye mutlak bir seçenek yoktur. Önemli olan gereksinime göre getiri--bedel çözümlemesi yaparak artıda kalmaktır.
-    \item \emph{Yalınlık düzenden gelir.}\index{tasarım ilkeleri!yalınlık düzenden gelir} Aynı boyutta buyruklar, tutarlı alan düzenleri, az sayıda kural dışı durum: düzenli bir yapı donanımı yalınlaştırır. Yalın donanım daha küçük, daha hızlı ve daha az hata eğilimlidir.
+    \item \emph{Yalınlık düzenden gelir.}\index{tasarım ilkeleri!yalınlık düzenden gelir} Aynı boyutta buyruklar, tutarlı alan düzenleri ve az sayıda kural dışı durum düzenli bir yapı oluşturur. Düzenli yapı da donanımı yalınlaştırır. Yalın donanım daha küçük, daha hızlı ve daha az hata eğilimlidir.
 \end{enumerate}
 
 \begin{bilginot}[Tasarım İlkeleri Yalnızca Donanım İçin mi?]
 Bu dört ilke yalnızca silisyum üzerinde değil, aslında herhangi bir sistem tasarımında geçerlidir. Bir takım küçükse daha çevik hareket eder (küçük olan hızlıdır). Her gün yaptığınız bir işe yatırım yapmak, yılda bir yaptığınız işe yatırım yapmaktan çok daha verimlidir (olağan durumu hızlandır). Aldığınız her kararın bir artısı, bir de eksisi vardır. Hiçbir seçenek mutlak iyi değildir (ödünleşme). Kural dışı durumu az olan düzenli bir sistem, yönetmesi ve uygulaması kolay bir sistemdir (yalınlık düzenden gelir).
 
-Bunların hepsinden önce ise sıfırıncı adım gelir: \emph{gereksinim belirleme}. Bir işi neden yaptığınızı ortaya koymadan, ne kadar başarılı olduğunuzu ölçemezsiniz. ``En iyi uçak hangisidir?'' sorusunu düşünelim: F-16 mı, Boeing 747 mi? Yanıt, o uçakla ne yapmak istediğinize bağlıdır. Bomba atıp hızla kaçacaksanız F-16, yüzlerce yolcuyu ucuza uzak mesafeye taşıyacaksanız Boeing 747. Mühendislikte de hayatta da her şey gereksinimle başlar.\footnote{Bu konunun daha geniş bir tartışması için ``Mühendisliği Hayata Uygulamak'' başlıklı canlı yayını izleyebilirsiniz: \url{https://www.youtube.com/live/S85FnepzrGo}}
+Bunların hepsinden önce gelen sıfırıncı adım ise \emph{gereksinim belirlemedir}. Bir işi neden yaptığınızı ortaya koymadan, ne kadar başarılı olduğunuzu ölçemezsiniz. ``En iyi uçak hangisidir?'' sorusunu düşünelim: F-16 mı, Boeing 747 mi? Yanıt, o uçakla ne yapmak istediğinize bağlıdır. Bomba atıp hızla kaçacaksanız F-16, yüzlerce yolcuyu ucuza uzak mesafeye taşıyacaksanız Boeing 747. Mühendislikte de hayatta da her şey gereksinimle başlar.\footnote{Bu konunun daha geniş bir tartışması için ``Mühendisliği Hayata Uygulamak'' başlıklı canlı yayını izleyebilirsiniz: \url{https://www.youtube.com/live/S85FnepzrGo}}
 \end{bilginot}
 
 \section{Güç Tüketimi Eğilimleri}
@@ -1332,7 +1324,7 @@ Bunların hepsinden önce ise sıfırıncı adım gelir: \emph{gereksinim belirl
 
 Sayısal devrelerde güç tüketimi\index{güç tüketimi} giderek daha fazla önem kazanan bir tasarım ölçütü. Taşınabilir bilgisayarların kullanımının artmasıyla önem kazanan pil ömrü, sayısal devrelerin daha az güç tüketecek biçimde tasarlanmasını gerektiriyor.
 
-Bir işlemcinin güç tüketimini ifade etmek için yaygın olarak kullanılan ölçüt \emph{TDP}\index{TDP} (\emph{Thermal Design Power}: Soğutma Tasarım Gücü) değeridir. TDP, işlemcinin tipik iş yükü altında ürettiği en yüksek ısı miktarını watt cinsinden belirtir ve soğutma sisteminin bu ısıyı uzaklaştırabilecek kapasitede tasarlanması gerektiğini gösterir. TDP değeri işlemcinin tüketebileceği mutlak en yüksek güç değil, soğutma tasarımı için referans alınan üst sınırdır. Tablo~\ref{tab:sogutma-sistemleri} farklı soğutma çözümlerinin kapasitesini ve yaklaşık maliyetini karşılaştırmaktadır.
+Bir işlemcinin güç tüketimini ifade etmek için yaygın olarak kullanılan ölçüt Soğutma Tasarım Gücü (\emph{Thermal Design Power}, TDP)\index{TDP} değeridir. TDP, işlemcinin tipik iş yükü altında ürettiği en yüksek ısı miktarını watt cinsinden belirtir ve soğutma sisteminin bu ısıyı uzaklaştırabilecek kapasitede tasarlanması gerektiğini gösterir. TDP değeri işlemcinin tüketebileceği mutlak en yüksek güç değil, soğutma tasarımı için referans alınan üst sınırdır. Tablo~\ref{tab:sogutma-sistemleri} farklı soğutma çözümlerinin kapasitesini ve yaklaşık maliyetini karşılaştırmaktadır.
 
 \begin{table}[ht!]
 \centering
@@ -1450,7 +1442,7 @@ E = P \times t = C \times V_{dd}^2 \times f \times t
 \end{equation}
 Burada $t$ işlemin süresini gösterir. Enerji tasarrufu hem güç tüketimini düşürerek hem de işlemi daha kısa sürede tamamlayarak sağlanabilir. Bu nedenle ``yavaş ama düşük güçlü'' bir işlemci her zaman ``hızlı ama yüksek güçlü'' bir işlemciden daha verimli değildir. Enerji açısından her iki boyutun da birlikte değerlendirilmesi gerekir.
 
-\begin{ornek}[1.5]
+\begin{ornek}
 \label{orn:guc-hesaplama}
 Bir işlemcinin kapasitif yükü $C = 20$\,nF, besleme gerilimi $V = 1{,}0$\,V ve saat sıklığı $f = 3$\,GHz ise:
 \begin{enumerate}[(a)]
@@ -1459,22 +1451,21 @@ Bir işlemcinin kapasitif yükü $C = 20$\,nF, besleme gerilimi $V = 1{,}0$\,V v
 \item Hem gerilim \%10 hem de saat sıklığı \%10 azaltılırsa güç tasarrufu ne olur?
 \end{enumerate}
 
-\textbf{Çözüm:}
-
+\cozum
 (a) Devingen güç: $P = C \times V^2 \times f = 20 \times 10^{-9} \times 1{,}0^2 \times 3 \times 10^{9} = 60$\,W.
 
-(b) $V = 0{,}9$\,V için: $P = 20 \times 10^{-9} \times 0{,}81 \times 3 \times 10^{9} = 48{,}6$\,W. Güç \%19 azalmıştır. Gerilim yalnızca \%10 düşürülmesine karşın güç \%19 azalmıştır. Bunun nedeni güç tüketiminin gerilimin \emph{karesiyle} orantılı olmasıdır.
+(b) $V = 0{,}9$\,V için: $P = 20 \times 10^{-9} \times 0{,}81 \times 3 \times 10^{9} = 48{,}6$\,W. Gerilim yalnızca \%10 düşürülmesine karşın güç \%19 azalmıştır. Bunun nedeni güç tüketiminin gerilimin \emph{karesiyle} orantılı olmasıdır.
 
 (c) $V = 0{,}9$\,V, $f = 2{,}7$\,GHz: $P = 20 \times 10^{-9} \times 0{,}81 \times 2{,}7 \times 10^{9} = 43{,}74$\,W. Toplam güç tasarrufu: $(60 - 43{,}74)/60 = \%27{,}1$.
 
-Bu örnek, gerilim düşürmenin (\emph{voltage scaling}) neden en etkili güç azaltma yöntemi olduğunu açıkça göstermektedir. Dennard ölçeklemesi sona erince transistör boyutu küçülse bile gerilim artık orantılı biçimde düşürülemez hale geldi. Bu durum güç duvarını ortaya çıkardı.
+Bu örnek, gerilim düşürmenin (\emph{voltage scaling}) neden en etkili güç azaltma yöntemi olduğunu açıkça göstermektedir. Dennard ölçeklemesi sona erince transistör boyutu küçülse bile gerilim artık orantılı biçimde düşürülemez hâle geldi. Bu durum güç duvarını ortaya çıkardı.
 \end{ornek}
 
 
 \subsection{Durağan Güç Tüketimi}
 \label{sec:duragan-guc}
 
-Mantık devrelerini oluşturan transistörlerin hiçbir anlamlı iş yapmadıkları halde, kaynak geriliminden toprağa akım sızdırmaları nedeniyle oluşan güç tüketimine \emph{durağan güç tüketimi}\index{durağan güç tüketimi} denir:
+Mantık devrelerini oluşturan transistörlerin hiçbir anlamlı iş yapmadıkları hâlde, kaynak geriliminden toprağa akım sızdırmaları nedeniyle oluşan güç tüketimine \emph{durağan güç tüketimi}\index{durağan güç tüketimi} denir:
 \begin{equation}
 P_{\text{durağan}} = I_{\text{sızıntı}} \times V_{dd}
 \label{eq:duragan-guc}
@@ -1511,13 +1502,13 @@ Tablodan görüldüğü üzere, 250\,nm'den 32\,nm'ye geçişte sızıntı akım
 
 Güç tüketiminin birimi watt'tır. Saat sıklığı giderek yükselen işlemcilerdeki güç tüketimini azaltmanın en kolay yolu kaynak gerilimini düşürmek. Ancak kaynak geriliminin düşmesi devre gecikmelerini ve saklanan elektrik sinyallerinin gürültüden etkilenme olasılığını artırır.
 
-Güç tüketimini azaltmak için kullanılan bir diğer yöntem ise kullanılmayan birimlerin kaynak gerilimini kesmek ya da saat sıklığını düşürmek. Güç tüketimi işlemci tasarımcıları tarafından tasarımın en önemli kısıtlarından biri olarak görüldüğü için aşılması gereken bu engele \emph{Güç Duvarı}\index{güç duvarı} adı verildi. Tek bir çekirdekle çok yüksek oranda işlem yapılmasını kısıtlayan bu güç duvarı, tasarımcıları aynı anda daha fazla işlem yapılmasını sağlayan çok çekirdekli\index{çok çekirdekli} tasarımlara yönlendirdi. Güç tüketimi kısıtının boru hattı derinliğini ve işlemci mikromimarisini nasıl biçimlendirdiğini Bölüm~\ref{chap:islemci-tasarimi}'da ve Bölüm~\ref{chap:boruhatti}'de ayrıntılı olarak göreceğiz.
+Güç tüketimini azaltmak için kullanılan bir başka yöntem ise kullanılmayan birimlerin kaynak gerilimini kesmek ya da saat sıklığını düşürmek. Güç tüketimi işlemci tasarımcıları tarafından tasarımın en önemli kısıtlarından biri olarak görüldüğü için aşılması gereken bu engele \emph{Güç Duvarı}\index{güç duvarı} adı verildi. Tek bir çekirdekle çok yüksek oranda işlem yapılmasını kısıtlayan bu güç duvarı, tasarımcıları aynı anda daha fazla işlem yapılmasını sağlayan çok çekirdekli\index{çok çekirdekli} tasarımlara yönlendirdi. Güç tüketimi kısıtının boru hattı derinliğini ve işlemci mikromimarisini nasıl biçimlendirdiğini Bölüm~\ref{chap:islemci-tasarimi}'da ve Bölüm~\ref{chap:boruhatti}'de ayrıntılı olarak göreceğiz.
 
 \begin{bilginot}[GHz Yarışından Verimlilik Yarışına]
 2000'li yılların başında işlemci üreticileri saat sıklığını artırarak başarım kazanımı sağlama yarışına girmişti. Ancak Pentium~4 serisiyle saat sıklığı 3{,}8~GHz'e ulaştığında güç tüketimi ve ısınma sorunları bu yaklaşımın sürdürülemez olduğunu gösterdi. Günümüzde verimlilik ölçütü olarak ``başarım/watt'' birimi öne çıkıyor. ARM\index{ARM} tabanlı işlemcilerin taşınabilir aygıtlarda ve hatta sunucularda (ör.\ AWS Graviton) yaygınlaşması, güç verimli tasarımın öneminin somut bir göstergesi. RISC-V'in modüler yapısı da tasarımcılara güç bütçesine göre özelleştirilmiş çekirdekler oluşturma esnekliği sunuyor.
 \end{bilginot}
 
-\begin{ornek}[1.6]
+\begin{ornek}
 \label{orn:dennard-guc-duvari}
 Dennard ölçeklemesi\index{Dennard ölçeklemesi} döneminde transistör boyutu küçüldükçe kaynak gerilimi ve saat sıklığı da buna uyumlu biçimde değişiyordu. Aşağıdaki iki kuşak işlemciyi karşılaştırarak güç duvarının kökenini nicel olarak gösterin.
 
@@ -1540,8 +1531,7 @@ Kapasitif yük ($C$) & 20\,nF & ? \\
 \item Uygulamada Kuşak~2 işlemcisinin gerilimi yalnızca 1{,}0\,V'a düşürülebildi ($0{,}83\times$), saat sıklığı ise 3\,GHz'e ($1{,}5\times$) çıkarıldı. Kapasitif yük $0{,}5\times$ oranında küçüldü. Gerçek güç tüketimini hesaplayın ve ideal durumla karşılaştırın.
 \end{enumerate}
 
-\textbf{Çözüm:}
-
+\cozum
 (a) Dennard ölçeklemesinde boyut $s$ kat küçüldüğünde: gerilim $s$ kat düşer, saat sıklığı $1/s$ kat artar, kapasitif yük $s$ kat azalır. $s = 0{,}5$ için:
 
 $V_{dd} = 1{,}2 \times 0{,}5 = 0{,}6$\,V, \quad $f = 2 \times 2 = 4$\,GHz, \quad $C = 20 \times 0{,}5 = 10$\,nF.
@@ -1567,7 +1557,7 @@ Güç tüketimi & 14{,}4\,W & 30\,W & $2{,}08\times$ yüksek \\
 \end{tabular}
 \end{center}
 
-Gerilimin ideal değerin $1{,}67$ katında kalması, güç tüketimini $1{,}67^2 \approx 2{,}8$ kat artırır. Saat sıklığının düşük kalması bunu kısmen telafi etse de sonuçta güç tüketimi idealin 2 katını aşar. Her yeni kuşakta bu fark birikir ve sonunda güç duvarına ulaşılır. 65\,nm sonrasında Dennard ölçeklemesinin çöküşü, endüstriyi tek çekirdekli hız artışından çok çekirdekli tasarımlara yönelmeye zorlamıştır.
+Gerilimin ideal değerin $1{,}67$ katında kalması, güç tüketimini $1{,}67^2 \approx 2{,}8$ kat artırır. Saat sıklığının düşük kalması bunu kısmen telafi etse de sonuçta güç tüketimi idealin 2 katını aşar. Her yeni kuşakta bu fark birikir ve sonunda güç duvarına ulaşılır. 2000'lerin ortasında Dennard ölçeklemesinin çöküşü, endüstriyi tek çekirdekli hız artışından çok çekirdekli tasarımlara yönelmeye zorlamıştır.
 \end{ornek}
 
 %% ============================================================
@@ -1576,7 +1566,7 @@ Gerilimin ideal değerin $1{,}67$ katında kalması, güç tüketimini $1{,}67^2
 \section{Güvenilirlik}
 \label{sec:guvenilirlik}
 
-Bir bilgisayar sisteminden beklenen yalnızca hızlı çalışması değil, \emph{doğru} ve \emph{kesintisiz} çalışmasıdır. Bir süper bilgisayar saniyede katrilyon işlem yapabilir ama hesaplama sonuçları yanlışsa ya da sistem saatte bir çökerse hiçbir kullanıcıya faydası yoktur. Güç tüketimi gibi güvenilirlik de günümüzde başarım kadar önemli bir tasarım ölçütüdür; özellikle sunucu, veri merkezi, uzay ve otomotiv uygulamalarında.
+Bir bilgisayar sisteminden beklenen yalnızca hızlı çalışması değil, \emph{doğru} ve \emph{kesintisiz} çalışmasıdır. Bir süper bilgisayar saniyede katrilyon işlem yapabilir ama hesaplama sonuçları yanlışsa ya da sistem saatte bir çökerse hiçbir kullanıcıya faydası yoktur. Güç tüketimi gibi güvenilirlik de günümüzde başarım kadar önemli bir tasarım ölçütüdür. Sunucularda, veri merkezlerinde, uzay ve otomotiv uygulamalarında bu ölçüt daha da öne çıkar.
 
 \subsection{Bozukluk, Hata ve Arıza}
 \label{subsec:ariza-hata-bozukluk}
@@ -1595,7 +1585,7 @@ Bu zincir şöyle özetlenebilir:
 \text{Bozukluk} \;\longrightarrow\; \text{Hata} \;\longrightarrow\; \text{Arıza}
 \]
 %
-Her bozukluk hataya, her hata arızaya dönüşmek zorunda değildir. \emph{Hata düzeltme kodlaması}\index{hata düzeltme kodu}\index{ECC|see{hata düzeltme kodu}} (\emph{ECC}: Error Correcting Code) hatayı arızaya dönüşmeden yakalayabilir. Yedekli hesaplama ise bir birimin bozukluğunu diğerleriyle maskeleyebilir. Güvenilirlik mühendisliğinin amacı bu zinciri mümkün olan en erken noktada kırmaktır.
+Her bozukluk hataya, her hata arızaya dönüşmek zorunda değildir. \emph{Hata düzeltme kodlaması}\index{hata düzeltme kodu}\index{ECC|see{hata düzeltme kodu}} (\emph{ECC}: Error Correcting Code) hatayı arızaya dönüşmeden yakalayabilir. Yedekli hesaplama ise bir birimin bozukluğunu ötekilerle maskeleyebilir. Güvenilirlik mühendisliğinin amacı bu zinciri mümkün olan en erken noktada kırmaktır.
 
 ECC temel olarak şöyle çalışır. Veri saklanırken veya iletilirken sözcüğe fazladan \emph{denetim bitleri} eklenir. Bu bitler, belirli matematiksel kodlama kurallarına göre üretilir ve okuma sırasında denetlenir. Tek bitlik bir hata oluşmuşsa ECC devresi hatayı hem \emph{saptayıp} hem de \emph{düzeltebilir}. Çift bitlik hatalar ise saptanabilir ama düzeltilemez (SECDED\index{SECDED}: \emph{Single Error Correction, Double Error Detection}). Bu mekanizma özellikle sunucu belleklerinde yaygın olarak kullanılır ve kozmik ışın kaynaklı geçici bozuklukların büyük çoğunluğunu kullanıcı farkına bile varmadan giderir. Hata düzeltme kodlamasının ayrıntılı matematiksel temeli ve farklı kodlama yöntemleri Bölüm~\ref{chap:bellek}'de ele alınacaktır.
 
@@ -1615,11 +1605,11 @@ Bozukluklar süresine göre üç gruba ayrılır:
 Bir sistemin güvenilirliğini nicel olarak ifade etmek için üç temel ölçüt kullanılır:
 
 \begin{itemize}
-    \item \textbf{MTTF}\index{MTTF} (\emph{Mean Time To Failure}: Ortalama Arızaya Kadar Geçen Süre): Onarılamayan bir bileşenin çalışmaya başlamasından ilk arızaya kadar geçen ortalama süredir.
+    \item \textbf{Ortalama Arızaya Kadar Geçen Süre} (\emph{Mean Time To Failure}, MTTF)\index{MTTF}: Onarılamayan bir bileşenin çalışmaya başlamasından ilk arızaya kadar geçen ortalama süredir.
 
-    \item \textbf{MTTR}\index{MTTR} (\emph{Mean Time To Repair}: Ortalama Onarım Süresi): Arıza gerçekleştikten sonra sistemin onarılıp yeniden çalışır duruma getirilmesi için geçen ortalama süredir.
+    \item \textbf{Ortalama Onarım Süresi} (\emph{Mean Time To Repair}, MTTR)\index{MTTR}: Arıza gerçekleştikten sonra sistemin onarılıp yeniden çalışır duruma getirilmesi için geçen ortalama süredir.
 
-    \item \textbf{MTBF}\index{MTBF} (\emph{Mean Time Between Failures}: Ortalama Arızalar Arası Süre): Onarılabilir bir sistemde iki ardışık arıza arasında geçen ortalama süredir:
+    \item \textbf{Ortalama Arızalar Arası Süre} (\emph{Mean Time Between Failures}, MTBF)\index{MTBF}: Onarılabilir bir sistemde iki ardışık arıza arasında geçen ortalama süredir:
 \end{itemize}
 %
 \begin{equation}
@@ -1636,7 +1626,7 @@ Bu ölçütlerden türetilen iki önemli kavram daha vardır. Birincisi \emph{ku
 %
 Örneğin MTTF'si 999~saat ve MTTR'si 1~saat olan bir sistemin kullanılabilirliği $999/1000 = \%99{,}9$ olur. Veri merkezlerinde kullanılabilirlik hedefi genellikle ``beş dokuz'' (\%99,999) olarak ifade edilir. Bu, yılda en fazla yaklaşık 5~dakika kesinti anlamına gelir.
 
-İkincisi \emph{FIT}\index{FIT} (\emph{Failures In Time}), bir milyar aygıt-saatinde beklenen arıza sayısıdır:
+İkincisi \textbf{Milyar Saatteki Arıza Sayısı}dır (\emph{Failures In Time}, FIT)\index{FIT}. Bir milyar aygıt-saatinde beklenen arıza sayısını verir:
 %
 \begin{equation}
 \text{FIT} = \frac{10^9}{\text{MTTF (saat cinsinden)}}
@@ -1654,7 +1644,8 @@ Birden fazla bileşenden oluşan bir sistemde, herhangi bir bileşenin arızası
 %
 Burada $\lambda_i = 1/\text{MTTF}_i$ bileşen $i$'nin arıza oranıdır. $N$ özdeş bileşenden oluşan bir sistemde bu ifade $\text{MTTF}_{\text{sistem}} = \text{MTTF}_{\text{bileşen}} / N$ biçimine sadeleşir. Bu denklem can alıcı bir sonuç doğurur. Bir veri merkezinde 10\,000 sunucu varsa ve her birinin MTTF'si 100\,000~saat ise, merkezin MTTF'si yalnızca 10~saat olur. Ortalama her 10 saatte bir sunucu arızası beklenir.
 
-\begin{ornek}[1.7]
+\begin{ornek}
+\label{orn:b1-bir-sunucu-temel-bilesenden-olusuyor}
 Bir sunucu üç temel bileşenden oluşuyor: işlemci, bellek ve disk. Her bileşenin MTTF değeri şöyledir:
 \begin{center}
 \small
@@ -1673,11 +1664,13 @@ Disk     & 100\,000 & 10\,000 \\
 (a) Sunucunun MTTF'sini hesaplayın.\\
 (b) FIT değerini bulun.\\
 (c) Kullanılabilirliği (\%) hesaplayın.\\
-(d) Aynı sunucudan 500 tane bulunan bir veri merkezinin MTTF'sini bulun.\\[6pt]
-\textbf{Çözüm:}\\[2pt]
+(d) Aynı sunucudan 500 tane bulunan bir veri merkezinin MTTF'sini bulun.
+
+\cozum
+[2pt]
 \textbf{(a)} Seri bağlantıda toplam arıza oranı:
 \[
-\lambda_{\text{toplam}} = \frac{1}{500\,000} + \frac{1}{200\,000} + \frac{1}{100\,000} = 2 + 5 + 10 = 17 \times 10^{-6}\;\text{arıza/saat}
+\lambda_{\text{toplam}} = \frac{1}{500\,000} + \frac{1}{200\,000} + \frac{1}{100\,000} = (2 + 5 + 10) \times 10^{-6} = 17 \times 10^{-6}\;\text{arıza/saat}
 \]
 \[
 \text{MTTF}_{\text{sunucu}} = \frac{1}{\lambda_{\text{toplam}}} = \frac{1}{17 \times 10^{-6}} \approx 58\,824\;\text{saat} \approx 6{,}7\;\text{yıl}
@@ -1716,7 +1709,7 @@ Günlük dilde birbiriyle karıştırılan üç kavramı kesin biçimde ayırmak
     \item \textbf{Gürbüzlük}\index{gürbüzlük} (\emph{robustness}): Beklenmedik koşullar altında kabul edilebilir biçimde çalışmaya devam edebilme yeteneği. Gerilim dalgalanmalarında veri kaybetmeyen bir dosya sistemi veya geçersiz girdide çökmek yerine hata iletisi veren bir yazılım gürbüzdür.
 \end{itemize}
 
-Bu üç kavram birbirini tamamlar: güvenilir bir sistem uzun süre doğru çalışır; dayanıklı bir sistem fiziksel koşullara direnir; gürbüz bir sistem beklenmedik durumlarla başa çıkar. İyi bir tasarım üçünü birden gözetir. Güvenilirliği donanım düzeyinde destekleyen önbellek ECC bitleri ve hata düzeltme mekanizmalarını Bölüm~\ref{chap:bellek}'de, giriş/çıkış sistemlerinin güvenilirlik tasarımını ise Bölüm~\ref{chap:giris-cikis}'da ele alacağız.
+Bu üç kavram birbirini tamamlar. Güvenilir bir sistem uzun süre doğru çalışır, dayanıklı bir sistem fiziksel koşullara direnir, gürbüz bir sistem beklenmedik durumlarla başa çıkar. İyi bir tasarım üçünü birden gözetir. Güvenilirliği donanım düzeyinde destekleyen önbellek ECC bitleri ve hata düzeltme mekanizmalarını Bölüm~\ref{chap:bellek}'de, giriş/çıkış sistemlerinin güvenilirlik tasarımını ise Bölüm~\ref{chap:giris-cikis}'da ele alacağız.
 
 \begin{bilginot}[Mars'ta Güvenilirlik]
 NASA'nın Mars keşif aracı \emph{Curiosity}\index{Curiosity}, radyasyona dayanıklı\index{radyasyona dayanıklılık} (\emph{radiation-hardened}) bir RAD750\index{RAD750} işlemcisi kullanır. Bu işlemci yalnızca 200~MHz'de çalışır. Dünya üzerindeki herhangi bir akıllı telefondan yüzlerce kat yavaştır. Ancak Mars yüzeyinde kozmik ışınlara ve aşırı sıcaklık değişimlerine ($-$120°C dolaylarından $+$20°C'ye varan) yıllarca dayanabilir. Uzay mühendisliğinde başarım ölçütü ``saniye başına buyruk'' değil, ``milyonlarca kilometre uzakta on yıl boyunca hatasız çalışma''dır.
@@ -1729,14 +1722,14 @@ NASA'nın Mars keşif aracı \emph{Curiosity}\index{Curiosity}, radyasyona dayan
 \section{Neden RISC-V?}
 \label{sec:neden-riscv}
 
-Günümüzde masaüstü ve sunucu pazarına Intel ile AMD'nin \emph{x86}\index{x86} mimarisi, taşınabilir ve gömülü pazara ise ARM Holdings'in \emph{ARM}\index{ARM} mimarisi hâkim. Her iki buyruk kümesi mimarisi de tescilli (proprietary) olup kullanımı lisans anlaşmalarına ve ücretlere bağlı. Bu durum yeni işlemci tasarlamak isteyen girişimciler, araştırmacılar ve ülkeler için yüksek bir giriş bariyeri oluşturuyor.
+Günümüzde masaüstü ve sunucu pazarına Intel ile AMD'nin \emph{x86}\index{x86} mimarisi, taşınabilir ve gömülü pazara ise ARM Holdings'in \emph{ARM}\index{ARM} mimarisi hâkim. Her iki buyruk kümesi mimarisi de tescilli (proprietary) olup kullanımı lisans anlaşmalarına ve ücretlere bağlı. Bu durum yeni işlemci tasarlamak isteyen girişimciler, araştırmacılar ve ülkeler için yüksek bir giriş engeli oluşturuyor.
 
-2010 yılında Kaliforniya Üniversitesi Berkeley'de Krste Asanovi\'{c} ve David Patterson\index{Patterson, David} öncülüğünde geliştirilen \emph{RISC-V}\index{RISC-V}, bu soruna köklü bir çözüm sunuyor. RISC-V, herhangi bir lisans ücreti gerektirmeyen, tamamen açık kaynaklı bir buyruk kümesi mimarisi. Başlangıçta RISC-V Foundation tarafından yönetilen proje, 2020'de \emph{RISC-V International} çatısı altında küresel bir standart haline geldi.
+2010 yılında Kaliforniya Üniversitesi Berkeley'de Krste Asanovi\'{c} ve David Patterson\index{Patterson, David} öncülüğünde geliştirilen \emph{RISC-V}\index{RISC-V}, bu soruna köklü bir çözüm sunuyor. RISC-V, belirtimi herkese açık olan ve uygulamak için lisans ücreti istemeyen bir buyruk kümesi standardı. Başlangıçta RISC-V Foundation tarafından yönetilen proje, 2020'de \emph{RISC-V International} çatısı altında küresel bir standart hâline geldi.
 
 RISC-V'in öne çıkan özellikleri şöyle sıralanabilir:
 \begin{itemize}
-    \item \textbf{Açık kaynak ve ücretsiz:} Bir üniversite öğrencisinden çok uluslu bir şirkete kadar herkes RISC-V tabanlı işlemci tasarlayıp üretebilir.
-    \item \textbf{Modüler tasarım:} Temel tamsayı buyruk kümesi (RV32I/RV64I) üzerine çarpma (M), atomik (A), kayan nokta (F, D) ve vektör (V) gibi isteğe bağlı uzantılar eklenebilir. Bu modülerlik, gömülü bir denetleyiciden süper bilgisayar çekirdeğine kadar geniş bir yelpazede özelleştirme olanağı tanır.
+    \item \textbf{Açık standart ve telifsiz:} Bir üniversite öğrencisinden çok uluslu bir şirkete kadar herkes RISC-V tabanlı işlemci tasarlayıp üretebilir.
+    \item \textbf{Modüler tasarım:} Temel tam sayı buyruk kümesi (RV32I/RV64I) üzerine çarpma (M), atomik (A), kayan nokta (F, D) ve vektör (V) gibi isteğe bağlı uzantılar eklenebilir. Bu modülerlik, gömülü bir denetleyiciden süper bilgisayar çekirdeğine kadar geniş bir yelpazede özelleştirme olanağı tanır.
     \item \textbf{Temiz ve çağdaş:} 1970'lerin geriye uyumluluk yükünden arınmış, günümüz derleyici ve işletim sistemi gereksinimlerine göre tasarlanmış yalın bir mimari.
     \item \textbf{Eğitim dostu:} Karmaşık tarihsel eklentiler içermediği için öğrencilerin bir işlemciyi sıfırdan tasarlayıp benzetmesi oldukça kolaylaşıyor.
 \end{itemize}
@@ -1800,12 +1793,12 @@ Pazar payı (2025) & $\sim$\%85 masaüstü & $\sim$\%95 mobil & Hızla büyüyor
 \end{tabular}
 \end{center}
 
-RISC-V'in en büyük avantajı, tarihsel yükten arınmış olarak sıfırdan tasarlanmış olmasıdır. x86'nın 1978'den bu yana sürdürmek zorunda olduğu geriye uyumluluk, mimariyi karmaşıklaştırmış ve güç tüketimini artırmıştır. ARM, taşınabilir pazarda hegemonya kurmuş olmakla birlikte lisans modeli küçük girişimler için engel oluşturabilmektedir. RISC-V ise açık kaynak modeli sayesinde hem üniversiteler hem de şirketler için erişilebilir bir seçenektir.
+RISC-V'in en büyük avantajı, tarihsel yükten arınmış olarak sıfırdan tasarlanmış olmasıdır. x86'nın 1978'den bu yana sürdürmek zorunda olduğu geriye uyumluluk, mimariyi karmaşıklaştırmış ve güç tüketimini artırmıştır. ARM, taşınabilir pazarda üstünlük kurmuş olmakla birlikte lisans modeli küçük girişimler için engel oluşturabilmektedir. RISC-V ise telifsiz modeli sayesinde hem üniversiteler hem de şirketler için erişilebilir bir seçenektir.
 \end{karsilastirma}
 
-Şekil~\ref{fig:isa-karsilastirma}'te üç önemli buyruk kümesi mimarisinin temel boyutlarda karşılaştırması veriliyor. Günümüzde SiFive, Alibaba T-Head, Andes ve NVIDIA gibi firmalar RISC-V tabanlı ticari işlemciler üretiyor. Avrupa İşlemci Girişimi (European Processor Initiative) de yüksek başarımlı hesaplama alanında RISC-V'e yatırım yapıyor. Akademik dünyada ise BOOM, Rocket ve CVA6 gibi açık kaynaklı RISC-V çekirdekleri araştırmacılara gerçek bir işlemci tasarımı üzerinde deney yapma olanağı sunuyor.
+Şekil~\ref{fig:isa-karsilastirma}'da üç önemli buyruk kümesi mimarisinin temel boyutlarda karşılaştırması veriliyor. Günümüzde SiFive, Alibaba T-Head, Andes ve NVIDIA gibi firmalar RISC-V tabanlı ticari işlemciler üretiyor. Avrupa İşlemci Girişimi (European Processor Initiative) de yüksek başarımlı hesaplama alanında RISC-V'e yatırım yapıyor. Akademik dünyada ise BOOM, Rocket ve CVA6 gibi açık kaynaklı RISC-V çekirdekleri araştırmacılara gerçek bir işlemci tasarımı üzerinde deney yapma olanağı sunuyor.
 
-RISC-V'in benimsenmesi yalnızca akademik dünyayla sınırlı kalmadı. Endüstride de hızla ivme kazandı. Şekil~\ref{fig:riscv-buyume}'da birikimli RISC-V çekirdek sayısının yıllara göre artışı gösterilmektedir. ARM mimarisinin 10~milyar çekirdeğe ulaşması 17~yıl sürmüşken, RISC-V bu eşiğe yalnızca 12~yılda ulaştı. NVIDIA'nın tek başına 2024'te 1~milyar RISC-V çekirdeğini piyasaya sürmesi dikkat çekicidir. Bunlar GPU denetleyicileri, güç yönetimi ve güvenlik alt sistemleri gibi görevlerde kullanılmaktadır.
+RISC-V'in benimsenmesi yalnızca akademik dünyayla sınırlı kalmadı. Endüstride de hızla ivme kazandı. Şekil~\ref{fig:riscv-buyume}'de birikimli RISC-V çekirdek sayısının yıllara göre artışı gösterilmektedir. ARM mimarisinin 10~milyar çekirdeğe ulaşması 17~yıl sürmüşken, RISC-V bu eşiğe yalnızca 12~yılda ulaştı. NVIDIA'nın tek başına 2024'te 1~milyar RISC-V çekirdeğini piyasaya sürmesi dikkat çekicidir. Bunlar GPU denetleyicileri, güç yönetimi ve güvenlik alt sistemleri gibi görevlerde kullanılmaktadır.
 
 \begin{figure}[H]
 \centering
@@ -1845,7 +1838,7 @@ RISC-V'in benimsenmesi yalnızca akademik dünyayla sınırlı kalmadı. Endüst
 \end{figure}
 
 \begin{bilginot}[Meta ve RISC-V: Veri Merkezine Giden Yol]
-RISC-V'in yalnızca gömülü sistemler ve mikrodenetleyiciler için bir mimari olduğu algısı, son yıllarda hızla değişmektedir. Meta\index{Meta} (Facebook), Eylül 2025'te RISC-V tabanlı sunucu ve yapay zekâ yongaları geliştiren \emph{Rivos}\index{Rivos} girişimini satın aldı. Rivos, 3{,}1\,GHz'lik 64-bit RISC-V işlemci çekirdekleri ve büyük dil modelleri için eniyilenmiş özel bir GPU tasarlıyordu. Meta'nın bu hamlesi, daha önce Amazon'un Annapurna Labs'ı\index{Annapurna Labs} alarak ARM tabanlı Graviton\index{Graviton} işlemcilerini geliştirmesine benzetilmektedir; ancak burada tercih edilen mimari ARM değil, RISC-V'tir. Meta'nın yapay zekâ çıkarım hızlandırıcısı MTIA\index{MTIA} zaten RISC-V tabanlı işlem elemanları kullanmaktaydı. Rivos satın almasıyla şirket, veri merkezlerinde RISC-V'i çok daha geniş ölçekte konumlandırmayı hedeflemektedir. Bu gelişme, açık kaynaklı bir buyruk kümesi mimarisinin en yüksek başarım gerektiren iş yüklerinde bile rekabetçi olabileceğini gösteren güçlü bir işarettir.
+RISC-V'in yalnızca gömülü sistemler ve mikrodenetleyiciler için bir mimari olduğu algısı, son yıllarda hızla değişmektedir. Meta\index{Meta} (Facebook), Eylül 2025'te RISC-V tabanlı sunucu ve yapay zekâ yongaları geliştiren \emph{Rivos}\index{Rivos} girişimini satın aldı. Rivos, 3{,}1\,GHz'lik 64-bit RISC-V işlemci çekirdekleri ve büyük dil modelleri için eniyilenmiş özel bir GPU tasarlıyordu. Meta'nın bu hamlesi, daha önce Amazon'un Annapurna Labs'ı\index{Annapurna Labs} alarak ARM tabanlı Graviton\index{Graviton} işlemcilerini geliştirmesine benzetilmektedir; ancak burada tercih edilen mimari ARM değil, RISC-V'tir. Meta'nın yapay zekâ çıkarım hızlandırıcısı MTIA\index{MTIA} zaten RISC-V tabanlı işlem elemanları kullanmaktaydı. Rivos satın almasıyla şirket, veri merkezlerinde RISC-V'i çok daha geniş ölçekte konumlandırmayı hedeflemektedir. Bu gelişme, telifsiz bir buyruk kümesi mimarisinin en yüksek başarım gerektiren iş yüklerinde bile rekabetçi olabileceğini gösteren güçlü bir işarettir.
 \end{bilginot}
 
 Bu kitapta RISC-V'in tercih edilmesinin başlıca nedeni, öğrencilerin buyruk kümesinden işlemci tasarımına, boru hattından bellek hiyerarşisine kadar tüm kavramları açık ve erişilebilir bir mimari üzerinde uygulayabilmeleridir. RISC-V buyruk kümesinin ayrıntıları Bölüm~\ref{chap:buyruk-kumesi}'te ele alınacaktır.
@@ -1857,7 +1850,7 @@ Bu kitapta RISC-V'in tercih edilmesinin başlıca nedeni, öğrencilerin buyruk 
 \section{Bilgisayar Mimarisinin Yeni Ufku: Yapay Zekâ}
 \label{sec:yapay-zeka-ufku}
 
-Bilgisayar mimarisi alanı, 2010'lardan itibaren yapay zekâ\index{yapay zekâ} (YZ) uygulamalarının muazzam hesaplama gereksinimleriyle yeni bir dönüşüm sürecine girdi. Uzun yıllar boyunca genel amaçlı işlemciler (MİB) hemen her iş yükü için yeterli görülürken, günümüzde derin öğrenme\index{derin öğrenme} modelleri gibi hesaplama yoğun uygulamalar alana özgü hızlandırıcılar olmaksızın verimli biçimde çalıştırılamaz hale geldi.
+Bilgisayar mimarisi alanı, 2010'lardan itibaren yapay zekâ\index{yapay zekâ} (YZ) uygulamalarının muazzam hesaplama gereksinimleriyle yeni bir dönüşüm sürecine girdi. Uzun yıllar boyunca genel amaçlı işlemciler (MİB) hemen her iş yükü için yeterli görülürken, günümüzde derin öğrenme\index{derin öğrenme} modelleri gibi hesaplama yoğun uygulamalar alana özgü hızlandırıcılar olmaksızın verimli biçimde çalıştırılamaz hâle geldi.
 
 
 \subsection{Genel Amaçlıdan Alana Özgü Mimarilere}
@@ -1891,51 +1884,78 @@ Bu hızlandırıcıların ayrıntılı mimarisi Bölüm~\ref{chap:gpu-hizlandiri
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[>=Stealth,
-    donem/.style={draw, thick, rounded corners=5pt, minimum height=2.2cm,
-                  minimum width=4.2cm, align=center, font=\small},
-    bariyer/.style={draw, very thick, dashed, sinyalkirmizi, minimum height=3cm,
+    donem/.style={draw, thick, rounded corners=5pt, minimum height=1.8cm,
+                  minimum width=5.1cm, align=center, font=\small},
+    bariyer/.style={draw, very thick, dashed, sinyalkirmizi, minimum height=2cm,
                     minimum width=0.6cm, align=center, font=\footnotesize\bfseries,
-                    text=sinyalkirmizi, fill=blokkirmizi-acik, rounded corners=2pt}]
+                    text=sinyalkirmizi, fill=blokkirmizi-acik, rounded corners=2pt},
+    hizlandirici/.style={draw, rounded corners=2pt, font=\scriptsize\bfseries,
+                    minimum width=1cm}]
 
     % Sol dönem: Genel Amaçlı MİB
-    \node[donem, fill=blokmavi] (cpu) at (0,0)
-        {\textbf{Genel Amaçlı}\\[2pt]\textbf{MİB Dönemi}\\[4pt]
+    \node[donem, fill=blokmavi] (cpu) at (0.25,0)
+        {\textbf{Genel Amaçlı MİB Dönemi}\\[3pt]
          {\footnotesize 1970'ler--2000'ler}\\[2pt]
          {\scriptsize Tek çekirdek, saat sıklığı artışı}};
 
     % Bariyer: Güç Duvarı
     \node[bariyer] (bariyer) at (5.3,0) {Güç\\Duvarı\\(2006)};
 
-    % Sağ dönem: Heterojen Hesaplama
-    \node[donem, fill=blokyesil, minimum width=5cm] (het) at (10.5,0)
-        {\textbf{Heterojen Hesaplama}\\[2pt]\textbf{Dönemi}\\[4pt]
+    % Sağ dönem: Heterojen Hesaplama (bileşenler kutunun içinde)
+    \node[donem, fill=blokyesil, minimum width=5.8cm] (het) at (10.75,0) {};
+    \node[align=center, font=\small] at (10.75,0.33)
+        {\textbf{Heterojen Hesaplama Dönemi}\\[2pt]
          {\footnotesize 2010'lar--günümüz}};
-
-    % Alt bileşenler (heterojen dönem)
-    \node[draw, rounded corners=2pt, fill=blokmavi-acik, font=\scriptsize\bfseries,
-          minimum width=1cm] at (8.8,-1.8) {MİB};
-    \node[draw, rounded corners=2pt, fill=blokyesil-acik, font=\scriptsize\bfseries,
-          minimum width=1cm] at (10,-1.8) {GPU};
-    \node[draw, rounded corners=2pt, fill=bloksari, font=\scriptsize\bfseries,
-          minimum width=1cm] at (11.2,-1.8) {TPU};
-    \node[draw, rounded corners=2pt, fill=blokkirmizi-acik, font=\scriptsize\bfseries,
-          minimum width=1cm] at (12.4,-1.8) {NPU};
+    \node[hizlandirici, fill=blokmavi-acik] at (8.95,-0.52) {MİB};
+    \node[hizlandirici, fill=blokyesil-acik] at (10.15,-0.52) {GPU};
+    \node[hizlandirici, fill=bloksari] at (11.35,-0.52) {TPU};
+    \node[hizlandirici, fill=blokkirmizi-acik] at (12.55,-0.52) {NPU};
 
     % Oklar
     \draw[->, very thick, sinyalmavi!70!black] (cpu.east) -- (bariyer.west);
     \draw[->, very thick, sinyalyesil!70!black] (bariyer.east) -- (het.west);
 
     % Zaman çizelgesi çizgisi (alt)
-    \draw[thick, gray!50] (-2.5,-2.5) -- (14,-2.5);
+    \draw[thick, gray!50] (-2.3,-1.35) -- (13.65,-1.35);
     \foreach \yr/\xp in {1970/-2, 1980/-0.5, 1990/1, 2000/2.5, 2010/7, 2020/12} {
-        \draw[gray!50] (\xp,-2.5) -- (\xp,-2.7);
-        \node[font=\tiny, text=gray!60] at (\xp,-2.9) {\yr};
+        \draw[gray!50] (\xp,-1.35) -- (\xp,-1.55);
+        \node[font=\tiny, text=gray!60] at (\xp,-1.75) {\yr};
     }
 
 \end{tikzpicture}
-\caption[Bilgisayar mimarisinde paradigma değişimi]{Bilgisayar mimarisinde paradigma değişimi: güç duvarı genel amaçlı MİB dönemini sonlandırmış, yerini heterojen hesaplamaya bırakmıştır. Zaman ekseni ölçekli değildir, yalnızca temsilidir.}
+\caption[Bilgisayar mimarisinde paradigma değişimi]{Bilgisayar mimarisinde paradigma değişimi. Güç duvarı genel amaçlı MİB dönemini sonlandırmış, yerini heterojen hesaplamaya bırakmıştır. Zaman ekseni ölçekli değildir, yalnızca temsilidir.}
 \label{fig:paradigma-degisimi}
 \end{figure}
+
+
+\subsection{Huang Yasası ve GPU Başarımı}
+\label{sec:huang-yasasi}
+
+NVIDIA'nın kurucusu Jensen Huang\index{Huang, Jensen} 2018'de şirketin GPU'larının beş yıl öncesine göre 25 kat hızlandığını, Moore Yasası'yla bu artışın 10 katta kalacağını söyledi~\cite{perry2018huang}. Basında ``Huang Yasası''\index{Huang yasası} adıyla anılan bu gözlem Moore Yasası'yla (Bölüm~\ref{sec:moore-yasasi}) aynı şeyi ölçmez. Moore Yasası bir yongadaki transistör sayısını, Huang Yasası belirli bir iş yükündeki başarımı anlatır.
+
+NVIDIA'nın baş bilim insanı Bill Dally 2023'teki Hot Chips konferansında bu artışın nereden geldiğini gösteren bir döküm verdi~\cite{merritt2023huang}. Tek bir GPU'nun yapay zekâ çıkarımındaki başarımı on yılda 1000 kat artmıştır. Artışın dört kaynağı ve her birinin payı Tablo~\ref{tab:huang-dokum}'de veriliyor.
+
+\begin{table}[ht!]
+\centering
+\caption[GPU çıkarım başarımındaki on yıllık artışın kaynakları]{Tek bir GPU'nun yapay zekâ çıkarım başarımındaki on yıllık artışın kaynakları~\cite{merritt2023huang}}
+\label{tab:huang-dokum}
+\begin{tabular}{lr}
+\toprule
+\textbf{Kaynak} & \textbf{Kazanç} \\
+\midrule
+Sayıların daha yalın gösterimi & 16 kat \\
+Karmaşık buyruklar & 12,5 kat \\
+Üretim teknolojisi (28~nm'den 5~nm'ye) & 2,5 kat \\
+Model ağırlıklarının sadeleştirilmesi (\emph{structural sparsity}) & 2 kat \\
+\midrule
+Toplam (çarpım) & 1000 kat \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Üretim teknolojisinin payı tablodaki en küçük paylardan biridir. Transistörlerin 28~nm'den 5~nm'ye küçülmesi başarımı yalnızca 2,5 kat artırmış, geri kalan 400 katlık kazanç mimari ve yazılımdan gelmiştir. Alana özgü tasarımın gücünü en açık gösteren sayı budur.
+
+Huang Yasası da Moore Yasası gibi bir fizik yasası değil, gözleme dayalı bir eğilimdir. Sayılar bir şirketin kendi ürünlerinden ve kendi seçtiği iş yüklerinden gelir. Bağımsız bir çalışma 2006 ile 2021 arasında piyasaya çıkan 470 GPU'yu incelemiş, birim fiyata düşen kayan nokta işlem hızının yaklaşık 2,5 yılda bir ikiye katlandığını bulmuştur~\cite{hobbhahn2022gpu}. Beş yılda 25 kat ise yaklaşık bir yılda ikiye katlanma anlamına gelir.
 
 
 \subsection{Mimari Eğitimine Etkisi}
@@ -1960,32 +1980,36 @@ ChatGPT ve benzeri büyük dil modelleri\index{büyük dil modeli} (Large Langua
 
 Bilgisayar mimarisine giriş aşamasında bazı kavramlar sezgisel olarak doğru görünse de gerçekte yanıltıcıdır. Bu bölümde en yaygın yanlış kanıları ele alacağız.
 
-\yanilgi{İşlemci hızı bilgisayarın hızını tek başına belirler}
+\begin{yanilgi}{İşlemci hızı bilgisayarın hızını tek başına belirler}
 Bir bilgisayarın başarımı yalnızca işlemciye bağlı değildir. Bellek hızı, depolama erişim süresi, veri yolu bant genişliği ve yazılımın kalitesi de en az işlemci kadar belirleyicidir. Örneğin yavaş bir sabit disk (HDD) kullanan güçlü bir işlemci, hızlı bir SSD'ye sahip daha düşük saat sıklıklı bir sistemden uygulamada daha yavaş çalışabilir.
+\end{yanilgi}
 
-\yanilgi{Daha fazla transistör her zaman daha iyi başarım demektir}
+\begin{yanilgi}{Daha fazla transistör her zaman daha iyi başarım demektir}
 Moore Yasası transistör sayısının artacağını öngörür, ancak bu artış doğrudan başarıma dönüşmez. Dennard ölçeklemesinin\index{Dennard ölçeklemesi} sona ermesiyle birlikte eklenen transistörler daha fazla güç tüketir ve ısınır. Bu nedenle çağdaş işlemciler transistörleri saat sıklığını artırmak yerine daha çok çekirdeğe, önbelleğe ve özelleşmiş birimlere ayırır.
+\end{yanilgi}
 
-\yanilgi{CISC mimarileri RISC'ten yavaştır}
-Alt Bölüm~\ref{subsec:risc-cisc}'te ele alındığı gibi, 1980'lerdeki RISC devrimiyle birlikte ``basit buyruklar hızlıdır'' sloganı yerleşmiş olsa da günümüzdeki tablo çok daha karmaşıktır. Çağdaş x86 işlemcileri CISC buyrukları donanım içinde mikro-işlemlere (RISC benzeri) çevirir ve boru hattından geçirir. Apple M serisi (ARM/RISC) ile Intel Core serisi (x86/CISC) arasındaki başarım farkları artık mimari felsefeden çok mikromimari tasarım kararlarına bağlıdır.
+\begin{yanilgi}{CISC mimarileri RISC'ten yavaştır}
+Alt Bölüm~\ref{subsec:risc-cisc}'te ele alındığı gibi, 1980'lerdeki RISC devrimiyle birlikte ``basit buyruklar hızlıdır'' sloganı yerleşmiş olsa da günümüzdeki tablo çok daha karmaşıktır. Çağdaş x86 işlemcileri CISC buyrukları donanım içinde mikro işlemlere (RISC benzeri) çevirir ve boru hattından geçirir. Apple M serisi (ARM/RISC) ile Intel Core serisi (x86/CISC) arasındaki başarım farkları artık mimari felsefeden çok mikromimari tasarım kararlarına bağlıdır.
+\end{yanilgi}
 
-\tuzak{Tek bir ölçütle bilgisayar seçmek}
+\begin{tuzak}{Tek bir ölçütle bilgisayar seçmek}
 GHz, çekirdek sayısı, RAM miktarı gibi tek bir özelliğe bakarak bilgisayar karşılaştırmak yanıltıcıdır. Bir bilgisayarın gerçek başarımı iş yüküne bağlıdır ve birden fazla ölçütün birlikte değerlendirilmesini gerektirir. Pazarlama kampanyaları genellikle tek bir sayıyı öne çıkarır. Mühendislik ise bütünsel bir bakış açısı gerektirir.
+\end{tuzak}
 
-\tuzak{``Açık kaynak'' ile ``ücretsiz'' kavramlarını karıştırmak}
-RISC-V açık kaynaklı bir buyruk kümesi mimarisidir. Bu, spesifikasyonun serbestçe kullanılabileceği anlamına gelir. Ancak bir RISC-V işlemcisinin tasarlanması, üretilmesi ve doğrulanması ciddi mühendislik yatırımı gerektirir. Açık kaynak, giriş engelini düşürür ama geliştirme maliyetini sıfırlamaz.
-
+\begin{tuzak}{``Açık kaynak'' ile ``açık standart'' kavramlarını karıştırmak}
+RISC-V için sıkça ``açık kaynak buyruk kümesi'' denir, oysa doğru niteleme ``açık standart ve telifsiz''dir. Açık standart, belirtimin herkese açık olması ve isteyenin uygulayabilmesidir. Telifsiz olması, uygulamak için lisans ücreti alınmaması demektir. Açık kaynak ise bir gerçeklemenin, örneğin Rocket ya da CVA6 çekirdeğinin, RTL kodunun açık lisansla yayımlanmasıdır. RISC-V ilk ikisidir; açık kaynak olan şey mimarinin kendisi değil, kimi gerçeklemeleridir. Kaldı ki bir RISC-V işlemcisinin tasarlanması, üretilmesi ve doğrulanması ciddi mühendislik yatırımı gerektirir. Belirtimin açık olması giriş engelini düşürür ama geliştirme maliyetini sıfırlamaz.
+\end{tuzak}
 
 \section{Özet}
 \label{sec:giris-ozet}
 
-Bilgisayar mimarisi çok hızlı gelişen bir mühendislik alanıdır. Elektrik-elektronik ve bilgisayar mühendislerinin bir eşgüdüm içinde oluşturduğu değişik soyutlama katmanlarından oluşur. Bir bilgisayarın veri yolu, denetim, bellek, giriş ve çıkıştan oluşan beş ana bileşeni vardır. Veri yolu ve denetimi içinde barındıran işlemci en önemli parçasıdır. Programlar üst düzey dillerden derleyiciler aracılığıyla makine diline dönüştürülür ve işletim sistemi, kütüphaneler ile aygıt yazılımından oluşan katmanlı bir yazılım altyapısı üzerinde çalışır. Buyrukların ve verilerin bellekte saklanma biçimine göre Von Neumann (ortak bellek) ve Harvard (ayrı bellekler) olmak üzere iki temel mimari model bulunur. Günümüzde çoğu işlemci her ikisinin avantajlarını birleştiren değiştirilmiş Harvard modelini kullanır. Buyrukların tasarımında ise RISC ve CISC olmak üzere iki temel yaklaşım vardır. Bu kitapta açık kaynaklı bir RISC mimarisi olan RISC-V kullanılmaktadır.
+Bilgisayar mimarisi çok hızlı gelişen bir mühendislik alanıdır. Bir bilgisayar, elektrik-elektronik ve bilgisayar mühendislerinin eşgüdüm içinde tasarladığı değişik soyutlama katmanlarından oluşur. Bir bilgisayarın veri yolu, denetim, bellek, giriş ve çıkıştan oluşan beş ana bileşeni vardır. Veri yolu ve denetimi içinde barındıran işlemci en önemli parçasıdır. Programlar üst düzey dillerden derleyiciler aracılığıyla makine diline dönüştürülür ve işletim sistemi, kütüphaneler ile aygıt yazılımından oluşan katmanlı bir yazılım altyapısı üzerinde çalışır. Buyrukların ve verilerin bellekte saklanma biçimine göre Von Neumann (ortak bellek) ve Harvard (ayrı bellekler) olmak üzere iki temel mimari model bulunur. Günümüzde çoğu işlemci her ikisinin avantajlarını birleştiren değiştirilmiş Harvard modelini kullanır. Buyrukların tasarımında ise RISC ve CISC olmak üzere iki temel yaklaşım vardır. Bu kitapta açık ve telifsiz bir RISC mimarisi olan RISC-V kullanılmaktadır.
 
 Bilgisayar tarihinde vakum tüplerinden transistörlere, tümleşik devrelerden mikroişlemcilere ve günümüzün çok çekirdekli heterojen sistemlerine uzanan beş nesil ayırt edilebilir. Moore Yasası'nın öngördüğü transistör artışı onlarca yıl boyunca endüstrinin yol haritasını belirledi, ancak Dennard ölçeklemesinin sona ermesiyle güç duvarı ortaya çıktı. Güç tüketimi, günümüzde işlemci tasarımının en temel kısıtlarından biri. Bilgisayar başarımının nasıl ölçüldüğü ve değerlendirildiği Bölüm~\ref{chap:basarim}'de ayrıntılı olarak ele alınıyor.
 
-RISC-V'in açık kaynak, modüler ve eğitim dostu yapısı, onu hem bu kitabın hem de dünya genelinde giderek artan sayıda mimari projenin tercih ettiği buyruk kümesi haline getirdi. Yapay zekâ ise bilgisayar mimarisinin yeni ufku. GPU, TPU ve NPU gibi alana özgü hızlandırıcılar, genel amaçlı MİB'lerin tek başına karşılayamadığı devasa hesaplama gereksinimlerini verimli biçimde karşılamak için tasarlanıyor. Bu hızlandırıcıların mimarisi Bölüm~\ref{chap:gpu-hizlandiricilar}'de kapsamlı olarak incelenecek.
+RISC-V'in açık, telifsiz, modüler ve eğitim dostu yapısı, onu hem bu kitabın hem de dünya genelinde giderek artan sayıda mimari projenin tercih ettiği buyruk kümesi hâline getirdi. Yapay zekâ ise bilgisayar mimarisinin yeni ufku. GPU, TPU ve NPU gibi alana özgü hızlandırıcılar, genel amaçlı MİB'lerin tek başına karşılayamadığı devasa hesaplama gereksinimlerini verimli biçimde karşılamak için tasarlanıyor. Bu hızlandırıcıların mimarisi Bölüm~\ref{chap:gpu-hizlandiricilar}'de kapsamlı olarak incelenecek.
 
-İlerleyen bölümlerde başarım (Bölüm~\ref{chap:basarim}), buyruk kümesi mimarisi (Bölüm~\ref{chap:buyruk-kumesi}), sayısal aritmetik (Bölüm~\ref{chap:aritmetik}), işlemci tasarımı (Bölüm~\ref{chap:islemci-tasarimi}), boru hattı (Bölüm~\ref{chap:boruhatti}), bellek hiyerarşisi (Bölüm~\ref{chap:bellek}), giriş/çıkış (Bölüm~\ref{chap:giris-cikis}), çok çekirdekli sistemler (Bölüm~\ref{chap:cok-cekirdekli}) ve GPU ile hızlandırıcılar (Bölüm~\ref{chap:gpu-hizlandiricilar}) ele alınacak.
+İlerleyen bölümlerde başarım (Bölüm~\ref{chap:basarim}), buyruk kümesi mimarisi (Bölüm~\ref{chap:buyruk-kumesi}), çevirici dilde programlama (Bölüm~\ref{chap:programlama}), sayısal aritmetik (Bölüm~\ref{chap:aritmetik}), işlemci tasarımı (Bölüm~\ref{chap:islemci-tasarimi}), boru hattı (Bölüm~\ref{chap:boruhatti}), bellek hiyerarşisi (Bölüm~\ref{chap:bellek}), giriş/çıkış (Bölüm~\ref{chap:giris-cikis}), çok çekirdekli sistemler (Bölüm~\ref{chap:cok-cekirdekli}), GPU ile hızlandırıcılar (Bölüm~\ref{chap:gpu-hizlandiricilar}) ve güncel mimariler (Bölüm~\ref{chap:guncel-mimariler}) ele alınacak.
 
 
 \section*{Alıştırmalar}
@@ -2017,7 +2041,7 @@ Aşağıdaki kavramları açıklayın: (a) Vakum tüpü, (b) Transistör, (c) T�
 \end{alistirma}
 
 \begin{alistirma}[\orta]
-Moore Yasası nedir? Moore Yasası diğer bilim dallarındaki gibi mutlak bir gerçeği mi tanımlar? Açıklayın.
+Moore Yasası nedir? Moore Yasası öteki bilim dallarındaki gibi mutlak bir gerçeği mi tanımlar? Açıklayın.
 \end{alistirma}
 
 \begin{alistirma}[\orta]
@@ -2041,7 +2065,7 @@ Devingen ve durağan güç tüketimi arasındaki farkları açıklayın. Aynı i
 \end{alistirma}
 
 \begin{alistirma}[\zor]
-RISC ve CISC mimarilerinin avantaj ve dezavantajlarını karşılaştırın. RISC-V'in açık kaynak olmasının eğitim ve endüstri açısından sağladığı faydaları tartışın.
+RISC ve CISC mimarilerinin avantaj ve dezavantajlarını karşılaştırın. RISC-V'in açık ve telifsiz olmasının eğitim ve endüstri açısından sağladığı yararları tartışın.
 \end{alistirma}
 
 \begin{alistirma}[\zor]
@@ -2056,7 +2080,7 @@ Sizce gelecek on yılda bilgisayar başarımı artışının birincil kaynağı 
 \end{alistirma}
 
 \begin{alistirma}[\zor]
-Yapay zekâ iş yüklerinin (özellikle derin öğrenme eğitimi ve çıkarımı) geleneksel MİB mimarisi üzerindeki taleplerini açıklayın. GPU, TPU ve NPU gibi hızlandırıcıların neden geliştirildiğini mimari tasarım perspektifinden tartışın.
+Yapay zekâ iş yüklerinin (özellikle derin öğrenme eğitimi ve çıkarımı) geleneksel MİB mimarisi üzerindeki taleplerini açıklayın. GPU, TPU ve NPU gibi hızlandırıcıların neden geliştirildiğini mimari tasarım açısından tartışın.
 \end{alistirma}
 
 \begin{alistirma}[\orta]
@@ -2064,7 +2088,7 @@ Genel amaçlı işlemci (MİB) ile alana özgü hızlandırıcı (GPU, TPU) aras
 \end{alistirma}
 
 \begin{alistirma}[\zor]
-x86, ARM ve RISC-V buyruk kümesi mimarilerini lisanslama modeli, kullanım alanları ve genişletilebilirlik açısından karşılaştırın. Açık kaynak bir buyruk kümesi mimarisinin ülkelerin teknolojik bağımsızlığı için neden önemli olabileceğini tartışın.
+x86, ARM ve RISC-V buyruk kümesi mimarilerini lisanslama modeli, kullanım alanları ve genişletilebilirlik açısından karşılaştırın. Açık standartlı bir buyruk kümesi mimarisinin ülkelerin teknolojik bağımsızlığı için neden önemli olabileceğini tartışın.
 \end{alistirma}
 
 %% ===================================================================
@@ -2192,7 +2216,7 @@ Kritik aşama sayısı ($N$) & \multicolumn{2}{c}{12} \\
 \begin{enumerate}[(a)]
     \item Her iki işlemcinin verimini hesaplayın.
     \item 300\,mm çaplı plakadan her işlemciden kaç tane sağlam kırmık elde edilir?
-    \item Verim farkının büyük kırmıklar için neden daha dramatik olduğunu açıklayın.
+    \item Verim farkının büyük kırmıklarda neden daha çarpıcı olduğunu açıklayın.
 \end{enumerate}
 \end{alistirma}
 
@@ -2236,7 +2260,7 @@ Bir taşınabilir işlemcinin durağan (sızıntı) güç tüketimi $P_{\text{du
 \begin{enumerate}[(a)]
     \item Durağan güç tüketimini hesaplayın.
     \item Devingen güç tüketimi 4\,W ise durağan gücün toplam güç içindeki yüzdesini bulun.
-    \item Bu işlemci bir akıllı telefonda kullanılıyor ve telefon bekleme modundayken (devingen güç $\approx 0$) yalnızca durağan güç tüketiyor. 5\,000\,mAh kapasiteli, 3{,}8\,V'luk bir pilde saklanan enerji kaç Wh'tir? Telefon yalnızca sızıntı gücüyle kaç saat dayanır?
+    \item Bu işlemci bir akıllı telefonda kullanılıyor ve telefon bekleme kipindeyken (devingen güç $\approx 0$) yalnızca durağan güç tüketiyor. 5\,000\,mAh kapasiteli, 3{,}8\,V'luk bir pilde saklanan enerji kaç Wh'tir? Telefon yalnızca sızıntı gücüyle kaç saat dayanır?
 \end{enumerate}
 \end{alistirma}
 

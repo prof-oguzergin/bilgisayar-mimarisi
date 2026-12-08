@@ -35,26 +35,25 @@
 %% --- A ---
 adresleme kipleri & addressing modes \\
 ağırlıklı ortalama & weighted average \\
-Akış Çoklu İşlemci (\texttt{SM}) & Streaming Multiprocessor (\texttt{SM}) \\
+akış çoklu işlemcisi (\texttt{SM}) & Streaming Multiprocessor (\texttt{SM}) \\
+alanda yerellik & spatial locality \\
+altlık & substrate \\
 altyordam & subroutine \\
-Amdahl Yasası & Amdahl's Law \\
 \texttt{AMB} & \texttt{ALU} (Arithmetic Logic Unit) \\
+Amdahl Yasası & Amdahl's Law \\
 anlamlı kısım & significand / mantissa \\
-en anlamlı bit (\texttt{MSB}) & Most Significant Bit (\texttt{MSB}) \\
-en anlamsız bit (\texttt{LSB}) & Least Significant Bit (\texttt{LSB}) \\
 anlık değer & immediate value \\
 anlık değer üreteci & immediate generator \\
 ara bellek & buffer \\
-ardışık tutarlılık & sequential consistency \\
 arama zamanı & seek time \\
+ardışık devre & sequential circuit \\
+ardışık erişim sıralaması & sequential consistency \\
 aritmetik buyruklar & arithmetic instructions \\
-aşınma dengeleme & wear leveling \\
 aritmetik mantık birimi (\texttt{AMB}) & Arithmetic Logic Unit (\texttt{ALU}) \\
 aritmetik yoğunluk & arithmetic intensity \\
-artık-N gösterimi & excess-N notation \\
 \texttt{ASCII} & \texttt{ASCII} \\
 \texttt{ASIC} & Application-Specific Integrated Circuit \\
-çevirici dil (Assembly) & assembly language \\
+aşınma dengeleme & wear leveling \\
 atlama buyrukları & jump instructions \\
 atomik işlem & atomic operation \\
 aygıt & device \\
@@ -62,8 +61,6 @@ ayrı işaret biti gösterimi & sign-magnitude representation \\
 ayrıcalıklı kip & privileged mode \\
 
 %% --- B ---
-bilimsel gösterim & scientific notation \\
-Booth algoritması & Booth's algorithm \\
 B türü & B-type \\
 bağlam değiştirme & context switching \\
 bağlayıcı & linker \\
@@ -73,33 +70,35 @@ başarım & performance \\
 bayat veri & stale data \\
 bayt & byte \\
 bayt sıralaması & byte order \\
-büyük sayfa & huge page \\
 \texttt{BBÇ} & \texttt{CPI} (cycles per instruction) \\
 \texttt{BCD} & Binary-Coded Decimal \\
 bellek & memory \\
 bellek birleştirme & memory coalescing \\
 bellek denetleyicisi & memory controller \\
 bellek duvarı & memory wall \\
-bellek koruması & memory protection \\
-bellek hizalama & memory alignment \\
+bellek engeli & barrier (memory fence) \\
+bellek erişim sıralama modeli & memory consistency model \\
+bellek eşlemeli G/Ç & memory-mapped I/O \\
 bellek hiyerarşisi & memory hierarchy \\
-bellek tutarlığı & cache coherence \\
-bellek tutarlık modeli & memory consistency model \\
-bellekle eşlemeli G/Ç & memory-mapped I/O \\
-benchmark & sınama programı (denektaşı) \\
+bellek hizalama & memory alignment \\
+bellek koruması & memory protection \\
 benzetim & simulation \\
 benzetimlik & simulator \\
 big.LITTLE & big.LITTLE \\
+bilimsel gösterim & scientific notation \\
 bire tümleyen & one's complement \\
 birleşik bellek mimarisi & unified memory architecture \\
 birleşik devre & combinational circuit \\
 bit & bit \\
 blok & block \\
+blok şeması & block diagram \\
+Booth algoritması & Booth's algorithm \\
 boru hattı & pipeline \\
 boru hattı aşaması & pipeline stage \\
-boru hattı kaydı & pipeline register \\
 boru hattı sorunu & pipeline hazard \\
-boşluk (boru hattı) & bubble / NOP \\
+boru hattı yazmacı & pipeline register \\
+boş işlem & \texttt{NOP} \\
+boşluk (boru hattı) & bubble \\
 bölme & division \\
 bulamama (önbellekte) & miss (cache miss) \\
 bulamama cezası & miss penalty \\
@@ -109,14 +108,15 @@ bulma oranı & hit rate \\
 buyruk & instruction \\
 buyruk başına çevrim (\texttt{BBÇ}) & cycles per instruction (\texttt{CPI}) \\
 buyruk belleği & instruction memory \\
-buyruk çözme & instruction decode \\
-buyruk düzeyi koşutluğu & instruction-level parallelism (\texttt{ILP}) \\
 buyruk biçimi & instruction format \\
+buyruk çözme & instruction decode \\
+buyruk düzeyinde koşutluk & instruction-level parallelism (\texttt{ILP}) \\
 buyruk getirme birimi & instruction fetch unit \\
 buyruk kümesi mimarisi (\texttt{BKM}) & Instruction Set Architecture (\texttt{ISA}) \\
 buyruk önbelleği & instruction cache \\
 buyruk sayacı & instruction counter \\
 büyüğü başta & big-endian \\
+büyük sayfa & huge page \\
 
 %% --- C ---
 can alıcı & critical \\
@@ -125,34 +125,36 @@ can alıcı & critical \\
 \texttt{CUDA} & Compute Unified Device Architecture \\
 
 %% --- Ç ---
-\texttt{ÇBB} & \texttt{IPC} (instructions per cycle) \\
-çağrı kuralları & calling conventions \\
+çağrı sözleşmesi & calling convention \\
+çağrı yapmayan işlev & leaf function \\
+çakışma nedeniyle bulamama & conflict miss \\
 çarpma & multiplication \\
 çarpma-toplama (\texttt{MAC}) & multiply-accumulate (\texttt{MAC}) \\
 çatı çizgisi modeli & roofline model \\
+\texttt{ÇBB} & \texttt{IPC} (instructions per cycle) \\
 çekirdek & core \\
 çekirdek fonksiyonu (GPU) & kernel function \\
-çerçeve göstergesi & frame pointer \\
+çerçeve işaretçisi & frame pointer \\
 çevirici & assembler \\
+çevirici dil (Assembly) & assembly language \\
 çevrim & cycle \\
 çevrim başına buyruk (\texttt{ÇBB}) & instructions per cycle (\texttt{IPC}) \\
 çevrim zamanı & cycle time \\
+çıkarılanlar önbelleği & victim cache \\
 çıkarım (yapay zeka) & inference \\
-çözümleme & analysis \\
 çıkarma & subtraction \\
-yonga içi bağlantı ağı (\texttt{NoC}) & Network on Chip (\texttt{NoC}) \\
 çok çekirdekli işlemci & multi-core processor \\
-çok seviyeli sayfa tablosu & multi-level page table \\
 çok çevrimli & multi-cycle \\
+çok seviyeli sayfa tablosu & multi-level page table \\
 çok vuruşluk işlemci & multi-cycle processor \\
 çoklayıcı & multiplexer \\
 çoklu buyruk başlatımlı & superscalar \\
 çözgü & warp \\
 çözgü sapması & warp divergence \\
+çözümleme & analysis \\
 
 %% --- D ---
 dağıtık bellek & distributed memory \\
-durum yazmacı & state register \\
 dalga eldeli toplayıcı & ripple carry adder \\
 dallanma buyrukları & branch instructions \\
 dallanma hedef ara belleği & branch target buffer (BTB) \\
@@ -163,48 +165,56 @@ DEĞİL kapısı & \texttt{NOT} gate \\
 dekoder & decoder \\
 denetim birimi & control unit \\
 denetim sinyali & control signal \\
-denetim tablosu & control table \\
 denetim sorunu & control hazard \\
-doğrulama ortamı & testbench \\
-devingen buyruk sayısı & dynamic instruction count \\
-devingen güç tüketimi & dynamic power consumption \\
-devingen öngörü & dynamic prediction \\
+denetim tablosu & control table \\
 Dennard ölçeklemesi & Dennard scaling \\
 derin öğrenme & deep learning \\
 derleyici & compiler \\
+devingen buyruk sayısı & dynamic instruction count \\
+devingen güç tüketimi & dynamic power consumption \\
+devingen öngörü & dynamic prediction \\
+Dışlayan VEYA kapısı & \texttt{XOR} gate \\
 dikey mikroprogramlama & vertical microprogramming \\
 dizin & index \\
 dizin tabanlı protokol & directory-based protocol \\
 \texttt{DMA} & Direct Memory Access \\
-\texttt{DRAM} & Dynamic Random Access Memory \\
 doğrudan eşlemeli önbellek & direct-mapped cache \\
-doğruluk tablosu & truth table \\
-dönme gecikmesi & rotational latency \\
 doğrudan yazma & write-through \\
+doğrulama ortamı & testbench \\
+doğruluk tablosu & truth table \\
 doku belleği & texture memory \\
 dolanıklık & entanglement \\
 doluluk & occupancy \\
 donanım & hardware \\
 donanımsal çoklu iş parçacığı & hardware multithreading \\
-dönüş adresi & return address \\
 döngünün açılması & loop unrolling \\
 döngüsel kilit & spin-lock \\
+dönme gecikmesi & rotational latency \\
+dönüş adresi & return address \\
+\texttt{DRAM} & Dynamic Random Access Memory \\
 durağan buyruk sayısı & static instruction count \\
-durağan öngörü & static prediction \\
 durağan güç tüketimi & static power consumption (leakage) \\
+durağan öngörü & static prediction \\
 durma & stall \\
-düzenleme birimi & hazard detection unit \\
+durum çizgesi & state diagram \\
+durum yazmacı & state register \\
 
 %% --- E ---
 \texttt{EDVAC} & \texttt{EDVAC} \\
 eğitim (yapay zeka) & training \\
+eklenti & offset \\
+eklentili gösterim & excess-N notation \\
 elde & carry \\
 elde ile seçmeli toplayıcı & carry select adder \\
 eldeyi önceden üretme & carry lookahead \\
+en anlamlı bit (\texttt{MSB}) & Most Significant Bit (\texttt{MSB}) \\
+en anlamsız bit (\texttt{LSB}) & Least Significant Bit (\texttt{LSB}) \\
+En Uzun Süredir Kullanılmayan (\texttt{EUSK}) & Least Recently Used (\texttt{LRU}) \\
+engellemeyen atama & non-blocking assignment \\
+engelleyen atama & blocking assignment \\
 \texttt{ENIAC} & \texttt{ENIAC} \\
-engel & barrier \\
-eşlik (RAID) & parity (RAID) \\
 erişim süresi & access time \\
+eşlik (RAID) & parity (RAID) \\
 eşzamanlama & synchronization \\
 eşzamanlı çoklu iş parçacığı (\texttt{SMT}) & Simultaneous Multithreading (\texttt{SMT}) \\
 eşzamanlılık & concurrency \\
@@ -212,22 +222,22 @@ etiket & tag \\
 etkin adres & effective address \\
 
 %% --- F ---
-Flaş çeviri katmanı (\texttt{FTL}) & Flash Translation Layer (\texttt{FTL}) \\
 flaş bellek & flash memory \\
+Flaş çeviri katmanı (\texttt{FTL}) & Flash Translation Layer (\texttt{FTL}) \\
 flip-flop & flip-flop \\
 \texttt{FPGA} & Field-Programmable Gate Array \\
 
 %% --- G ---
 gecikme & latency \\
-geometrik ortalama & geometric mean \\
 gecikme odaklı tasarım & latency-oriented design \\
 geciktirilmiş dallanma & delayed branching \\
-gerçek veri bağımlılığı & true data dependence \\
 genel amaçlı yazmaç & general-purpose register \\
 genel bellek & global memory \\
+geometrik ortalama & geometric mean \\
+gerçek veri bağımlılığı & true data dependence \\
 geri yazma & write-back \\
 getir-çöz-yürüt döngüsü & fetch-decode-execute cycle \\
-gevşek tutarlılık & relaxed consistency \\
+gevşek erişim sıralaması & relaxed consistency \\
 giriş/çıkış (\texttt{G/Ç}) & input/output (\texttt{I/O}) \\
 gölgelendirici & shader \\
 gözetleme protokolü & snooping protocol \\
@@ -238,66 +248,72 @@ Gustafson Yasası & Gustafson's Law \\
 güç duvarı & power wall \\
 güç tüketimi & power consumption \\
 
-%% --- Ğ ---
-
 %% --- H ---
 Harvard mimarisi & Harvard architecture \\
 \texttt{HBM} & High Bandwidth Memory \\
 heterojen hesaplama & heterogeneous computing \\
 
-%% --- Önbellekte bulamama terimleri (B harfi altında da var) ---
 %% --- I ---
+I türü & I-type \\
+\texttt{IEEE 754} & \texttt{IEEE 754} \\
+\texttt{IOPS} & Input/Output Operations Per Second \\
 ızgara & grid \\
 
 %% --- İ ---
-I türü & I-type \\
-\texttt{IEEE 754} & \texttt{IEEE 754} \\
-yol & bus \\
-ikincil bellek & secondary storage \\
-\texttt{IOPS} & Input/Output Operations Per Second \\
-ikiye tümleyen & two's complement \\
 ikilik taban & binary \\
+ikincil bellek & secondary storage \\
+ikiye tümleyen & two's complement \\
 ileti geçirme & message passing \\
-%% isabet → bulma olarak B harfi altında (bkz. "bulma")
-iş çıkarma oranı & throughput \\
 iş parçacığı & thread \\
-iş parçacığı düzeyi koşutluğu & thread-level parallelism \\
+iş parçacığı düzeyinde koşutluk & thread-level parallelism \\
 iş parçacığı havuzu & thread pool \\
 işaret biti & sign bit \\
+işaretçi & pointer \\
 işaretle genişletme & sign extension \\
 işaretli & signed \\
 işaretsiz & unsigned \\
+işlem hacmi & throughput \\
+işlem hacmi odaklı tasarım & throughput-oriented design \\
 işlem kodu & opcode \\
 işlemci & processor \\
+işlev & function \\
 işletim sistemi & operating system \\
-kural dışı durum (boru hattı) & exception (pipeline) \\
+işletim sistemi kipi & supervisor mode \\
 
 %% --- J ---
 J türü & J-type \\
 
 %% --- K ---
+kapasite nedeniyle bulamama & capacity miss \\
 kapı & port \\
-kritik yol & critical path \\
-karşı bağımlılık & anti-dependence \\
 karşılaştırma buyrukları & comparison instructions \\
-kaydırma buyrukları & shift instructions \\
+karşıt bağımlılık & anti-dependence \\
+katı hal sürücü (\texttt{SSD}) & Solid State Drive (\texttt{SSD}) \\
 kayan nokta & floating point \\
 kayan noktalı sayı birimi & floating point unit (\texttt{FPU}) \\
-katı hal sürücü (\texttt{SSD}) & Solid State Drive (\texttt{SSD}) \\
+kaydırma buyrukları & shift instructions \\
+kaydırmalı yazmaç & shift register \\
 kesin kural dışı durum & precise exception \\
 kesme & interrupt \\
 kesme denetleyicisi & interrupt controller \\
 kesme hizmet yordamı & interrupt service routine \\
+kırmık & die \\
 kilit & lock/mutex \\
 kilitlenme & deadlock \\
 kod çözücü & decoder \\
 koşullu dallanma & conditional branch \\
 koşulsuz dallanma & unconditional branch \\
+koşut hesaplama & parallel computing \\
+koşut verimlilik & parallel efficiency \\
+kritik yol & critical path \\
 kuantum hesaplama & quantum computing \\
+kullanan buyruk & consumer instruction \\
+kullanıcı kipi & user mode \\
+kural dışı durum (boru hattı) & exception (pipeline) \\
+kurallı biçim & canonical form \\
 kübit & qubit \\
 küçüğü başta & little-endian \\
-kırmık & die \\
-küme ilişkili & set associative \\
+kümeli ilişkili & set associative \\
 
 %% --- L ---
 L1 önbellek & L1 cache \\
@@ -307,25 +323,28 @@ L3 önbellek & L3 cache \\
 %% --- M ---
 \texttt{M.2} & \texttt{M.2} (form factor) \\
 makine dili & machine language \\
+makine kipi & machine mode \\
 makro buyruk & macro instruction \\
-\texttt{MLC} & Multi-Level Cell \\
 mantık buyrukları & logic instructions \\
 mantık kapısı & logic gate \\
 matris çarpımı & matrix multiplication \\
 Meltdown & Meltdown \\
-\texttt{MESI} protokolü & \texttt{MESI} protocol \\
 merkezi işlem birimi (\texttt{MİB}) & Central Processing Unit (\texttt{CPU}) \\
+\texttt{MESI} protokolü & \texttt{MESI} protocol \\
 \texttt{MFLOPS} & Millions of Floating Point Operations Per Second \\
+\texttt{MIPS} & Millions of Instructions Per Second \\
+\texttt{MİB} & \texttt{CPU} (Central Processing Unit) \\
 mikro işlem & micro-operation \\
 mikro program belleği & control store \\
 mikromimari & microarchitecture \\
 mikroprogramlama & microprogramming \\
-\texttt{MIPS} & Millions of Instructions Per Second \\
-\texttt{MİB} & \texttt{CPU} (Central Processing Unit) \\
+\texttt{MLC} & Multi-Level Cell \\
 Moore Yasası & Moore's Law \\
 
 %% --- N ---
+$N$ yollu kümeli ilişkili & $N$-way set-associative \\
 \texttt{NAND} Flaş bellek & \texttt{NAND Flash} memory \\
+nanolevha & nanosheet \\
 \texttt{NUMA} & Non-Uniform Memory Access \\
 \texttt{NVMe} & Non-Volatile Memory Express \\
 
@@ -336,20 +355,18 @@ optimal çıkarma algoritması & optimal (Bélády's) replacement algorithm \\
 ortalama bellek erişim süresi (\texttt{AMAT}) & Average Memory Access Time (\texttt{AMAT}) \\
 
 %% --- Ö ---
+ödünleşme & trade-off \\
 önbellek & cache \\
 önbellek satırı & cache line \\
+önbellek tutarlılığı & cache coherence \\
 önceden getirme & prefetching \\
 öngörüye dayalı yürütme & speculative execution \\
 örün & web \\
 örün sunucusu & web server \\
 örün tarayıcısı & web browser \\
-ödünleşme & trade-off \\
-Dışlayan VEYA kapısı & \texttt{XOR} gate \\
 özel fonksiyon birimi (\texttt{SFU}) & Special Function Unit (\texttt{SFU}) \\
 
 %% --- P ---
-koşut hesaplama & parallel computing \\
-koşut verimlilik & parallel efficiency \\
 paylaşımlı bellek & shared memory \\
 \texttt{PCI} Express & \texttt{PCI} Express \\
 program sayacı & program counter \\
@@ -365,50 +382,50 @@ R türü & R-type \\
 
 %% --- S ---
 S türü & S-type \\
-sıfırla genişletme & zero extension \\
 saat çevrimi & clock cycle \\
 saat sıklığı & clock frequency \\
 sabit bellek & constant memory \\
 sabit disk sürücüsü (\texttt{HDD}) & hard disk drive (\texttt{HDD}) \\
-\texttt{SATA} & Serial \texttt{ATA} \\
 saklama buyruğu & store instruction \\
 sanal adres & virtual address \\
 sanal bellek & virtual memory \\
+\texttt{SATA} & Serial \texttt{ATA} \\
+savak & drain \\
 sayfa & page \\
 sayfa hatası & page fault \\
 sayfa tablosu & page table \\
 sekizlik taban & octal \\
 semafor & semaphore \\
-şeritleme & striping \\
+sıfırla genişletme & zero extension \\
 \texttt{SIMD} & Single Instruction, Multiple Data \\
-\texttt{SLC} & Single-Level Cell \\
 \texttt{SIMT} & Single Instruction, Multiple Threads \\
-Sinir Ağı İşlem Birimi (\texttt{NPU}) & Neural Processing Unit (\texttt{NPU}) \\
 sınama programı (denektaşı) & benchmark \\
-sistolik dizi & systolic array \\
+sıralı mantık & sequential logic \\
 sırasız yürütüm & out-of-order execution \\
+Sinir Ağı İşlem Birimi (\texttt{NPU}) & Neural Processing Unit (\texttt{NPU}) \\
+sistolik dizi & systolic array \\
+\texttt{SLC} & Single-Level Cell \\
 Soğutma Tasarım Gücü (\texttt{TDP}) & Thermal Design Power (\texttt{TDP}) \\
 sonlu durum makinesi & finite state machine \\
-sonuç bağımlılığı & output dependence \\
 sonradan yazma & write-back \\
+sonuç bağımlılığı & output dependence \\
+sorun saptama birimi & hazard detection unit \\
 soyutlama & abstraction \\
 sözde buyruk & pseudo-instruction \\
-sözde-EUZK & pseudo-LRU \\
-Spectre & Spectre \\
+sözde-EUSK & pseudo-LRU \\
 \texttt{SPEC} & \texttt{SPEC} \\
+Spectre & Spectre \\
 \texttt{SRAM} & Static Random Access Memory \\
+süperpozisyon & superposition \\
 Sv39 (RISC-V) & Sv39 (39-bit virtual addressing) \\
 Sv48 (RISC-V) & Sv48 (48-bit virtual addressing) \\
 Sv57 (RISC-V) & Sv57 (57-bit virtual addressing) \\
-süperpozisyon & superposition \\
 
 %% --- Ş ---
+şeritleme & striping \\
 
 %% --- T ---
 tam ilişkili & fully associative \\
-Thunderbolt & Thunderbolt \\
-\texttt{TLC} & Triple-Level Cell \\
-\texttt{TRIM} & \texttt{TRIM} \\
 tam sayı & integer \\
 tam toplayıcı & full adder \\
 taşma & overflow \\
@@ -417,25 +434,31 @@ tek vuruşluk işlemci & single-cycle processor \\
 Tek Yongada Sistem (\texttt{SoC}) & System on Chip (\texttt{SoC}) \\
 tekdüze bellek erişimi & Uniform Memory Access (\texttt{UMA}) \\
 tekdüze olmayan bellek erişimi & Non-Uniform Memory Access (\texttt{NUMA}) \\
+tepeden alma (yığıt) & pop \\
+tepeye koyma (yığıt) & push \\
 Tensör çekirdeği & Tensor Core \\
 Tensör İşlem Birimi (\texttt{TPU}) & Tensor Processing Unit (\texttt{TPU}) \\
+Thunderbolt & Thunderbolt \\
 \texttt{TLB} & Translation Lookaside Buffer \\
+\texttt{TLC} & Triple-Level Cell \\
 toplama & addition \\
 transistör & transistor \\
+\texttt{TRIM} & \texttt{TRIM} \\
 turnuva öngörücüsü & tournament predictor \\
 tümleşik devre & integrated circuit \\
 
 %% --- U ---
-uç bilgi işlem & edge computing \\
 U türü & U-type \\
-\texttt{USB} & Universal Serial Bus \\
 \texttt{UCIe} & Universal Chiplet Interconnect Express \\
+uç bilişim & edge computing \\
 \texttt{UMA} & Uniform Memory Access \\
 Unicode & Unicode \\
-alanda yerellik & spatial locality \\
+\texttt{USB} & Universal Serial Bus \\
 
 %% --- Ü ---
 üç C modeli (3C modeli) & three Cs model \\
+üç durumlu sürücü & three-state driver \\
+üreten buyruk & producer instruction \\
 üs & exponent \\
 üst anlık buyruklar & upper immediate instructions \\
 
@@ -446,11 +469,11 @@ veri akış mimarisi & dataflow architecture \\
 veri aktarma buyrukları & data transfer instructions \\
 veri bağımlılığı & data dependency \\
 veri belleği & data memory \\
+veri öbeği & cache block \\
 veri sorunu & data hazard \\
 veri yolu & datapath \\
+veri yönlendirme birimi & forwarding unit \\
 veri yönlendirmesi & forwarding \\
-işlem hacmi & throughput \\
-işlem hacmi odaklı tasarım & throughput-oriented design \\
 Verilog & Verilog \\
 VEYA kapısı & \texttt{OR} gate \\
 \texttt{VHDL} & \texttt{VHDL} \\
@@ -467,13 +490,13 @@ yapı sorunu & structural hazard \\
 yarım toplayıcı & half adder \\
 yarış durumu & race condition \\
 yatay mikroprogramlama & horizontal microprogramming \\
+yaz ve yerini ayır & write-allocate \\
+yaz ve yerini ayırma & no-write-allocate \\
 yazılım & software \\
+yazma ara belleği & write buffer \\
 yazma geçersizleştirme & write-invalidate \\
 yazma güncelleme & write-update \\
 yazma serileştirmesi & write serialization \\
-yazma tahsisli & write-allocate \\
-yazma tahsissiz & no-write-allocate \\
-yazma ara belleği & write buffer \\
 yazma yayılımı & write propagation \\
 yazmaç & register \\
 yazmaç aktarım düzeyi (\texttt{RTL}) & Register Transfer Level (\texttt{RTL}) \\
@@ -486,18 +509,24 @@ yerel bellek & local memory \\
 yerellik ilkesi & locality principle \\
 yığın & heap \\
 yığıt & stack \\
-yığıt göstergesi & stack pointer \\
+yığıt işaretçisi & stack pointer \\
+yol & bus \\
+yol (önbellek) & way \\
+yol sayısı & associativity (number of ways) \\
 yonga & chip \\
+yonga içi bağlantı ağı (\texttt{NoC}) & Network on Chip (\texttt{NoC}) \\
 yongacık & chiplet \\
 yuvarlama & rounding \\
-yükleyici & loader \\
 yükle-kullan sorunu & load-use hazard \\
 yükleme buyruğu & load instruction \\
+yükleyici & loader \\
 yürütme birimi & execution unit \\
 yürütme zamanı & execution time \\
+yüzgeç & fin \\
 
 %% --- Z ---
 zamanda yerellik & temporal locality \\
+zorunlu bulamama & compulsory miss \\
 
 \end{longtable}
 }
@@ -535,27 +564,27 @@ zamanda yerellik & temporal locality \\
 abstraction & soyutlama \\
 access time & erişim süresi \\
 addition & toplama \\
-Average Memory Access Time (\texttt{AMAT}) & ortalama bellek erişim süresi (\texttt{AMAT}) \\
 addressing modes & adresleme kipleri \\
 Amdahl's Law & Amdahl Yasası \\
 analysis & çözümleme \\
 \texttt{AND} gate & VE kapısı \\
-anti-dependence & karşı bağımlılık \\
+anti-dependence & karşıt bağımlılık \\
 Application-Specific Integrated Circuit (\texttt{ASIC}) & \texttt{ASIC} \\
-Arithmetic Logic Unit (\texttt{ALU}) & aritmetik mantık birimi (\texttt{AMB}) \\
 arithmetic instructions & aritmetik buyruklar \\
 arithmetic intensity & aritmetik yoğunluk \\
+Arithmetic Logic Unit (\texttt{ALU}) & aritmetik mantık birimi (\texttt{AMB}) \\
 artificial intelligence & yapay zeka \\
 \texttt{ASCII} & \texttt{ASCII} \\
 assembler & çevirici \\
 assembly language & çevirici dil \\
+associativity (number of ways) & yol sayısı \\
 atomic operation & atomik işlem \\
+Average Memory Access Time (\texttt{AMAT}) & ortalama bellek erişim süresi (\texttt{AMAT}) \\
 
 %% --- B ---
 B-type & B türü \\
-Booth's algorithm & Booth algoritması \\
 bandwidth & bant genişliği \\
-barrier & engel \\
+barrier (memory fence) & bellek engeli \\
 benchmark & sınama programı (denektaşı) \\
 big-endian & büyüğü başta \\
 big.LITTLE & big.LITTLE \\
@@ -563,21 +592,27 @@ binary & ikilik taban \\
 Binary-Coded Decimal (\texttt{BCD}) & \texttt{BCD} \\
 bit & bit \\
 block & blok \\
+block diagram & blok şeması \\
+blocking assignment & engelleyen atama \\
+Booth's algorithm & Booth algoritması \\
 bottleneck & darboğaz \\
 branch instructions & dallanma buyrukları \\
 branch prediction & dallanma öngörüsü \\
 branch target buffer (BTB) & dallanma hedef ara belleği \\
-buffer & ara bellek \\
 bubble (pipeline) & boşluk (boru hattı) \\
+buffer & ara bellek \\
 bus & yol \\
 byte & bayt \\
 byte order & bayt sıralaması \\
 
 %% --- C ---
 cache & önbellek \\
-cache coherence & bellek tutarlığı \\
+cache block & veri öbeği \\
+cache coherence & önbellek tutarlılığı \\
 cache line & önbellek satırı \\
-calling conventions & çağrı kuralları \\
+calling convention & çağrı sözleşmesi \\
+canonical form & kurallı biçim \\
+capacity miss & kapasite nedeniyle bulamama \\
 carry & elde \\
 carry lookahead & eldeyi önceden üretme \\
 carry select adder & elde ile seçmeli toplayıcı \\
@@ -587,14 +622,17 @@ chiplet & yongacık \\
 clock cycle & saat çevrimi \\
 clock frequency & saat sıklığı \\
 combinational circuit & birleşik devre \\
-Complementary \texttt{MOS} (\texttt{CMOS}) & \texttt{CMOS} \\
-compiler & derleyici \\
 comparison instructions & karşılaştırma buyrukları \\
+compiler & derleyici \\
+Complementary \texttt{MOS} (\texttt{CMOS}) & \texttt{CMOS} \\
 Complex Instruction Set Computer (\texttt{CISC}) & \texttt{CISC} \\
+compulsory miss & zorunlu bulamama \\
 Compute Unified Device Architecture (\texttt{CUDA}) & \texttt{CUDA} \\
 concurrency & eşzamanlılık \\
 conditional branch & koşullu dallanma \\
+conflict miss & çakışma nedeniyle bulamama \\
 constant memory & sabit bellek \\
+consumer instruction & kullanan buyruk \\
 context switching & bağlam değiştirme \\
 control hazard & denetim sorunu \\
 control signal & denetim sinyali \\
@@ -609,7 +647,6 @@ cycle time & çevrim zamanı \\
 cycles per instruction (\texttt{CPI}) & buyruk başına çevrim (\texttt{BBÇ}) \\
 
 %% --- D ---
-die & kırmık \\
 data dependency & veri bağımlılığı \\
 data hazard & veri sorunu \\
 data memory & veri belleği \\
@@ -622,26 +659,27 @@ deep learning & derin öğrenme \\
 delayed branching & geciktirilmiş dallanma \\
 Dennard scaling & Dennard ölçeklemesi \\
 device & aygıt \\
-Direct Memory Access (\texttt{DMA}) & \texttt{DMA} \\
+die & kırmık \\
 direct-mapped cache & doğrudan eşlemeli önbellek \\
+Direct Memory Access (\texttt{DMA}) & \texttt{DMA} \\
 directory-based protocol & dizin tabanlı protokol \\
-index & dizin \\
 distributed memory & dağıtık bellek \\
 division & bölme \\
 Double Data Rate (\texttt{DDR}) & \texttt{DDR} \\
+drain & savak \\
 dynamic instruction count & devingen buyruk sayısı \\
-dynamic prediction & devingen öngörü \\
 dynamic power consumption & devingen güç tüketimi \\
+dynamic prediction & devingen öngörü \\
 Dynamic Random Access Memory (\texttt{DRAM}) & \texttt{DRAM} \\
 
 %% --- E ---
-edge computing & uç bilgi işlem \\
+edge computing & uç bilişim \\
 \texttt{EDVAC} & \texttt{EDVAC} \\
 effective address & etkin adres \\
 \texttt{ENIAC} & \texttt{ENIAC} \\
 entanglement & dolanıklık \\
 exception (pipeline) & kural dışı durum (boru hattı) \\
-excess-N notation & artık-N gösterimi \\
+excess-N notation & eklentili gösterim \\
 execution time & yürütme zamanı \\
 execution unit & yürütme birimi \\
 exponent & üs \\
@@ -650,6 +688,7 @@ exponent & üs \\
 false sharing & yanlış paylaşım \\
 fetch-decode-execute cycle & getir-çöz-yürüt döngüsü \\
 Field-Programmable Gate Array (\texttt{FPGA}) & \texttt{FPGA} \\
+fin & yüzgeç \\
 finite state machine & sonlu durum makinesi \\
 flash memory & flaş bellek \\
 Flash Translation Layer (\texttt{FTL}) & Flaş çeviri katmanı (\texttt{FTL}) \\
@@ -657,9 +696,11 @@ flip-flop & flip-flop \\
 floating point & kayan nokta \\
 floating point unit (\texttt{FPU}) & kayan noktalı sayı birimi \\
 forwarding & veri yönlendirmesi \\
-frame pointer & çerçeve göstergesi \\
+forwarding unit & veri yönlendirme birimi \\
+frame pointer & çerçeve işaretçisi \\
 full adder & tam toplayıcı \\
 fully associative & tam ilişkili \\
+function & işlev \\
 
 %% --- G ---
 General-Purpose computing on GPU (\texttt{GPGPU}) & \texttt{GPGPU} \\
@@ -677,7 +718,7 @@ hard disk drive (\texttt{HDD}) & sabit disk sürücüsü \\
 hardware & donanım \\
 hardware multithreading & donanımsal çoklu iş parçacığı \\
 Harvard architecture & Harvard mimarisi \\
-hazard detection unit & düzenleme birimi \\
+hazard detection unit & sorun saptama birimi \\
 heap & yığın \\
 heterogeneous computing & heterojen hesaplama \\
 hexadecimal & on altılık taban \\
@@ -692,18 +733,19 @@ I-type & I türü \\
 \texttt{IEEE 754} & \texttt{IEEE 754} \\
 immediate generator & anlık değer üreteci \\
 immediate value & anlık değer \\
+index & dizin \\
 inference (AI) & çıkarım (yapay zeka) \\
-Input/Output Operations Per Second (\texttt{IOPS}) & \texttt{IOPS} \\
 input/output (\texttt{I/O}) & giriş/çıkış (\texttt{G/Ç}) \\
+Input/Output Operations Per Second (\texttt{IOPS}) & \texttt{IOPS} \\
 instruction & buyruk \\
 instruction cache & buyruk önbelleği \\
-instruction decode & buyruk çözme \\
 instruction counter & buyruk sayacı \\
+instruction decode & buyruk çözme \\
 instruction fetch unit & buyruk getirme birimi \\
 instruction format & buyruk biçimi \\
+instruction-level parallelism (\texttt{ILP}) & buyruk düzeyinde koşutluk \\
 instruction memory & buyruk belleği \\
 Instruction Set Architecture (\texttt{ISA}) & buyruk kümesi mimarisi \\
-instruction-level parallelism (\texttt{ILP}) & buyruk düzeyi koşutluğu \\
 instructions per cycle (\texttt{IPC}) & çevrim başına buyruk (\texttt{ÇBB}) \\
 integer & tam sayı \\
 integrated circuit & tümleşik devre \\
@@ -724,6 +766,8 @@ L2 cache & L2 önbellek \\
 L3 cache & L3 önbellek \\
 latency & gecikme \\
 latency-oriented design & gecikme odaklı tasarım \\
+leaf function & çağrı yapmayan işlev \\
+Least Recently Used (\texttt{LRU}) & En Uzun Süredir Kullanılmayan (\texttt{EUSK}) \\
 Least Significant Bit (\texttt{LSB}) & en anlamsız bit (\texttt{LSB}) \\
 linker & bağlayıcı \\
 little-endian & küçüğü başta \\
@@ -732,32 +776,32 @@ load-use hazard & yükle-kullan sorunu \\
 loader & yükleyici \\
 local memory & yerel bellek \\
 locality principle & yerellik ilkesi \\
-Look-Up Table (\texttt{LUT}) & bakış tablosu (\texttt{LUT}) \\
 lock/mutex & kilit \\
 logic gate & mantık kapısı \\
 logic instructions & mantık buyrukları \\
+Look-Up Table (\texttt{LUT}) & bakış tablosu (\texttt{LUT}) \\
 loop unrolling & döngünün açılması \\
 
 %% --- M ---
 \texttt{M.2} & \texttt{M.2} (form faktörü) \\
 machine language & makine dili \\
+machine mode & makine kipi \\
 macro instruction & makro buyruk \\
 matrix multiplication & matris çarpımı \\
 Meltdown & Meltdown \\
 memory & bellek \\
 memory alignment & bellek hizalama \\
 memory coalescing & bellek birleştirme \\
-memory consistency model & bellek tutarlık modeli \\
+memory consistency model & bellek erişim sıralama modeli \\
 memory controller & bellek denetleyicisi \\
 memory hierarchy & bellek hiyerarşisi \\
+memory-mapped I/O & bellek eşlemeli G/Ç \\
 memory protection & bellek koruması \\
 memory wall & bellek duvarı \\
-memory-mapped I/O & bellekle eşlemeli G/Ç \\
-Most Significant Bit (\texttt{MSB}) & en anlamlı bit (\texttt{MSB}) \\
 \texttt{MESI} protocol & \texttt{MESI} protokolü \\
 message passing & ileti geçirme \\
-microarchitecture & mikromimari \\
 micro-operation & mikro işlem \\
+microarchitecture & mikromimari \\
 microprogramming & mikroprogramlama \\
 Millions of Floating Point Operations Per Second (\texttt{MFLOPS}) & \texttt{MFLOPS} \\
 Millions of Instructions Per Second (\texttt{MIPS}) & \texttt{MIPS} \\
@@ -766,28 +810,34 @@ miss penalty & bulamama cezası \\
 miss rate & bulamama oranı \\
 monolithic die & yekpare kırmık \\
 Moore's Law & Moore Yasası \\
+Most Significant Bit (\texttt{MSB}) & en anlamlı bit (\texttt{MSB}) \\
 multi-core processor & çok çekirdekli işlemci \\
-multiply-accumulate (\texttt{MAC}) & çarpma-toplama (\texttt{MAC}) \\
 multi-cycle & çok çevrimli \\
 multi-cycle processor & çok vuruşluk işlemci \\
 Multi-Level Cell (\texttt{MLC}) & \texttt{MLC} \\
 multi-level page table & çok seviyeli sayfa tablosu \\
-multiplication & çarpma \\
 multiplexer & çoklayıcı \\
+multiplication & çarpma \\
+multiply-accumulate (\texttt{MAC}) & çarpma-toplama (\texttt{MAC}) \\
 
 %% --- N ---
+$N$-way set-associative & $N$ yollu kümeli ilişkili \\
 \texttt{NAND Flash} memory & \texttt{NAND} Flaş bellek \\
+nanosheet & nanolevha \\
 Network on Chip (\texttt{NoC}) & yonga içi bağlantı ağı (\texttt{NoC}) \\
 Neural Processing Unit (\texttt{NPU}) & Sinir Ağı İşlem Birimi (\texttt{NPU}) \\
+no-write-allocate & yaz ve yerini ayırma \\
+non-blocking assignment & engellemeyen atama \\
 Non-Uniform Memory Access (\texttt{NUMA}) & tekdüze olmayan bellek erişimi \\
 Non-Volatile Memory Express (\texttt{NVMe}) & \texttt{NVMe} \\
-no-write-allocate & yazma tahsissiz \\
+\texttt{NOP} & boş işlem \\
 normalization & olağanlaştırma \\
 \texttt{NOT} gate & DEĞİL kapısı \\
 
 %% --- O ---
 occupancy & doluluk \\
 octal & sekizlik taban \\
+offset & eklenti \\
 one's complement & bire tümleyen \\
 opcode & işlem kodu \\
 operating system & işletim sistemi \\
@@ -799,17 +849,19 @@ overflow & taşma \\
 
 %% --- P ---
 page & sayfa \\
-parity (RAID) & eşlik (RAID) \\
 page fault & sayfa hatası \\
 page table & sayfa tablosu \\
 parallel computing & koşut hesaplama \\
 parallel efficiency & koşut verimlilik \\
+parity (RAID) & eşlik (RAID) \\
 \texttt{PCI} Express & \texttt{PCI} Express \\
 performance & başarım \\
 pipeline & boru hattı \\
 pipeline hazard & boru hattı sorunu \\
-pipeline register & boru hattı kaydı \\
+pipeline register & boru hattı yazmacı \\
 pipeline stage & boru hattı aşaması \\
+pointer & işaretçi \\
+pop & tepeden alma (yığıt) \\
 port & kapı \\
 power consumption & güç tüketimi \\
 power wall & güç duvarı \\
@@ -817,9 +869,11 @@ precise exception & kesin kural dışı durum \\
 prefetching & önceden getirme \\
 privileged mode & ayrıcalıklı kip \\
 processor & işlemci \\
+producer instruction & üreten buyruk \\
 program counter & program sayacı \\
 pseudo-instruction & sözde buyruk \\
-pseudo-LRU & sözde-EUZK \\
+pseudo-LRU & sözde-EUSK \\
+push & tepeye koyma (yığıt) \\
 
 %% --- Q ---
 Quad-Level Cell (\texttt{QLC}) & \texttt{QLC} \\
@@ -830,13 +884,13 @@ qubit & kübit \\
 R-type & R türü \\
 race condition & yarış durumu \\
 reconfigurable computing & yeniden yapılandırılabilir hesaplama \\
-Redundant Array of Independent Disks (\texttt{RAID}) & \texttt{RAID} \\
 Reduced Instruction Set Computer (\texttt{RISC}) & \texttt{RISC} \\
+Redundant Array of Independent Disks (\texttt{RAID}) & \texttt{RAID} \\
 register & yazmaç \\
 register file & yazmaç öbeği \\
 register renaming & yazmaç yeniden adlandırma \\
 Register Transfer Level (\texttt{RTL}) & yazmaç aktarım düzeyi (\texttt{RTL}) \\
-relaxed consistency & gevşek tutarlılık \\
+relaxed consistency & gevşek erişim sıralaması \\
 reorder buffer (ROB) & yeniden sıralama belleği \\
 return address & dönüş adresi \\
 ripple carry adder & dalga eldeli toplayıcı \\
@@ -848,32 +902,35 @@ rounding & yuvarlama \\
 %% --- S ---
 S-type & S türü \\
 \texttt{SATA} (Serial \texttt{ATA}) & \texttt{SATA} \\
+scientific notation & bilimsel gösterim \\
 secondary storage & ikincil bellek \\
 seek time & arama zamanı \\
 semaphore & semafor \\
-sequential consistency & ardışık tutarlılık \\
+sequential circuit & ardışık devre \\
+sequential consistency & ardışık erişim sıralaması \\
+sequential logic & sıralı mantık \\
 Serial \texttt{ATA} (\texttt{SATA}) & \texttt{SATA} \\
-set associative & küme ilişkili \\
+set associative & kümeli ilişkili \\
 shader & gölgelendirici \\
 shared memory & paylaşımlı bellek \\
 shift instructions & kaydırma buyrukları \\
+shift register & kaydırmalı yazmaç \\
 side-channel attack & yan kanal saldırısı \\
 sign bit & işaret biti \\
 sign extension & işaretle genişletme \\
 sign-magnitude representation & ayrı işaret biti gösterimi \\
 signed & işaretli \\
-single-cycle processor & tek vuruşluk işlemci \\
+significand / mantissa & anlamlı kısım \\
+simulation & benzetim \\
+simulator & benzetimlik \\
 Simultaneous Multithreading (\texttt{SMT}) & eşzamanlı çoklu iş parçacığı (\texttt{SMT}) \\
+single-cycle & tek çevrimli \\
+single-cycle processor & tek vuruşluk işlemci \\
 Single Instruction, Multiple Data (\texttt{SIMD}) & \texttt{SIMD} \\
 Single Instruction, Multiple Threads (\texttt{SIMT}) & \texttt{SIMT} \\
 Single-Level Cell (\texttt{SLC}) & \texttt{SLC} \\
-single-cycle & tek çevrimli \\
-simulation & benzetim \\
-simulator & benzetimlik \\
 snooping protocol & gözetleme protokolü \\
 software & yazılım \\
-scientific notation & bilimsel gösterim \\
-significand / mantissa & anlamlı kısım \\
 Solid State Drive (\texttt{SSD}) & katı hal sürücü (\texttt{SSD}) \\
 spatial locality & alanda yerellik \\
 \texttt{SPEC} & \texttt{SPEC} \\
@@ -882,25 +939,28 @@ Spectre & Spectre \\
 speculative execution & öngörüye dayalı yürütme \\
 spin-lock & döngüsel kilit \\
 stack & yığıt \\
-stack pointer & yığıt göstergesi \\
+stack pointer & yığıt işaretçisi \\
 stale data & bayat veri \\
 stall & durma \\
+state diagram & durum çizgesi \\
 state register & durum yazmacı \\
 static instruction count & durağan buyruk sayısı \\
 static power consumption (leakage) & durağan güç tüketimi \\
 static prediction & durağan öngörü \\
 Static Random Access Memory (\texttt{SRAM}) & \texttt{SRAM} \\
 store instruction & saklama buyruğu \\
-Streaming Multiprocessor (\texttt{SM}) & Akış Çoklu İşlemci (\texttt{SM}) \\
-Sv39 (39-bit virtual addressing) & Sv39 (RISC-V) \\
-Sv48 (48-bit virtual addressing) & Sv48 (RISC-V) \\
-Sv57 (57-bit virtual addressing) & Sv57 (RISC-V) \\
+Streaming Multiprocessor (\texttt{SM}) & akış çoklu işlemcisi (\texttt{SM}) \\
 striping & şeritleme \\
 structural hazard & yapı sorunu \\
 subroutine & altyordam \\
+substrate & altlık \\
 subtraction & çıkarma \\
 superposition & süperpozisyon \\
 superscalar & çoklu buyruk başlatımlı \\
+supervisor mode & işletim sistemi kipi \\
+Sv39 (39-bit virtual addressing) & Sv39 (RISC-V) \\
+Sv48 (48-bit virtual addressing) & Sv48 (RISC-V) \\
+Sv57 (57-bit virtual addressing) & Sv57 (RISC-V) \\
 synchronization & eşzamanlama \\
 synthetic benchmarks & yapay sınama programları \\
 System on Chip (\texttt{SoC}) & Tek Yongada Sistem (\texttt{SoC}) \\
@@ -909,24 +969,26 @@ systolic array & sistolik dizi \\
 %% --- T ---
 tag & etiket \\
 temporal locality & zamanda yerellik \\
-three Cs model (3C) & üç C modeli (3C modeli) \\
 Tensor Core & Tensör çekirdeği \\
 Tensor Processing Unit (\texttt{TPU}) & Tensör İşlem Birimi (\texttt{TPU}) \\
+testbench & doğrulama ortamı \\
 texture memory & doku belleği \\
 Thermal Design Power (\texttt{TDP}) & Soğutma Tasarım Gücü (\texttt{TDP}) \\
-testbench & doğrulama ortamı \\
 thread & iş parçacığı \\
+thread-level parallelism & iş parçacığı düzeyinde koşutluk \\
 thread pool & iş parçacığı havuzu \\
-thread-level parallelism & iş parçacığı düzeyi koşutluğu \\
+three Cs model (3C) & üç C modeli (3C modeli) \\
+three-state driver & üç durumlu sürücü \\
 throughput & işlem hacmi \\
+throughput-oriented design & işlem hacmi odaklı tasarım \\
 Thunderbolt & Thunderbolt \\
+tournament predictor & turnuva öngörücüsü \\
 trade-off & ödünleşme \\
 training (AI) & eğitim (yapay zeka) \\
 transistor & transistör \\
-\texttt{TRIM} & \texttt{TRIM} \\
-tournament predictor & turnuva öngörücüsü \\
-Triple-Level Cell (\texttt{TLC}) & \texttt{TLC} \\
 Translation Lookaside Buffer (\texttt{TLB}) & \texttt{TLB} \\
+\texttt{TRIM} & \texttt{TRIM} \\
+Triple-Level Cell (\texttt{TLC}) & \texttt{TLC} \\
 true data dependence & gerçek veri bağımlılığı \\
 truth table & doğruluk tablosu \\
 two's complement & ikiye tümleyen \\
@@ -935,12 +997,13 @@ two's complement & ikiye tümleyen \\
 U-type & U türü \\
 unconditional branch & koşulsuz dallanma \\
 Unicode & Unicode \\
-Uniform Memory Access (\texttt{UMA}) & tekdüze bellek erişimi \\
 unified memory architecture & birleşik bellek mimarisi \\
+Uniform Memory Access (\texttt{UMA}) & tekdüze bellek erişimi \\
 Universal Chiplet Interconnect Express (\texttt{UCIe}) & \texttt{UCIe} \\
 Universal Serial Bus (\texttt{USB}) & \texttt{USB} \\
 unsigned & işaretsiz \\
 upper immediate instructions & üst anlık buyruklar \\
+user mode & kullanıcı kipi \\
 
 %% --- V ---
 vacuum tube & vakum tüpü \\
@@ -948,6 +1011,7 @@ Verilog & Verilog \\
 vertical microprogramming & dikey mikroprogramlama \\
 Very Large-Scale Integration (\texttt{VLSI}) & \texttt{VLSI} \\
 \texttt{VHDL} & \texttt{VHDL} \\
+victim cache & çıkarılanlar önbelleği \\
 virtual address & sanal adres \\
 virtual memory & sanal bellek \\
 Von Neumann architecture & Von Neumann mimarisi \\
@@ -955,13 +1019,14 @@ Von Neumann bottleneck & Von Neumann darboğazı \\
 
 %% --- W ---
 warp & çözgü \\
+warp divergence & çözgü sapması \\
+way & yol (önbellek) \\
+wear leveling & aşınma dengeleme \\
 web & örün \\
 web browser & örün tarayıcısı \\
 web server & örün sunucusu \\
 weighted average & ağırlıklı ortalama \\
-wear leveling & aşınma dengeleme \\
-warp divergence & çözgü sapması \\
-write-allocate & yazma tahsisli \\
+write-allocate & yaz ve yerini ayır \\
 write-back & geri yazma \\
 write buffer & yazma ara belleği \\
 write-invalidate & yazma geçersizleştirme \\

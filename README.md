@@ -38,7 +38,7 @@ Bu kitap, RISC-V buyruk kümesi mimarisi temelinde yazılmış Türkçe bir bilg
 | 5 | Aritmetik İşlemler | ✅ Yayında |
 | 6 | İşlemci Tasarımı | ✅ Yayında |
 | 7 | Boru Hattı | ✅ Yayında |
-| 8 | Bellek Hiyerarşisi | 🔧 Hazırlanıyor |
+| 8 | Bellek | 🔧 Hazırlanıyor |
 | 9 | Giriş/Çıkış | 🔧 Hazırlanıyor |
 | 10 | Çok Çekirdekli İşlemciler | 🔧 Hazırlanıyor |
 | 11 | GPU ve Hızlandırıcılar | 🔧 Hazırlanıyor |
